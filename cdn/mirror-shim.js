@@ -71,19 +71,25 @@
 
   /* 把一个同源资源地址映射到当前线路；非资源/非同源/导航一律原样返回 */
   function rewrite(href) {
-    if (cur === 'direct') return href;
     if (typeof href !== 'string' || !href) return href;
     if (/^(?:data:|blob:|javascript:|mailto:|tel:|#)/i.test(href)) return href;
 
     var u = absURL(href);
     if (!u || u.origin !== location.origin) return href;
-    if (u.pathname.indexOf(BASE_PATH) !== 0) return href;
 
-    var rel = u.pathname.slice(BASE_PATH.length);
+    var rel, hasPrefix = true;
+    if (u.pathname.indexOf(BASE_PATH) === 0) {
+      rel = u.pathname.slice(BASE_PATH.length);
+    } else {
+      /* 页面里写死根路径（如 /ui/3.0/room/x.png），镜像站在子目录下需映射回项目前缀 */
+      rel = u.pathname.replace(/^\/+/, '');
+      hasPrefix = false;
+    }
     if (!rel || rel.charAt(rel.length - 1) === '/') return href;
     if (rel === SELF_FILE) return href;
     if (!RES_RE.test(rel)) return href; /* 无扩展名导航保持直连 */
 
+    if (cur === 'direct') return hasPrefix ? href : BASE_PATH + rel + u.search + u.hash;
     return MAP[cur].prefix + rel + u.search + u.hash;
   }
 
