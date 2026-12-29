@@ -68,7 +68,33 @@ def fix_relative(path, text):
     # 历史版本曾把 subpage/ 内同目录链接写成 ../selSect/、../subpage/，此处幂等纠正
     if path.startswith("subpage/"):
         text = text.replace('"../selSect/', '"selSect/').replace('"../subpage/', '"')
+        text = text.replace('"subpage/', '"')
     roots = {d for d in os.listdir(REPO) if os.path.isdir(os.path.join(REPO, d))}
+
+    def trim(m):
+        """源站根 == 仓库根，线上多一段仓库名，越界 ../ 需折叠回合法层级。"""
+        ref = m.group(2)
+        parts = ref.split("/")
+        n = 0
+        while n < len(parts) and parts[n] == "..":
+            n += 1
+        if n > depth:
+            return f'{m.group(1)}="{"../" * depth}{"/".join(parts[n:])}"'
+        return m.group(0)
+
+    text = re.sub(r'(src|href)="((?:\.\./)+[^"]+)"', trim, text)
+
+    def fold_js(ref):
+        parts = ref.split("/")
+        n = 0
+        while n < len(parts) and parts[n] == "..":
+            n += 1
+        return "../" * depth + "/".join(parts[n:]) if n > depth else ref
+
+    def repl_single(m):
+        return "'" + fold_js(m.group(1)) + "'"
+
+    text = re.sub(r"'((?:\.\./)+[^']+)'", repl_single, text)
 
     def repl(m):
         attr, ref = m.group(1), m.group(2)
