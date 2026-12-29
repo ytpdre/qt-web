@@ -1,0 +1,3725 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!--https强制跳转-->
+	<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+	<link rel="shortcut icon" href="../../ico/Client.png">
+	<title>选择房间</title>
+	<link rel="stylesheet" type="text/css" href="../selRoom/topBar_VER=2.0.css">
+</head>
+
+<style type="text/css">
+body{
+	margin: 0 auto;
+	padding: 0 auto;
+	/*【光标】鼠标指针*/
+	cursor: url(../../cursor/arror_0.png),url(../../cursor/arror_0.gif),auto;
+	/*cursor: url(cursor/arror_0.gif),pointer;*/
+	/*cursor: url(cursor/arror_0.gif),auto;*/
+	animation: cursor 0.6s linear infinite;	
+}
+/*【光标】鼠标指针（动画）8帧（100/8=12.5）*/
+@keyframes cursor{
+    0% { 
+        cursor: url(../../cursor/arror_0_0.png), auto;
+    }
+    12.5% { 
+        cursor: url(../../cursor/arror_0_1.png), auto;
+    }
+    25% { 
+        cursor: url(../../cursor/arror_0_2.png), auto;
+    }
+    37.5% { 
+        cursor: url(../../cursor/arror_0_3.png), auto;
+    }
+    50% { 
+        cursor: url(../../cursor/arror_0_4.png), auto;
+    }
+    62.5% { 
+        cursor: url(../../cursor/arror_0_5.png), auto;
+    }
+    75% { 
+        cursor: url(../../cursor/arror_0_6.png), auto;
+    }
+    87.5% { 
+        cursor: url(../../cursor/arror_0_7.png), auto;
+    }
+    100% { 
+        cursor: url(../../cursor/arror_0_8.png), auto;
+    }
+}
+#bg{
+	position:absolute; 
+	top:0%;
+	left:0%;
+	width: 100%;
+	height: 100%;	
+}
+/*手机弹窗横屏要求*/
+/*动画效果：闪烁*/
+@keyframes fade {
+    from {        
+    opacity: 0.01;    
+    }
+    20% {        
+    opacity: 1.0;    
+    }
+    80% {        
+    opacity: 1.0;    
+    }
+    to {        
+    opacity: 0.01;    
+    }
+}
+@-webkit-keyframes fade {    
+    from {        
+    opacity: 0.01;    
+    }
+    20% {        
+    opacity: 1.0;    
+    }
+    80% {        
+    opacity: 1.0;    
+    }
+    to {        
+    opacity: 0.01;    
+    }
+}
+#hengping{
+	width: 60%;
+	height: 30%;
+	position:absolute; 
+	top:20%;
+	left:20%;
+	display: none;
+	animation: fade 4000ms infinite;    
+    -webkit-animation: fade 4000ms infinite;
+    z-index: 999;
+}
+#hengping_guanbi{
+	width: 16%;
+	height: 9.6%;
+	position:absolute; 
+	bottom: 4.4%;
+	left:40%;
+	animation: fade 4000ms infinite;    
+    -webkit-animation: fade 4000ms infinite;
+}
+/*————————————————*/
+/*识别手机横竖屏*/
+@media screen and (orientation: portrait) {
+/*竖屏 css*/
+	#hengping{
+		display: block;
+	}
+}
+@media screen and (orientation: landscape) {
+/*横屏 css*/
+}
+
+
+/*【布局】固定窗口*/
+/*弹窗：提示信息（window0底色透明黑；window2弹窗框）*/
+#window0{
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	/*【2.0版本新增】背景透明黑色*/
+	background: black;
+	opacity: 0.3;
+	display: none;
+	z-index: 998;
+}
+#window2{
+	background:transparent;
+	position: absolute;
+	top: 0%;
+	left: 0%;
+	width: 100%;
+	height: 100%;
+	display: none;
+	z-index: 999;
+}
+#tishixinxi{
+	position: absolute;
+	top: 22.8%;
+	left: 27%;
+	width: 46.1%;
+	height: 54.5%;
+}
+#guanbi{
+	position: absolute;
+	top: 69.8%;
+	left: 46.8%;
+	width: 5.3%;
+	height: 4.8%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+
+/*左下角-频道名称*/
+#server{
+	position: absolute;
+	top: 92.8%;
+	left: 3.6%;
+	width: 24.4%;
+	height: 4%;
+	display: none;
+}
+#pd{
+	position: absolute;
+	top: 92.8%;
+	left: 3.6%;
+	width: 24.4%;
+	height: 4%;
+	display: none;
+}
+#btn_quit{
+	position: absolute;
+	top: 90.3%;
+	left: 91.8%;
+	width: 6.6%;
+	height: 7.7%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+
+/* 游戏模式：竞技模式、探险模式、聊天房间 */
+#info_room{
+	position: absolute;
+	top: 7.1%;
+	left: 43.5%;
+	width: 3%;
+	height: 3%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+	font-size: 0.6rem;
+	display: none;
+}
+#tab_compete{
+	position: absolute;
+	top: 6.4%;
+	left: 2.5%;
+	width: 12.3%;
+	height: 5%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#tab_explore{
+	position: absolute;
+	top: 6.4%;
+	left: 15.2%;
+	width: 12.3%;
+	height: 5%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+/*#tab_chat{
+	position: absolute;
+	top: 6.4%;
+	left: 27.9%;
+	width: 12.3%;
+	height: 5%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}*/
+#tab_noItem{
+	position: absolute;
+	top: 0.5%;
+	left: 6.5%;
+	width: 14.6%;
+	height: 5.5%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#tab_item{
+	position: absolute;
+	top: 0.5%;
+	left: 21.5%;
+	width: 14.6%;
+	height: 5.5%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#tab_honor{
+	position: absolute;
+	top: 0.5%;
+	left: 36.5%;
+	width: 14.6%;
+	height: 5.5%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+/* 竞技模式 */
+#compete{
+	position: absolute;
+	top: 11.4%;
+	left: 0.55%;
+	width: 52.8%;
+	height: 87.6%;
+}
+#mapFilter{
+	position: absolute;
+	top: 0.3%;
+	left: 65%;
+	width: 27%;
+	height: 4%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#btn_mapFilter{
+	position: absolute;
+	top: 0%;
+	left: 82%;
+	width: 17%;
+	height: 89%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#btn_mapFilter_open{
+	position: absolute;
+	top: 0%;
+	left: 82%;
+	width: 17%;
+	height: 89%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#mapFilter_open{
+	position: absolute;
+	top: 0.3%;
+	left: 65%;
+	width: 27%;
+	height: 4%;
+	display: none;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#mapFilter_chat{
+	position: absolute;
+	top: 0.2%;
+	left: 64.5%;
+	width: 27.5%;
+	height: 3.4%;
+	background-color: #30c5fe;
+}
+#dlg_mapFilter{
+	position: absolute;
+	top: 3.8%;
+	left: 65%;
+	width: 22%;
+	height: 38%;
+	display: none;
+}
+/* 地图筛选器-列表 */
+/*#mapFilter_icon0{position: fixed;top: 11.8%;left: 35.2%;width: 11%;height: 3%;}*/
+#mapFilter_icon0{position: fixed;top: 12.0%;left: 35.8%;width: 2%;height: 2.4%;cursor:url(../../cursor/dianji_0.png),auto;}
+#mapFilter_name0{position: fixed;top: 12.2%;left: 39.5%;width: 6%;height: 2%;filter:drop-shadow(1.2px 1.2px #000);cursor:url(../../cursor/dianji_0.png),auto;}
+#mapFilter_icon0_tx{position: fixed;top: 12.0%;left: 35.8%;width: 2%;height: 2.4%;}
+#mapFilter_name0_tx{position: fixed;top: 12.2%;left: 39.5%;width: 6%;height: 2%;filter:drop-shadow(1.2px 1.2px #000);}
+
+#mapFilter_div1 {position: fixed;top: 15.0%;left: 35.2%;width:11.0%;height: 3%;z-index:99;}
+#mapFilter_icon1{position: fixed;top: 15.2%;left: 35.8%;width: 2%;height: 2.6%;z-index:99;}
+#mapFilter_name1{position: fixed;top: 15.5%;left: 39.5%;width: 6%;height: 2%;z-index:99;filter:drop-shadow(1.2px 1.2px #000);}
+#mapFilter_div2 {position: fixed;top: 18.0%;left: 35.2%;width:11.0%;height: 3%;z-index:99;}
+#mapFilter_icon2{position: fixed;top: 18.2%;left: 35.8%;width: 2%;height: 2.6%;z-index:99;}
+#mapFilter_name2{position: fixed;top: 18.5%;left: 39.5%;width: 6%;height: 2%;z-index:99;filter:drop-shadow(1.2px 1.2px #000);}
+#mapFilter_div3 {position: fixed;top: 21.0%;left: 35.2%;width:11.0%;height: 3%;z-index:99;}
+#mapFilter_icon3{position: fixed;top: 21.2%;left: 35.8%;width: 2%;height: 2.6%;z-index:99;}
+#mapFilter_name3{position: fixed;top: 21.5%;left: 39.5%;width: 6%;height: 2%;z-index:99;filter:drop-shadow(1.2px 1.2px #000);}
+#mapFilter_div4 {position: fixed;top: 24.0%;left: 35.2%;width:11.0%;height: 3%;z-index:99;}
+#mapFilter_icon4{position: fixed;top: 24.0%;left: 35.6%;width: 2.5%;height: 3%;z-index:99;}
+#mapFilter_name4{position: fixed;top: 24.5%;left: 39.5%;width: 6%;height: 2%;z-index:99;filter:drop-shadow(1.2px 1.2px #000);}
+#mapFilter_div5 {position: fixed;top: 27.0%;left: 35.2%;width:11.0%;height: 3%;z-index:99;}
+#mapFilter_icon5{position: fixed;top: 27.0%;left: 35.6%;width: 2.5%;height: 3%;z-index:99;}
+#mapFilter_name5{position: fixed;top: 27.5%;left: 39.5%;width: 6%;height: 2%;z-index:99;filter:drop-shadow(1.2px 1.2px #000);}
+#mapFilter_div6 {position: fixed;top: 30.0%;left: 35.2%;width:11.0%;height: 3%;z-index:99;}
+#mapFilter_icon6{position: fixed;top: 30.0%;left: 35.6%;width: 2.5%;height: 3%;z-index:99;}
+#mapFilter_name6{position: fixed;top: 30.5%;left: 39.5%;width: 6%;height: 2%;z-index:99;filter:drop-shadow(1.2px 1.2px #000);}
+#mapFilter_div7 {position: fixed;top: 33.0%;left: 35.2%;width:11.0%;height: 3%;z-index:99;}
+#mapFilter_icon7{position: fixed;top: 33.0%;left: 35.6%;width: 2.5%;height: 3%;z-index:99;}
+#mapFilter_name7{position: fixed;top: 33.5%;left: 39.5%;width: 6%;height: 2%;z-index:99;filter:drop-shadow(1.2px 1.2px #000);}
+#mapFilter_div8 {position: fixed;top: 36.0%;left: 35.2%;width:11.0%;height: 3%;z-index:99;}
+#mapFilter_icon8{position: fixed;top: 36.0%;left: 35.6%;width: 2.5%;height: 3%;z-index:99;}
+#mapFilter_name8{position: fixed;top: 36.5%;left: 39.5%;width: 6%;height: 2%;z-index:99;filter:drop-shadow(1.2px 1.2px #000);}
+#mapFilter_div9 {position: fixed;top: 39.0%;left: 35.2%;width:11.0%;height: 3%;z-index:99;}
+#mapFilter_icon9{position: fixed;top: 39.0%;left: 35.6%;width: 2.5%;height: 3%;z-index:99;}
+#mapFilter_name9{position: fixed;top: 39.5%;left: 39.5%;width: 6%;height: 2%;z-index:99;filter:drop-shadow(1.2px 1.2px #000);}
+#mapFilter_div10 {position: fixed;top: 42.0%;left: 35.2%;width:11.0%;height: 3%;z-index:99;}
+#mapFilter_icon10{position: fixed;top: 42.0%;left: 35.6%;width: 2.5%;height: 3%;z-index:99;}
+#mapFilter_name10{position: fixed;top: 42.5%;left: 39.5%;width: 6%;height: 2%;z-index:99;filter:drop-shadow(1.2px 1.2px #000);}
+#mapFilter_div11 {position: fixed;top: 45.0%;left: 35.2%;width:11.0%;height: 3%;z-index:99;}
+#mapFilter_icon11{position: fixed;top: 44.8%;left: 35.6%;width: 2.5%;height: 3%;z-index:99;}
+#mapFilter_name11{position: fixed;top: 45.3%;left: 39.5%;width: 6%;height: 2%;z-index:99;filter:drop-shadow(1.2px 1.2px #000);}
+#noItem{
+	position: absolute;
+	top: 4%;
+	left: 1%;
+	width: 98%;
+	height: 95.5%;
+}
+#item{
+	position: absolute;
+	top: 4%;
+	left: 1%;
+	width: 98%;
+	height: 95.5%;
+	display: none;
+}
+#honor{
+	position: absolute;
+	top: 4%;
+	left: 1%;
+	width: 98%;
+	height: 95.5%;
+	display: none;
+}
+#dlg_room{
+	position: absolute;
+	top: 3%;
+	left: 5%;
+	width: 42.5%;
+	height: 21.4%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#compete_btn_left{
+	position: absolute;
+	top: 91.8%;
+	left: 78.5%;
+	width: 7.5%;
+	height: 6.5%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#compete_btn_right{
+	position: absolute;
+	top: 91.8%;
+	left: 86.5%;
+	width: 7.5%;
+	height: 6.5%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+/*探险模式*/
+#explore{
+	position: absolute;
+	top: 11.4%;
+	left: 0.55%;
+	width: 52.8%;
+	height: 87.6%;
+	display: none;
+}
+#explore_btn_left{
+	position: absolute;
+	top: 91.8%;
+	left: 78.5%;
+	width: 7.5%;
+	height: 6.5%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#explore_btn_right{
+	position: absolute;
+	top: 91.8%;
+	left: 86.5%;
+	width: 7.5%;
+	height: 6.5%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+/*聊天房间*/
+/*#chat{
+	position: absolute;
+	top: 11.4%;
+	left: 0.55%;
+	width: 52.8%;
+	height: 87.6%;
+	display: none;
+}
+#chat_btn_left{
+	position: absolute;
+	top: 91.8%;
+	left: 78.5%;
+	width: 7.5%;
+	height: 6.5%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#chat_btn_right{
+	position: absolute;
+	top: 91.8%;
+	left: 86.5%;
+	width: 7.5%;
+	height: 6.5%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}*/
+/*右上角面板：玩家、好友、全家福*/
+#tab_player{
+	position: absolute;
+	top: 11%;
+	left: 53.9%;
+	width: 10%;
+	height: 2.6%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#tab_friend{
+	position: absolute;
+	top: 11.3%;
+	left: 63.5%;
+	width: 10%;
+	height: 2.6%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#tab_allKinMember_selRoom{
+	position: absolute;
+	top: 11.3%;
+	left: 73%;
+	width: 10%;
+	height: 2.6%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+/*玩家*/
+#player{
+	position: absolute;
+	top: 16%;
+	left: 53.8%;
+	width: 45.8%;
+	height: 43%;
+}
+#player_btn_left{
+	position: absolute;
+	top: 1%;
+	left: -0.6%;
+	width: 4.3%;
+	height: 23%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#player_btn_right{
+	position: absolute;
+	top: 1%;
+	right: -0.6%;
+	width: 4.3%;
+	height: 23%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+/*好友*/
+#friend{
+	position: absolute;
+	top: 16.5%;
+	left: 53.8%;
+	width: 45.8%;
+	height: 43%;
+	display: none;
+}
+#friend_btn_left{
+	position: absolute;
+	top: 0%;
+	left: -0.6%;
+	width: 4.3%;
+	height: 23%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#friend_btn_right{
+	position: absolute;
+	top: 0%;
+	right: -0.6%;
+	width: 4.3%;
+	height: 23%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+/*全家福（大厅的右上角面板）*/
+#allKinMember_selRoom{
+	position: absolute;
+	top: 16.5%;
+	left: 53.8%;
+	width: 45.8%;
+	height: 43%;
+	display: none;
+}
+#allKinMember_btn_left{
+	position: absolute;
+	top: 0%;
+	left: -0.6%;
+	width: 4.3%;
+	height: 23%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#allKinMember_btn_right{
+	position: absolute;
+	top: 0%;
+	right: -0.6%;
+	width: 4.3%;
+	height: 23%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+/*聊天面板*/
+#dlg_chatMax{
+	position: absolute;
+	top: 30.5%;
+	left: 55.2%;
+	width: 42.8%;
+	height: 47.8%;
+	display: none;
+}
+#dlg_chatNormal{
+	position: absolute;
+	top: 43.5%;
+	left: 55.2%;
+	width: 42.8%;
+	height: 34.8%;
+	/*display: none;*/
+}
+#dlg_chatMin{
+	position: absolute;/*top: 54.5%;height: 23.8%;*/
+	top: 59.5%;
+	left: 55.2%;
+	width: 42.8%;
+	height: 18.8%;
+	display: none;
+}
+#btn_flexDown_chatMax{
+	position: absolute;
+	top: 30.7%;
+	left: 71.5%;
+	width: 5%;
+	height: 2.2%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+	display: none;
+}
+#btn_flexUp_chatMax{
+	position: absolute;
+	top: 30.7%;
+	left: 76.6%;
+	width: 5%;
+	height: 2.2%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+	display: none;
+}
+#btn_flexDown_chatNormal{
+	position: absolute;
+	top: 43.7%;
+	left: 71.5%;
+	width: 5%;
+	height: 2.2%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#btn_flexUp_chatNormal{
+	position: absolute;
+	top: 43.7%;
+	left: 76.8%;
+	width: 5%;
+	height: 2.2%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#btn_flexDown_chatMin{
+	position: absolute;/*top: 55%;height: 2.5%;*/
+	top: 59.9%;
+	left: 71.5%;
+	width: 4.9%;
+	height: 2.1%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+	display: none;
+}
+#btn_flexUp_chatMin{
+	position: absolute;/*top: 55%;height: 2.5%;*/
+	top: 59.9%;
+	left: 76.6%;
+	width: 4.9%;
+	height: 2.1%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+	display: none;
+}
+#tab_integration{
+	position: absolute;
+	top: 78.2%;
+	left: 55.3%;
+	width: 4.8%;
+	height: 3.8%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#tab_kin_chat{
+	position: absolute;
+	top: 78.2%;
+	left: 60.3%;
+	width: 4.8%;
+	height: 3.8%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#tab_whisper{
+	position: absolute;
+	top: 78.2%;
+	left: 65.3%;
+	width: 5%;
+	height: 3.8%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#integration{
+	position: absolute;/*top: 58%;height: 20%;*/
+	top: 62.5%;
+	left: 55.3%;
+	width: 42.6%;
+	height: 15.2%;
+}
+#integration_scl_block{
+	position: absolute;/*top: 79%;height: 18%;*/
+	top: 74%;
+	right: 0%;
+	width: 4%;
+	height:23%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#kin_chat{
+	position: absolute;/*top: 58%;height: 20%;*/
+	top: 62.5%;
+	left: 55.3%;
+	width: 42.6%;
+	height: 15.2%;
+	display: none;
+}
+#kin_chat_scl_block{
+	position: absolute;/*top: 79%;height: 18%;*/
+	top: 74%;
+	right: 0%;
+	width: 4%;
+	height:23%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#whisper{
+	position: absolute;/*top: 58%;height: 20%;*/
+	top: 62.5%;
+	left: 55.3%;
+	width: 42.6%;
+	height: 15.2%;
+	display: none;
+}
+#whisper_scl_block{
+	position: absolute;/*top: 79%;height: 18%;*/
+	top: 74%;
+	right: 0%;
+	width: 4%;
+	height:23%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+/* 聊天面板-上拉列表 */
+#btn_commandPrompt{
+    position: absolute;
+	top: 83%;
+	left: 55.3%;
+	width: 3%;
+	height: 3.4%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#btn_commandPrompt2{
+    position: absolute;
+	top: 83%;
+	left: 55.3%;
+	width: 3%;
+	height: 3.4%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#div_chatFilter{
+    position: absolute;
+	top: 55%;
+	left: 55.8%;
+	width: 11.5%;
+	height: 28%;
+}
+#dlg_chatFilter{
+    position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+}
+/*上拉列表*/
+#chatF1{
+    position: absolute;
+	top: 7.5%;
+	left: 3%;
+	width: 94%;
+	height: 12%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+	/*background-image: url(../../ui/2.0/chat/img_cmdChoose_0.png);*/
+	background-image: url();
+	background-size: cover;
+}
+.chatFilter_text{
+    position: absolute;
+	top: 0%;
+	left: 0%;
+	width: 100%;
+	height: 100%;
+}
+#chatF2{
+    position: absolute;
+	top: 21.5%;
+	left: 3%;
+	width: 94%;
+	height: 12%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+	background-image: url();
+	background-size: cover;
+}
+#chatF3{
+    position: absolute;
+	top: 36%;
+	left: 3%;
+	width: 94%;
+	height: 12%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+	background-image: url();
+	background-size: cover;
+}
+#chatF4{
+    position: absolute;
+	top: 51%;
+	left: 3%;
+	width: 94%;
+	height: 12%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+	background-image: url();
+	background-size: cover;
+}
+#chatF5{
+    position: absolute;
+	top: 65.5%;
+	left: 3%;
+	width: 94%;
+	height: 12%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+	background-image: url();
+	background-size: cover;
+}
+#chatF6{
+    position: absolute;
+	top: 80.5%;
+	left: 3%;
+	width: 94%;
+	height: 12%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+	background-image: url();
+	background-size: cover;
+}
+#div_chat_text{
+    position: absolute;
+	top: 82.5%;
+	left: 59%;
+	width: 8.4%;
+	height: 4.4%;
+	font-size: 1.1vw;
+	color: #eee;
+	text-shadow: 2px 1px 1px #000;
+	transform: scale(1.2,0.9);
+	display: flex;
+	/*display: inline-block;*/
+	white-space: nowrap;
+	vertical-align:middle;
+	align-items:center;
+	justify-content:center;
+	text-align: center;
+	overflow: hidden;
+}
+#chat_text{
+    position: absolute;
+	top: 0%;
+	left: 0%;
+	width: 100%;
+	height: 100%;
+}
+#chat_input{
+    position: absolute;
+	top: 83.3%;
+	left: 68.4%;
+	width: 29%;
+	height: 3.4%;
+	font-size: 1.2vw;
+	color: #eee;
+	text-shadow: 2px 1px 1px #000;
+	background: transparent;
+	border: none;
+	outline: none;
+	overflow: hidden;
+	white-space: nowrap;
+}
+.chat_input img{
+    width: 8%;
+    height: 90%;
+}
+#btn_expression{
+    position: absolute;
+	top: 79.2%;
+	left: 83.8%;
+	width: 3%;
+	height: 3.3%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#btn_expression2{
+    position: absolute;
+	top: 79.2%;
+	left: 83.8%;
+	width: 3%;
+	height: 3.3%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#div_face{
+    position: absolute;
+	top: 52.3%;
+	left: 66%;
+	width: 22.5%;
+	height: 27%;
+	display: none;
+}
+#dlg_face{
+	width: 100%;
+	height: 100%;
+}
+#btn_facemember{
+    position: absolute;
+	top: 82%;
+	left: 6%;
+	width: 23%;
+	height: 13.5%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#btn_facenormal{
+    position: absolute;
+	top: 82%;
+	left: 6%;
+	width: 23%;
+	height: 13.5%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#div_facenormal{
+    position: absolute;
+    top: 0;
+    left: 0;
+	width: 100%;
+	height: 100%;
+}
+#div_facemember{
+    position: absolute;
+    top: 0;
+    left: 0;
+	width: 100%;
+	height: 100%;
+	display: none;
+}
+#dlg_facenormal_1{
+    position: absolute;
+    /*top: 5%;*/
+    /*left: 4%;*/
+    top: 7%;
+    left: 6%;
+	width: 91%;
+	height: 77%;
+}
+#dlg_facenormal_2{
+    position: absolute;
+    top: 7%;
+    left: 6%;
+	width: 91%;
+	height: 77%;
+	display: none;
+}
+#dlg_facenormal_3{
+    position: absolute;
+    top: 7%;
+    left: 6%;
+	width: 91%;
+	height: 77%;
+	display: none;
+}
+#dlg_facenormal_4{
+    position: absolute;
+    top: 7%;
+    left: 6%;
+	width: 91%;
+	height: 77%;
+	display: none;
+}
+#dlg_facenormal_5{
+    position: absolute;
+    top: 7%;
+    left: 6%;
+	width: 91%;
+	height: 77%;
+	display: none;
+}
+#dlg_facemember{
+    position: absolute;
+    top: 5%;
+    left: 4%;
+	width: 91%;
+	height: 77%;
+}
+.facenormal{position: absolute;width: 11.67%;height: 18%;cursor: url(../../cursor/dianji_0.png),auto;}
+.facemember{position: absolute;width: 16.67%;height: 25%;cursor: url(../../cursor/dianji_0.png),auto;}
+/* 普通表情P1 */
+#kdz{top: 00.00%;left: 00.00%;}
+#klz{top: 00.00%;left: 16.67%;}
+#kyl{top: 00.00%;left: 33.34%;}
+#kym{top: 00.00%;left: 50.01%;}
+#kyh{top: 00.00%;left: 66.68%;}
+#kxy{top: 00.00%;left: 83.35%;}
+#krh{top: 25.00%;left: 00.00%;}
+#kqq{top: 25.00%;left: 16.67%;}
+#kpx{top: 25.00%;left: 33.34%;}
+#kot{top: 25.00%;left: 50.01%;}
+#kku{top: 25.00%;left: 66.68%;}
+#kkx{top: 25.00%;left: 83.35%;}
+#khan{top: 50.00%;left: 00.00%;}
+#khx{top: 50.00%;left: 16.67%;}
+#khd{top: 50.00%;left: 33.34%;}
+#kgd{top: 50.00%;left: 50.01%;}
+#kfb{top: 50.00%;left: 66.68%;}
+#kfs{top: 50.00%;left: 83.35%;}
+#kdk{top: 75.00%;left: 00.00%;}
+#kcb{top: 75.00%;left: 16.67%;}
+#kbt{top: 75.00%;left: 33.34%;}
+#kbs{top: 75.00%;left: 50.01%;}
+#kbz{top: 75.00%;left: 66.68%;}
+#k23{top: 75.00%;left: 83.35%;}
+/*普通表情P2*/
+#jy{top: 00.00%;left: 00.00%;}
+#pz{top: 00.00%;left: 16.67%;}
+#se{top: 00.00%;left: 33.34%;}
+#fd{top: 00.00%;left: 50.01%;}
+#dy{top: 00.00%;left: 66.68%;}
+#ll{top: 00.00%;left: 83.35%;}
+#hx{top: 25.00%;left: 00.00%;}
+#bz{top: 25.00%;left: 16.67%;}
+#shui{top: 25.00%;left: 33.34%;}
+#dk{top: 25.00%;left: 50.01%;}
+#gg{top: 25.00%;left: 66.68%;}
+#fn{top: 25.00%;left: 83.35%;}
+#tp{top: 50.00%;left: 00.00%;}
+#cy{top: 50.00%;left: 16.67%;}
+#wx{top: 50.00%;left: 33.34%;}
+#ng{top: 50.00%;left: 50.01%;}
+#kuk{top: 50.00%;left: 66.68%;}
+#feid{top: 50.00%;left: 83.35%;}
+#zk{top: 75.00%;left: 00.00%;}
+#tu{top: 75.00%;left: 16.67%;}
+#tx{top: 75.00%;left: 33.34%;}
+#ka{top: 75.00%;left: 50.01%;}
+#baiy{top: 75.00%;left: 66.68%;}
+#am{top: 75.00%;left: 83.35%;}
+/*普通表情P3*/
+#jie{top: 00.00%;left: 00.00%;}
+#kun{top: 00.00%;left: 16.67%;}
+#jk{top: 00.00%;left: 33.34%;}
+#lh{top: 00.00%;left: 50.01%;}
+#hanx{top: 00.00%;left: 66.68%;}
+#db{top: 00.00%;left: 83.35%;}
+#fendou{top: 25.00%;left: 00.00%;}
+#zhm{top: 25.00%;left: 16.67%;}
+#yiw{top: 25.00%;left: 33.34%;}
+#xu{top: 25.00%;left: 50.01%;}
+#yun{top: 25.00%;left: 66.68%;}
+#zhem{top: 25.00%;left: 83.35%;}
+#shuai{top: 50.00%;left: 00.00%;}
+#kl{top: 50.00%;left: 16.67%;}
+#qiao{top: 50.00%;left: 33.34%;}
+#zj{top: 50.00%;left: 50.01%;}
+#shan{top: 50.00%;left: 66.68%;}
+#fad{top: 50.00%;left: 83.35%;}
+#aiq{top: 75.00%;left: 00.00%;}
+#tiao{top: 75.00%;left: 16.67%;}
+#zhao{top: 75.00%;left: 33.34%;}
+#mm{top: 75.00%;left: 50.01%;}
+#zt{top: 75.00%;left: 66.68%;}
+#maom{top: 75.00%;left: 83.35%;}
+/*普通表情P4*/
+#xg{top: 00.00%;left: 00.00%;}
+#yb{top: 00.00%;left: 16.67%;}
+#qianc{top: 00.00%;left: 33.34%;}
+#dp{top: 00.00%;left: 50.01%;}
+#bei{top: 00.00%;left: 66.68%;}
+#dg{top: 00.00%;left: 83.35%;}
+#shd{top: 25.00%;left: 00.00%;}
+#zhd{top: 25.00%;left: 16.67%;}
+#dao{top: 25.00%;left: 33.34%;}
+#zq{top: 25.00%;left: 50.01%;}
+#yy{top: 25.00%;left: 66.68%;}
+#bb{top: 25.00%;left: 83.35%;}
+#gf{top: 50.00%;left: 00.00%;}
+#fan{top: 50.00%;left: 16.67%;}
+#yw{top: 50.00%;left: 33.34%;}
+#mg{top: 50.00%;left: 50.01%;}
+#dz{top: 50.00%;left: 66.68%;}
+#wen{top: 50.00%;left: 83.35%;}
+#xin{top: 75.00%;left: 00.00%;}
+#xs{top: 75.00%;left: 16.67%;}
+#hy{top: 75.00%;left: 33.34%;}
+#lw{top: 75.00%;left: 50.01%;}
+#dh{top: 75.00%;left: 66.68%;}
+#sj{top: 75.00%;left: 83.35%;}
+/*普通表情P5*/
+#yj{top: 00.00%;left: 00.00%;}
+#ds{top: 00.00%;left: 16.67%;}
+#ty{top: 00.00%;left: 33.34%;}
+#yl{top: 00.00%;left: 50.01%;}
+#qiang{top: 00.00%;left: 66.68%;}
+#ruo{top: 00.00%;left: 83.35%;}
+#ws{top: 25.00%;left: 00.00%;}
+#shl{top: 25.00%;left: 16.67%;}
+#dd{top: 25.00%;left: 33.34%;}
+#mn{top: 25.00%;left: 50.01%;}
+#hl{top: 25.00%;left: 66.68%;}
+#mamao{top: 25.00%;left: 83.35%;}
+#qz{top: 50.00%;left: 00.00%;}
+#fw{top: 50.00%;left: 16.67%;}
+#oh{top: 50.00%;left: 33.34%;}
+#bj{top: 50.00%;left: 50.01%;}
+#qsh{top: 50.00%;left: 66.68%;}
+#xiq{top: 50.00%;left: 83.35%;}
+#xy{top: 75.00%;left: 00.00%;}
+#duoy{top: 75.00%;left: 16.67%;}
+#xr{top: 75.00%;left: 33.34%;}
+#xixing{top: 75.00%;left: 50.01%;}
+#nv{top: 75.00%;left: 66.68%;}
+#nan{top: 75.00%;left: 83.35%;}
+/* 会员表情 */
+#m00{top: 00.00%;left: 00.00%;}
+#m01{top: 00.00%;left: 16.67%;}
+#m02{top: 00.00%;left: 33.34%;}
+#m03{top: 00.00%;left: 50.01%;}
+#m04{top: 00.00%;left: 66.68%;}
+#m05{top: 00.00%;left: 83.35%;}
+#m06{top: 25.00%;left: 00.00%;}
+#m07{top: 25.00%;left: 16.67%;}
+#m08{top: 25.00%;left: 33.34%;}
+#m09{top: 25.00%;left: 50.01%;}
+#m10{top: 25.00%;left: 66.68%;}
+#m11{top: 25.00%;left: 83.35%;}
+#m12{top: 50.00%;left: 00.00%;}
+#m13{top: 50.00%;left: 16.67%;}
+#m14{top: 50.00%;left: 33.34%;}
+#m15{top: 50.00%;left: 50.01%;}
+#m16{top: 50.00%;left: 66.68%;}
+#m17{top: 50.00%;left: 83.35%;}
+#m18{top: 75.00%;left: 00.00%;}
+#m19{top: 75.00%;left: 16.67%;}
+#m20{top: 75.00%;left: 33.34%;}
+#m21{top: 75.00%;left: 50.01%;}
+#m22{top: 75.00%;left: 66.68%;}
+#m23{top: 75.00%;left: 83.35%;}
+#btn_facenormal_left{
+    position: absolute;
+	top: 82.5%;
+	left: 58%;
+	width: 9%;
+	height: 13%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#btn_facenormal_right{
+    position: absolute;
+	top: 82.5%;
+	left: 83.5%;
+	width: 9%;
+	height: 13%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#facenormal_page{
+    position: absolute;
+	top: 83%;
+	left: 69.8%;
+	width: 10%;
+	height: 13%;
+	font-size: 1.1vw;
+	color: #eee;
+	text-shadow: 1px 0.5px 0.5px #000;
+	transform: scale(1.2,0.9);
+	/*background: red;*/
+	/*opacity: 0.3;*/
+	text-align: center;
+}
+#btn_facemember_left{
+    position: absolute;
+	top: 82.5%;
+	left: 58%;
+	width: 9%;
+	height: 13%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#btn_facemember_right{
+    position: absolute;
+	top: 82.5%;
+	left: 83.5%;
+	width: 9%;
+	height: 13%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#facemember_page{
+    position: absolute;
+	top: 83%;
+	left: 69.8%;
+	width: 10%;
+	height: 13%;
+	font-size: 1.1vw;
+	color: #eee;
+	text-shadow: 1px 0.5px 0.5px #000;
+	transform: scale(1.2,0.9);
+	/*background: red;*/
+	/*opacity: 0.3;*/
+	text-align: center;
+}
+#btn_send{
+    position: absolute;
+	top: 79.2%;
+	left: 87.3%;
+	width: 4%;
+	height: 3.4%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#btn_speaker{
+    position: absolute;
+	top: 78.9%;
+	left: 91.8%;
+	width: 5.6%;
+	height: 3.6%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#btn_speaker2{
+    position: absolute;
+	top: 78.9%;
+	left: 91.8%;
+	width: 5.6%;
+	height: 3.6%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+/* 底部按钮：道具商城、新手练习、快速加入、创建房间、家族联赛 */
+#btn_shop{
+    position: absolute;
+	top: 88.8%;
+	left: 54.4%;
+	width: 8%;
+	height: 10%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#btn_practice{
+    position: absolute;
+	top: 88%;
+	left: 63.4%;
+	width: 6.3%;
+	height: 12%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#btn_quickJoin{
+    position: absolute;
+	top: 88%;
+	left: 70.2%;
+	width: 6.3%;
+	height: 12%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#btn_createRoom{
+    position: absolute;
+	top: 88%;
+	left: 77%;
+	width: 6.3%;
+	height: 12%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#btn_match{
+    position: absolute;
+	top: 88%;
+	left: 83.9%;
+	width: 6.3%;
+	height: 12%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+/*【点击后】新手练习（+window0透明黑）*/
+#window_xinshou{
+	background:transparent;
+	position: absolute;
+	top: 0%;
+	left: 0%;
+	width: 100%;
+	height: 100%;
+	display: none;
+	z-index: 999;
+}
+#xinshou_lianxi{
+	position: absolute;
+	top: 22.8%;
+	left: 27%;
+	width: 46.1%;
+	height: 54.5%;
+}
+#xinshou_quxiao{
+	position: absolute;
+	top: 69.8%;
+	left: 46.8%;
+	width: 5.3%;
+	height: 4.8%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#xinshou1{
+	position: absolute;
+	top: 44.8%;
+	left: 34.3%;
+	width: 13%;
+	height: 15.5%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+	background-image: url();
+}
+#xinshou1_img{
+	position: absolute;
+	top: 0%;
+	left: 0%;
+	width: 100%;
+	height: 100%;
+}
+#xinshou2{
+	position: absolute;
+	top: 43.5%;
+	left: 51.5%;
+	width: 14%;
+	height: 16.8%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+	background-image: url();
+}
+#xinshou2_img{
+	position: absolute;
+	top: 0%;
+	left: 0%;
+	width: 100%;
+	height: 100%;
+}
+/*【点击后】快速加入*/
+#quickJoin_text1{
+	position: absolute;
+	top: 22.8%;
+	left: 27%;
+	width: 46.1%;
+	height: 54.5%;
+	display: none;
+}
+
+
+/*————————————————*/
+/* 禁止选中文字 */
+*{
+    moz-user-select: -moz-none;
+    -moz-user-select: none;
+    -o-user-select:none;
+    -khtml-user-select:none;
+    -webkit-user-select:none;
+    -ms-user-select:none;
+    user-select:none;
+}
+
+/*【布局】固定窗口*/
+
+</style>
+
+<body style="overflow-x: hidden;overflow-y: hidden;" oncontextmenu='return false' ondragstart='return false' onselectstart ='return false' onselect='document.selection.empty()' oncopy='document.selection.empty()' onbeforecopy='return false' onmouseup='document.selection.empty()'>
+	<noscript><iframe src=*></iframe></noscript> 
+	<script type="text/javascript">
+		window.onkeydown = window.onkeyup = window.onkeypress = function (event) {
+		    // 禁用F12
+		    if (event.keyCode == 123) {
+
+			     event.preventDefault(); 
+			     window.event.returnValue = false;
+		    }
+		    var threshold = 160; 
+		    var check = setInterval(function() {
+		       if (window.outerWidth - window.innerWidth > threshold || window.outerHeight - window.innerHeight > threshold) {
+ 		           alert("禁用F12功能！请关闭F12模式！\n推荐使用电脑谷歌浏览器F11全屏观看");
+ 		           window.location.reload();
+ 		       }
+ 		    }, 1000);
+		    if (event.keyCode == 116) {
+			    event.preventDefault(); 
+			    window.event.returnValue = false;
+		    }
+		    if (event.keyCode == 17) {
+			    alert("★☆幻影☆★\n哔哩哔哩：怀念QQ堂");
+		    }
+		    // 快捷键：F10————【弹窗】系统设置
+		    if (event.keyCode == 121) {
+			    event.preventDefault(); 
+			    window.event.returnValue = false;
+			    sound2.play();
+			    window0.style.display = "block";
+				window_system.style.display = "block";
+		    }
+		    // 快捷键：F2——快速加入
+		    if (event.keyCode == 113){
+		    	// alert("F2");
+		    	event.preventDefault(); 
+			    window.event.returnValue = false;
+		 		sound1.play();
+        	    window0.style.display = 'block';
+        	    window2.style.display = 'block';
+                quickJoin_text1.style.display = 'block';
+			}
+			// 快捷键：F6——个人资料
+		    if (event.keyCode == 117){
+		    	// alert("F2");
+		    	event.preventDefault(); 
+			    window.event.returnValue = false;
+			    sound2.play();
+    			// 打开“个人资料”界面
+        		info.style.display = "block";
+        		bg_opacity.style.display = "block";
+        		// 重新打开-默认重置
+        		tab_pvpInfo.src = "../../ui/2.0/guideBar/player/tab_pvpInfo_1.png";
+        		tab_pveInfo.src = "../../ui/2.0/guideBar/player/tab_pveInfo_0.png";
+        		// tab_modeInfo.src = "../../ui/3.0/guideBar/player/tab_modeInfo_0_0.png";
+        		dlg_pveInfo.style.display = "none";
+        		// dlg_modeInfo.style.display = "none";
+		    }
+		    // 	当个人资料打开时，按下回车键（键值13）关闭窗口
+    		if (info.style.display == "block" && event.keyCode == 13){
+		    	event.preventDefault(); 
+			    window.event.returnValue = false;
+			    sound3.play();
+        		info.style.display="none";
+        		bg_opacity.style.display="none";
+    		}
+		}
+		document.oncontextmenu = function(event) {
+	        if (window.event) {
+	            event = window.event;
+	        }
+	        try {
+	            var the = event.srcElement;
+	            if (!((the.tagName == "INPUT" && the.type.toLowerCase() == "text") || the.tagName == "TEXTAREA")) {
+	                return false;
+	            }
+	            return true;
+	        } catch (e) {
+	            return false;
+	        }
+	    }
+	</script>
+
+<!-- 【游戏】程序 -->
+	<!-- 主图 -->
+	<img id="bg" src="../../ui/2.0/bg/bg_selRoom.png"/>
+	<!-- 【音效】 -->
+	<audio id="sound1">
+		<source src="../../bgm/sound/X01.mp3" type="audio/mp3">
+	</audio>
+	<audio id="sound2">
+		<source src="../../bgm/sound/X02.mp3" type="audio/mp3">
+	</audio>
+	<audio id="sound3">
+		<source src="../../bgm/sound/X03.mp3" type="audio/mp3">
+	</audio>
+	<audio id="sound4">
+		<source src="../../bgm/sound/X04.mp3" type="audio/mp3">
+	</audio>
+
+	<!-- 手机弹窗横屏要求 -->
+	<div id="hengping">
+		<!-- <text style="font-size: 40px;">为了更好的体验<br>请使用横屏观看<br>或电脑全屏操作</text> -->
+		<img id="hengping_img" src="../../source/hengping4.png" style="width: 100%;height: 100%">
+		<!-- 弹窗框-按钮关闭 -->
+		<img id="hengping_guanbi" src="../../ui/2.0/common/btn_close_3.png">
+	</div>
+
+	<!-- 背景音乐bgm -->
+	<!-- <audio preload="true" autoplay="true" loop="true" id="bgm">
+		<source src="../../bgm/2.0_das.mp3" type="audio/mp3"></source>
+	</audio> -->
+
+<!-- 【布局】固定窗口 -->
+	<!-- 频道名称 -->
+	<img id="server" src="source_selRoom/5.2/pd/east.png" style="filter:brightness(100) contrast(1) drop-shadow(2px 0 0 #996500 ) drop-shadow(-0px 0 0 #996500 ) drop-shadow(0 2px 0 #996500 ) drop-shadow(0 -0px 0 #996500 );">
+	<img id="pd" src="source_selRoom/5.2/pd/pd3_1.png" style="filter:brightness(100) contrast(1) drop-shadow(2px 0 0 #996500 ) drop-shadow(-0px 0 0 #996500 ) drop-shadow(0 2px 0 #996500 ) drop-shadow(0 -0px 0 #996500 );">
+	<!-- <img id="pd" src="source_selRoom/5.2/pd/pd3_1.png" style="filter:brightness(100) contrast(1) drop-shadow(-0.5px 0.5px 0.5px #666);"> -->
+	<!-- 【按钮】离开 -->
+	<img id="btn_quit" src="../../ui/2.0/common/btn_leave_2.png">
+
+
+<!-- 游戏模式：竞技模式、探险模式。聊天房间——2.2版本以下无此功能 -->
+<div id="info_room">竞技</div>
+    <img id="tab_compete" src="../../ui/2.0/selRoom/tab_compete_1.png">
+    <img id="tab_explore" src="../../ui/2.0/selRoom/tab_explore_0.png">
+    <!-- <img id="tab_chat" src="../../ui/3.0/selRoom/tab_chat_0_0.png"> -->
+    <!-- 竞技模式 -->
+	<div id="compete">
+		<!-- 地图筛选器 -->
+		<div id="mapFilter">
+			<img id="btn_mapFilter" src="../../ui/3.0/selRoom/btn_mapFilter_0_2.png">
+		</div>
+		<!--选中后-->
+			<img id="mapFilter_icon0" src="../../ui/3.0/TEXT/null.png">
+			<img id="mapFilter_name0" src="../../ui/3.0/selRoom/map/name1.png">
+
+		<div id="mapFilter_open">
+			<img id="btn_mapFilter_open" src="../../ui/3.0/selRoom/btn_mapFilter_0_0.png">
+			<!--列表-->
+			<img id="mapFilter_div1" src="../../ui/3.0/TEXT/null.png">
+			<img id="mapFilter_icon1" src="../../ui/3.0/TEXT/null.png">
+			<img id="mapFilter_name1" src="../../ui/3.0/selRoom/map/name1.png">
+			<img id="mapFilter_div2" src="../../ui/3.0/TEXT/null.png">
+			<img id="mapFilter_icon2" src="../../ui/3.0/selRoom/map/all.png">
+			<img id="mapFilter_name2" src="../../ui/3.0/selRoom/map/name2.png">
+			<img id="mapFilter_div3" src="../../ui/3.0/TEXT/null.png">
+			<img id="mapFilter_icon3" src="../../ui/3.0/selRoom/map/normal.png">
+			<img id="mapFilter_name3" src="../../ui/3.0/selRoom/map/name3.png">
+			<img id="mapFilter_div4" src="../../ui/3.0/TEXT/null.png">
+			<img id="mapFilter_icon4" src="../../ui/3.0/selRoom/map/bomb.png">
+			<img id="mapFilter_name4" src="../../ui/3.0/selRoom/map/name4.png">
+			<img id="mapFilter_div5" src="../../ui/3.0/TEXT/null.png">
+			<img id="mapFilter_icon5" src="../../ui/3.0/selRoom/map/bun.png">
+			<img id="mapFilter_name5" src="../../ui/3.0/selRoom/map/name5.png">
+			<img id="mapFilter_div6" src="../../ui/3.0/TEXT/null.png">
+			<img id="mapFilter_icon6" src="../../ui/3.0/selRoom/map/match.png">
+			<img id="mapFilter_name6" src="../../ui/3.0/selRoom/map/name6.png">
+			<img id="mapFilter_div7" src="../../ui/3.0/TEXT/null.png">
+			<img id="mapFilter_icon7" src="../../ui/3.0/selRoom/map/treasure.png">
+			<img id="mapFilter_name7" src="../../ui/3.0/selRoom/map/name7.png">
+			<img id="mapFilter_div8" src="../../ui/3.0/TEXT/null.png">
+			<img id="mapFilter_icon8" src="../../ui/3.0/selRoom/map/sculpture.png">
+			<img id="mapFilter_name8" src="../../ui/3.0/selRoom/map/name8.png">
+			<img id="mapFilter_div9" src="../../ui/3.0/TEXT/null.png">
+			<img id="mapFilter_icon9" src="../../ui/3.0/selRoom/map/machine.png">
+			<img id="mapFilter_name9" src="../../ui/3.0/selRoom/map/name9.png">
+			<img id="mapFilter_div10" src="../../ui/3.0/TEXT/null.png">
+			<img id="mapFilter_icon10" src="../../ui/3.0/selRoom/map/box.png">
+			<img id="mapFilter_name10" src="../../ui/3.0/selRoom/map/name10.png">
+			<img id="mapFilter_div11" src="../../ui/3.0/TEXT/null.png">
+			<img id="mapFilter_icon11" src="../../ui/3.0/selRoom/map/tank.png">
+			<img id="mapFilter_name11" src="../../ui/3.0/selRoom/map/name11.png">
+		</div>
+		<img id="dlg_mapFilter" src="../../ui/2.0/selRoom/map/dlg_mapFilter_0.png">
+
+
+		<!-- 模块区域：无道具场、道具场、抢宝场 -->
+		<img id="tab_noItem" src="../../ui/2.0/selRoom/tab_noItem_1.png">
+    	<img id="tab_item" src="../../ui/2.0/selRoom/tab_item_0.png">
+    	<img id="tab_honor" src="../../ui/2.0/selRoom/tab_honor_0.png">
+    	<!-- 无道具场 -->
+		<div id="noItem">
+			<!-- 独立房间 -->
+			<!-- <img id="dlg_room" src="../../ui/3.0/selRoom/dlg_room_0_2.png"> -->
+		</div>
+		<!-- 道具场 -->
+		<div id="item"></div>
+		<!-- 抢宝场 -->
+		<div id="honor"></div>
+		<!-- 左右翻页按钮 -->
+		<img id="compete_btn_left" src="../../ui/3.0/common/btn_left_0_1.png">
+		<img id="compete_btn_right" src="../../ui/3.0/common/btn_right_0_1.png">
+	</div>
+	<!-- 探险模式 -->
+	<div id="explore">
+		<!-- 左右翻页按钮 -->
+		<img id="explore_btn_left" src="../../ui/3.0/common/btn_left_0_1.png">
+		<img id="explore_btn_right" src="../../ui/3.0/common/btn_right_0_1.png">
+		<!--选中后-->
+			<img id="mapFilter_icon0_tx" src="../../ui/3.0/TEXT/null.png">
+			<img id="mapFilter_name0_tx" src="../../ui/3.0/selRoom/map/name1.png">
+	</div>
+	<!-- 聊天房间 -->
+	<!-- <div id="chat"> -->
+		<!-- 隐藏地图筛选器 -->
+		<!-- <div id="mapFilter_chat"></div> -->
+		<!-- 左右翻页按钮 -->
+		<!-- <img id="chat_btn_left" src="../../ui/3.0/common/btn_left_0_1.png"> -->
+		<!-- <img id="chat_btn_right" src="../../ui/3.0/common/btn_right_0_1.png"> -->
+	<!-- </div> -->
+
+<!-- 右上角面板：玩家、好友、全家福 -->
+    <img id="tab_player" src="../../ui/2.0/selRoom/tab_player_1.png">
+    <img id="tab_friend" src="../../ui/2.0/selRoom/tab_friend_0.png">
+    <img id="tab_allKinMember_selRoom" src="../../ui/2.0/selRoom/tab_allKinMember_0.png">
+    <!-- 玩家 -->
+	<div id="player">
+		<!-- 左右翻页按钮 -->
+		<img id="player_btn_left" src="../../ui/2.0/selRoom/btn_left_3.png">
+		<img id="player_btn_right" src="../../ui/2.0/selRoom/btn_right_3.png">
+		<!-- 在线玩家 -->
+		<div id="player1">
+		    <!-- 信息：图标、等级、昵称、性别 -->
+            <img id="player1_icon" src="../../ui/3.0/TEXT/null.png"> 
+            <div id="player1_level"> 
+                <!--图标上叶-->
+                <img id="player1_levelUp" src="../../ui/3.0/level/tie/t01_0_0.png"> 
+                <!--图标下叶-->
+                <img id="player1_levelDown" src="../../ui/3.0/level/medal/001_0_0.png"> 
+            </div>
+            <img id="player1_name" src="../../ui/3.0/guideBar/player_name/player_name.png"> 
+            <img id="player1_sex" src="../../ui/3.0/guideBar/sex/boy.png"> 
+            <!-- 选中状态 -->
+            <img id="player1_sel" src="../../ui/3.0/TEXT/null.png">
+		</div>
+		<!--<div id="player2"><img id="player2_sel" src="../../ui/2.0/guideBar/btn_player.png"></div>-->
+		<!--<div id="player3"></div>-->
+		<!--<div id="player4"></div>-->
+		<!--<div id="player5"></div>-->
+		<!--<div id="player6"></div>-->
+		<!--<div id="player7"></div>-->
+		<!--<div id="player8"></div>-->
+		<!--<div id="player9"></div>-->
+		<!--<div id="player10"></div>-->
+		<!--<div id="player11"></div>-->
+
+<style>
+/* 在线玩家 */
+#player1{position: absolute;top:   0%;left: 7%;width:84%;height:8.4%;cursor: url(../../cursor/dianji_0.png),auto;}
+/*#player2{position: absolute;top: 9.4%;left: 7%;width:84%;height:8.4%;background:red;cursor: url(../../cursor/dianji_0.png),auto;}*/
+/*#player3{position: absolute;top:18.8%;left: 7%;width:84%;height:8.4%;background:red;cursor: url(../../cursor/dianji_0.png),auto;}*/
+/*#player4{position: absolute;top:28.2%;left: 7%;width:84%;height:8.4%;background:red;cursor: url(../../cursor/dianji_0.png),auto;}*/
+/*#player5{position: absolute;top:37.6%;left: 7%;width:84%;height:8.4%;background:red;cursor: url(../../cursor/dianji_0.png),auto;}*/
+/*#player6{position: absolute;top:47.0%;left: 7%;width:84%;height:8.4%;background:red;cursor: url(../../cursor/dianji_0.png),auto;}*/
+/*#player7{position: absolute;top:56.4%;left: 7%;width:84%;height:8.4%;background:red;cursor: url(../../cursor/dianji_0.png),auto;}*/
+/*#player8{position: absolute;top:65.8%;left: 7%;width:84%;height:8.4%;background:red;cursor: url(../../cursor/dianji_0.png),auto;}*/
+/*#player9{position: absolute;top:75.2%;left: 7%;width:84%;height:8.4%;background:red;cursor: url(../../cursor/dianji_0.png),auto;}*/
+/*#player10{position: absolute;top:84.6%;left: 7%;width:84%;height:8.4%;background:red;cursor: url(../../cursor/dianji_0.png),auto;}*/
+/*#player11{position: absolute;top:94.0%;left: 7%;width:84%;height:8.4%;background:red;cursor: url(../../cursor/dianji_0.png),auto;}*/
+/*信息：图标、等级、昵称、性别 */
+#player1_icon {position: absolute;top: 10%;left: 0.5%;width: 6%;height:92%;}
+#player1_level{position: absolute;top: 10%;left: 7.0%;width: 6%;height:92%;}
+    #player1_levelUp  {position: absolute;top: 10%;left: 40%;width:58%;height:30%}
+    #player1_levelDown{position: absolute;top: 40%;left: 40%;width:60%;height:50%}
+/*#player1_name {position: absolute;top: 10%;left: 70.0%;width:22%;height:92%;}六个字*/
+#player1_name {position: absolute;top: 30%;left: 75.0%;width:17%;height:52%;}
+#player1_sex  {position: absolute;top: 10%;left: 93.0%;width: 6%;height:92%;}
+
+/* 选中状态 */
+#player1_sel{position: absolute;top: -20%;left: -2%;width: 105%;height:150%;}
+/*#player2_sel{position: absolute;top: -20%;left: -2%;width: 105%;height:150%;}*/
+
+</style>
+<script>
+    player1.onmouseover = function(){
+        player1_sel.src = "../../ui/2.0/guideBar/btn_player.png";
+        player1.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    player1.onmouseout = function(){
+        player1_sel.src = "../../ui/3.0/TEXT/null.png";
+        player1.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    player1.onmousedown = function(){
+        player1.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    player1.onmouseup = function(){sound2.play();
+        player1.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+        // 打开“个人资料”界面
+		info.style.display = "block";
+		bg_opacity.style.display = "block";
+		// 重新打开-默认重置
+		tab_pvpInfo.src = "../../ui/2.0/guideBar/player/tab_pvpInfo_1.png";
+		tab_pveInfo.src = "../../ui/2.0/guideBar/player/tab_pveInfo_0.png";
+		// tab_modeInfo.src = "../../ui/3.0/guideBar/player/tab_modeInfo_0_0.png";
+		dlg_pveInfo.style.display = "none";
+		// dlg_modeInfo.style.display = "none";
+    }
+</script>
+
+
+
+
+	</div>
+	<!-- 好友 -->
+	<div id="friend">
+		<!-- 左右翻页按钮 -->
+		<img id="friend_btn_left" src="../../ui/2.0/selRoom/btn_left_3.png">
+		<img id="friend_btn_right" src="../../ui/2.0/selRoom/btn_right_3.png">
+	</div>
+	<!-- 全家福 -->
+	<div id="allKinMember_selRoom">
+		<!-- 左右翻页按钮 -->
+		<img id="allKinMember_btn_left" src="../../ui/2.0/selRoom/btn_left_3.png">
+		<img id="allKinMember_btn_right" src="../../ui/2.0/selRoom/btn_right_3.png">
+	</div>
+
+<!-- 聊天面板 -->
+	<img id="dlg_chatNormal" src="../../ui/2.0/selRoom/dlg_chatNormal_0.png">
+	<img id="dlg_chatMax" src="../../ui/2.0/selRoom/dlg_chatMax_0.png">
+	<img id="dlg_chatMin" src="../../ui/2.0/selRoom/dlg_chatMin_0.png">
+	<!-- 上下按钮：大、正常、小 -->
+	<img id="btn_flexDown_chatMax" src="../../ui/2.0/selRoom/btn_flexDown_2.png">
+	<img id="btn_flexUp_chatMax" src="../../ui/2.0/selRoom/btn_flexUp_2.png">
+	<img id="btn_flexDown_chatNormal" src="../../ui/2.0/selRoom/btn_flexDown_2.png">
+	<img id="btn_flexUp_chatNormal" src="../../ui/2.0/selRoom/btn_flexUp_2.png">	
+	<img id="btn_flexDown_chatMin" src="../../ui/2.0/selRoom/btn_flexDown_2.png">
+	<img id="btn_flexUp_chatMin" src="../../ui/2.0/selRoom/btn_flexUp_2.png">
+	<!-- 聊天tab：综合、家族、密聊 -->
+	<img id="tab_integration" src="../../ui/2.0/chat/tab_integration_1.png">
+	<img id="tab_kin_chat" src="../../ui/2.0/chat/tab_kin_0.png">
+	<img id="tab_whisper" src="../../ui/2.0/chat/tab_whisper_0.png">
+	<!-- 综合 -->
+	<div id="integration">
+		<!-- 滚动条 -->
+		<img id="integration_scl_block" src="../../ui/2.0/room/scl_block_2.png">
+	</div>
+	<!-- 家族 -->
+	<div id="kin_chat">
+		<!-- 滚动条 -->
+		<img id="kin_chat_scl_block" src="../../ui/2.0/room/scl_block_2.png">
+	</div>
+	<!-- 密聊 -->
+	<div id="whisper">
+		<!-- 滚动条 -->
+		<img id="whisper_scl_block" src="../../ui/2.0/room/scl_block_2.png">
+	</div>
+	
+
+<!-- 聊天框：上拉列表、输入框、右侧3按钮（表情-发送-小喇叭） -->
+    <!-- 上拉列表 -->
+	<img id="btn_commandPrompt" src="../../ui/2.0/chat/btn_commandPrompt_3.png">
+	<img id="btn_commandPrompt2" src="../../ui/2.0/chat/btn_commandPrompt_0.png" style="display: none;">
+	
+	<div id="div_chatFilter" style="display: none;">
+	    <img id="dlg_chatFilter" src="../../ui/2.0/chat/img_commandPrompt_0.png">
+	    <!--<div id="chatF1">查看玩家资料</div>-->
+	    <div id="chatF1"><img class="chatFilter_text" src="../../ui/3.0/TEXT/selRoom_chatFilter_text1.png"></div>
+	    <div id="chatF2"><img class="chatFilter_text" src="../../ui/3.0/TEXT/selRoom_chatFilter_text2.png"></div>
+	    <div id="chatF3"><img class="chatFilter_text" src="../../ui/3.0/TEXT/selRoom_chatFilter_text3.png"></div>
+	    <div id="chatF4"><img class="chatFilter_text" src="../../ui/3.0/TEXT/selRoom_chatFilter_text4.png"></div>
+	    <div id="chatF5"><img class="chatFilter_text" src="../../ui/3.0/TEXT/selRoom_chatFilter_text5.png"></div>
+	    <div id="chatF6"><img class="chatFilter_text" src="../../ui/3.0/TEXT/selRoom_chatFilter_text6.png"></div>
+	</div>
+	<!-- 文字+输入框 -->
+	<!--<div id="chat_Text">大　厅</div>-->
+	<div id="div_chat_text"><img id="chat_text" src="../../ui/3.0/TEXT/selRoom_chat_text1.png"></div>
+	<!--<input id="chat_input"/>-->
+	<!--<div class="chat_input" id="chat_input" contenteditable="true" oninput="inputChange()" ></div>-->
+	<div class="chat_input" id="chat_input" contenteditable="true" onclick="inputChange()" ></div>
+	<!-- 表情：面板、按钮（会员+普通）、动图gif -->
+	<img id="btn_expression" src="../../ui/2.0/chat/btn_expression_3.png">
+	<img id="btn_expression2" src="../../ui/2.0/chat/btn_expression_0.png" style="display: none;">
+	<div id="div_face">
+	    <img id="dlg_face" src="../../ui/2.0/chat/dlg_face_0.png">
+	    <!-- 普通面板+左右按钮+页码 -->
+	    <div id="div_facenormal">
+	        <div id="dlg_facenormal_1">
+	            <img id="kdz" class="facenormal" src="../../ui/3.0/chat/_face/_kdz.gif">
+                <img id="klz" class="facenormal" src="../../ui/3.0/chat/_face/_klz.gif">
+                <img id="kyl" class="facenormal" src="../../ui/3.0/chat/_face/_kyl.gif">
+                <img id="kym" class="facenormal" src="../../ui/3.0/chat/_face/_kym.gif">
+                <img id="kyh" class="facenormal" src="../../ui/3.0/chat/_face/_kyh.gif">
+                <img id="kxy" class="facenormal" src="../../ui/3.0/chat/_face/_kxy.gif">
+                <img id="krh" class="facenormal" src="../../ui/3.0/chat/_face/_krh.gif">
+                <img id="kqq" class="facenormal" src="../../ui/3.0/chat/_face/_kqq.gif">
+                <img id="kpx" class="facenormal" src="../../ui/3.0/chat/_face/_kpx.gif">
+                <img id="kot" class="facenormal" src="../../ui/3.0/chat/_face/_kot.gif">
+                <img id="kku" class="facenormal" src="../../ui/3.0/chat/_face/_kku.gif">
+                <img id="kkx" class="facenormal" src="../../ui/3.0/chat/_face/_kkx.gif">
+                <img id="khan" class="facenormal" src="../../ui/3.0/chat/_face/_khan.gif">
+                <img id="khx" class="facenormal" src="../../ui/3.0/chat/_face/_khx.gif">
+                <img id="khd" class="facenormal" src="../../ui/3.0/chat/_face/_khd.gif">
+                <img id="kgd" class="facenormal" src="../../ui/3.0/chat/_face/_kgd.gif">
+                <img id="kfb" class="facenormal" src="../../ui/3.0/chat/_face/_kfb.gif">
+                <img id="kfs" class="facenormal" src="../../ui/3.0/chat/_face/_kfs.gif">
+                <img id="kdk" class="facenormal" src="../../ui/3.0/chat/_face/_kdk.gif">
+                <img id="kcb" class="facenormal" src="../../ui/3.0/chat/_face/_kcb.gif">
+                <img id="kbt" class="facenormal" src="../../ui/3.0/chat/_face/_kbt.gif">
+                <img id="kbs" class="facenormal" src="../../ui/3.0/chat/_face/_kbs.gif">
+                <img id="kbz" class="facenormal" src="../../ui/3.0/chat/_face/_kbz.gif">
+                <img id="k23" class="facenormal" src="../../ui/3.0/chat/_face/_k23.gif">
+	        </div>
+	        <div id="dlg_facenormal_2">
+	            <img id="jy" class="facenormal" src="../../ui/3.0/chat/_face/_jy.gif">
+                <img id="pz" class="facenormal" src="../../ui/3.0/chat/_face/_pz.gif">
+                <img id="se" class="facenormal" src="../../ui/3.0/chat/_face/_se.gif">
+                <img id="fd" class="facenormal" src="../../ui/3.0/chat/_face/_fd.gif">
+                <img id="dy" class="facenormal" src="../../ui/3.0/chat/_face/_dy.gif">
+                <img id="ll" class="facenormal" src="../../ui/3.0/chat/_face/_ll.gif">
+                <img id="hx" class="facenormal" src="../../ui/3.0/chat/_face/_hx.gif">
+                <img id="bz" class="facenormal" src="../../ui/3.0/chat/_face/_bz.gif">
+                <img id="shui" class="facenormal" src="../../ui/3.0/chat/_face/_shui.gif">
+                <img id="dk" class="facenormal" src="../../ui/3.0/chat/_face/_dk.gif">
+                <img id="gg" class="facenormal" src="../../ui/3.0/chat/_face/_gg.gif">
+                <img id="fn" class="facenormal" src="../../ui/3.0/chat/_face/_fn.gif">
+                <img id="tp" class="facenormal" src="../../ui/3.0/chat/_face/_tp.gif">
+                <img id="cy" class="facenormal" src="../../ui/3.0/chat/_face/_cy.gif">
+                <img id="wx" class="facenormal" src="../../ui/3.0/chat/_face/_wx.gif">
+                <img id="ng" class="facenormal" src="../../ui/3.0/chat/_face/_ng.gif">
+                <img id="kuk" class="facenormal" src="../../ui/3.0/chat/_face/_kuk.gif">
+                <img id="feid" class="facenormal" src="../../ui/3.0/chat/_face/_feid.gif">
+                <img id="zk" class="facenormal" src="../../ui/3.0/chat/_face/_zk.gif">
+                <img id="tu" class="facenormal" src="../../ui/3.0/chat/_face/_tu.gif">
+                <img id="tx" class="facenormal" src="../../ui/3.0/chat/_face/_tx.gif">
+                <img id="ka" class="facenormal" src="../../ui/3.0/chat/_face/_ka.gif">
+                <img id="baiy" class="facenormal" src="../../ui/3.0/chat/_face/_baiy.gif">
+                <img id="am" class="facenormal" src="../../ui/3.0/chat/_face/_am.gif">
+	        </div>
+	        <div id="dlg_facenormal_3">
+	            <img id="jie" class="facenormal" src="../../ui/3.0/chat/_face/_jie.gif">
+                <img id="kun" class="facenormal" src="../../ui/3.0/chat/_face/_kun.gif">
+                <img id="jk" class="facenormal" src="../../ui/3.0/chat/_face/_jk.gif">
+                <img id="lh" class="facenormal" src="../../ui/3.0/chat/_face/_lh.gif">
+                <img id="hanx" class="facenormal" src="../../ui/3.0/chat/_face/_hanx.gif">
+                <img id="db" class="facenormal" src="../../ui/3.0/chat/_face/_db.gif">
+                <img id="fendou" class="facenormal" src="../../ui/3.0/chat/_face/_fendou.gif">
+                <img id="zhm" class="facenormal" src="../../ui/3.0/chat/_face/_zhm.gif">
+                <img id="yiw" class="facenormal" src="../../ui/3.0/chat/_face/_yiw.gif">
+                <img id="xu" class="facenormal" src="../../ui/3.0/chat/_face/_xu.gif">
+                <img id="yun" class="facenormal" src="../../ui/3.0/chat/_face/_yun.gif">
+                <img id="zhem" class="facenormal" src="../../ui/3.0/chat/_face/_zhem.gif">
+                <img id="shuai" class="facenormal" src="../../ui/3.0/chat/_face/_shuai.gif">
+                <img id="kl" class="facenormal" src="../../ui/3.0/chat/_face/_kl.gif">
+                <img id="qiao" class="facenormal" src="../../ui/3.0/chat/_face/_qiao.gif">
+                <img id="zj" class="facenormal" src="../../ui/3.0/chat/_face/_zj.gif">
+                <img id="shan" class="facenormal" src="../../ui/3.0/chat/_face/_shan.gif">
+                <img id="fad" class="facenormal" src="../../ui/3.0/chat/_face/_fad.gif">
+                <img id="aiq" class="facenormal" src="../../ui/3.0/chat/_face/_aiq.gif">
+                <img id="tiao" class="facenormal" src="../../ui/3.0/chat/_face/_tiao.gif">
+                <img id="zhao" class="facenormal" src="../../ui/3.0/chat/_face/_zhao.gif">
+                <img id="mm" class="facenormal" src="../../ui/3.0/chat/_face/_mm.gif">
+                <img id="zt" class="facenormal" src="../../ui/3.0/chat/_face/_zt.gif">
+                <img id="maom" class="facenormal" src="../../ui/3.0/chat/_face/_maom.gif">
+	        </div>
+	        <div id="dlg_facenormal_4">
+	            <img id="xg" class="facenormal" src="../../ui/3.0/chat/_face/_xg.gif">
+                <img id="yb" class="facenormal" src="../../ui/3.0/chat/_face/_yb.gif">
+                <img id="qianc" class="facenormal" src="../../ui/3.0/chat/_face/_qianc.gif">
+                <img id="dp" class="facenormal" src="../../ui/3.0/chat/_face/_dp.gif">
+                <img id="bei" class="facenormal" src="../../ui/3.0/chat/_face/_bei.gif">
+                <img id="dg" class="facenormal" src="../../ui/3.0/chat/_face/_dg.gif">
+                <img id="shd" class="facenormal" src="../../ui/3.0/chat/_face/_shd.gif">
+                <img id="zhd" class="facenormal" src="../../ui/3.0/chat/_face/_zhd.gif">
+                <img id="dao" class="facenormal" src="../../ui/3.0/chat/_face/_dao.gif">
+                <img id="zq" class="facenormal" src="../../ui/3.0/chat/_face/_zq.gif">
+                <img id="yy" class="facenormal" src="../../ui/3.0/chat/_face/_yy.gif">
+                <img id="bb" class="facenormal" src="../../ui/3.0/chat/_face/_bb.gif">
+                <img id="gf" class="facenormal" src="../../ui/3.0/chat/_face/_gf.gif">
+                <img id="fan" class="facenormal" src="../../ui/3.0/chat/_face/_fan.gif">
+                <img id="yw" class="facenormal" src="../../ui/3.0/chat/_face/_yw.gif">
+                <img id="mg" class="facenormal" src="../../ui/3.0/chat/_face/_mg.gif">
+                <img id="dz" class="facenormal" src="../../ui/3.0/chat/_face/_dz.gif">
+                <img id="wen" class="facenormal" src="../../ui/3.0/chat/_face/_wen.gif">
+                <img id="xin" class="facenormal" src="../../ui/3.0/chat/_face/_xin.gif">
+                <img id="xs" class="facenormal" src="../../ui/3.0/chat/_face/_xs.gif">
+                <img id="hy" class="facenormal" src="../../ui/3.0/chat/_face/_hy.gif">
+                <img id="lw" class="facenormal" src="../../ui/3.0/chat/_face/_lw.gif">
+                <img id="dh" class="facenormal" src="../../ui/3.0/chat/_face/_dh.gif">
+                <img id="sj" class="facenormal" src="../../ui/3.0/chat/_face/_sj.gif">
+	        </div>
+	        <div id="dlg_facenormal_5">
+	            <img id="yj" class="facenormal" src="../../ui/3.0/chat/_face/_yj.gif">
+                <img id="ds" class="facenormal" src="../../ui/3.0/chat/_face/_ds.gif">
+                <img id="ty" class="facenormal" src="../../ui/3.0/chat/_face/_ty.gif">
+                <img id="yl" class="facenormal" src="../../ui/3.0/chat/_face/_yl.gif">
+                <img id="qiang" class="facenormal" src="../../ui/3.0/chat/_face/_qiang.gif">
+                <img id="ruo" class="facenormal" src="../../ui/3.0/chat/_face/_ruo.gif">
+                <img id="ws" class="facenormal" src="../../ui/3.0/chat/_face/_ws.gif">
+                <img id="shl" class="facenormal" src="../../ui/3.0/chat/_face/_shl.gif">
+                <img id="dd" class="facenormal" src="../../ui/3.0/chat/_face/_dd.gif">
+                <img id="mn" class="facenormal" src="../../ui/3.0/chat/_face/_mn.gif">
+                <img id="hl" class="facenormal" src="../../ui/3.0/chat/_face/_hl.gif">
+                <img id="mamao" class="facenormal" src="../../ui/3.0/chat/_face/_mamao.gif">
+                <img id="qz" class="facenormal" src="../../ui/3.0/chat/_face/_qz.gif">
+                <img id="fw" class="facenormal" src="../../ui/3.0/chat/_face/_fw.gif">
+                <img id="oh" class="facenormal" src="../../ui/3.0/chat/_face/_oh.gif">
+                <img id="bj" class="facenormal" src="../../ui/3.0/chat/_face/_bj.gif">
+                <img id="qsh" class="facenormal" src="../../ui/3.0/chat/_face/_qsh.gif">
+                <img id="xiq" class="facenormal" src="../../ui/3.0/chat/_face/_xiq.gif">
+                <img id="xy" class="facenormal" src="../../ui/3.0/chat/_face/_xy.gif">
+                <img id="duoy" class="facenormal" src="../../ui/3.0/chat/_face/_duoy.gif">
+                <img id="xr" class="facenormal" src="../../ui/3.0/chat/_face/_xr.gif">
+                <img id="xixing" class="facenormal" src="../../ui/3.0/chat/_face/_xixing.gif">
+                <img id="nv" class="facenormal" src="../../ui/3.0/chat/_face/_nv.gif">
+                <img id="nan" class="facenormal" src="../../ui/3.0/chat/_face/_nan.gif">
+	        </div>
+	        <img id="btn_facemember" src="../../ui/2.0/chat/btn_facemember_2.png">
+	        <img id="btn_facenormal_left" src="../../ui/2.0/common/btn_left_2.png">
+	        <img id="btn_facenormal_right" src="../../ui/2.0/common/btn_right_2.png">
+	        <div id="facenormal_page">1/5</div>
+	    </div>
+	    <!-- 会员面板+左右按钮+页码 -->
+	    <div id="div_facemember">
+	        <div id="dlg_facemember">
+	            <img id="m00" class="facemember" src="../../ui/3.0/chat/_face/_m00.gif">
+	            <img id="m01" class="facemember" src="../../ui/3.0/chat/_face/_m01.gif">
+	            <img id="m02" class="facemember" src="../../ui/3.0/chat/_face/_m02.gif">
+	            <img id="m03" class="facemember" src="../../ui/3.0/chat/_face/_m03.gif">
+	            <img id="m04" class="facemember" src="../../ui/3.0/chat/_face/_m04.gif">
+	            <img id="m05" class="facemember" src="../../ui/3.0/chat/_face/_m05.gif">
+	            <img id="m06" class="facemember" src="../../ui/3.0/chat/_face/_m06.gif">
+	            <img id="m07" class="facemember" src="../../ui/3.0/chat/_face/_m07.gif">
+	            <img id="m08" class="facemember" src="../../ui/3.0/chat/_face/_m08.gif">
+	            <img id="m09" class="facemember" src="../../ui/3.0/chat/_face/_m09.gif">
+	            <img id="m10" class="facemember" src="../../ui/3.0/chat/_face/_m10.gif">
+	            <img id="m11" class="facemember" src="../../ui/3.0/chat/_face/_m11.gif">
+	            <img id="m12" class="facemember" src="../../ui/3.0/chat/_face/_m12.gif">
+	            <img id="m13" class="facemember" src="../../ui/3.0/chat/_face/_m13.gif">
+	            <img id="m14" class="facemember" src="../../ui/3.0/chat/_face/_m14.gif">
+	            <img id="m15" class="facemember" src="../../ui/3.0/chat/_face/_m15.gif">
+	            <img id="m16" class="facemember" src="../../ui/3.0/chat/_face/_m16.gif">
+	            <img id="m17" class="facemember" src="../../ui/3.0/chat/_face/_m17.gif">
+	            <img id="m18" class="facemember" src="../../ui/3.0/chat/_face/_m18.gif">
+	            <img id="m19" class="facemember" src="../../ui/3.0/chat/_face/_m19.gif">
+	            <img id="m20" class="facemember" src="../../ui/3.0/chat/_face/_m20.gif">
+	            <img id="m21" class="facemember" src="../../ui/3.0/chat/_face/_m21.gif">
+	            <img id="m22" class="facemember" src="../../ui/3.0/chat/_face/_m22.gif">
+	            <img id="m23" class="facemember" src="../../ui/3.0/chat/_face/_m23.gif">
+	        </div>
+	        <img id="btn_facenormal" src="../../ui/2.0/chat/btn_facenormal_2.png">
+	        <img id="btn_facemember_left" src="../../ui/2.0/common/btn_left_2.png">
+	        <img id="btn_facemember_right" src="../../ui/2.0/common/btn_right_2.png">
+	        <div id="facemember_page">1/1</div>
+	    </div>
+	</div>
+	<img id="btn_send" src="../../ui/2.0/chat/btn_send_3.png">
+	<img id="btn_speaker" src="../../ui/2.0/chat/btn_speaker_2.png">
+	<img id="btn_speaker2" src="../../ui/2.0/chat/btn_speaker_0.png" style="display: none;">
+	
+<!-- 底部按钮：道具商城、新手练习、快速加入、创建房间、家族联赛 -->
+    <img id="btn_shop" src="../../ui/2.0/selRoom/btn_shop_2.png">
+    <img id="btn_practice" src="../../ui/2.0/selSect/btn_practice_2.png">
+    <img id="btn_quickJoin" src="../../ui/2.0/selSect/btn_quickJoin_2.png">
+    <img id="btn_createRoom" src="../../ui/2.0/selRoom/btn_createRoom_2.png">
+    <img id="btn_match" src="../../ui/2.0/selRoom/btn_match_2.png">
+
+
+<!-- 【2.1-2.2版本】顶部导航：交易中心、家族联赛、任务中心、成为紫钻、个人资料、宠物之家、菜单 -->
+    <img id="img_guide" src="../../ui/2.0/guideBar/img_guide_0.png">
+    <!-- <div id="guideBar_21" style="display:none"> -->
+		<img id="btn_trade" src="../../ui/3.0/TEXT/null.png">
+		<img id="btn_sociality" src="../../ui/3.0/TEXT/null.png">
+		<img id="btn_task" src="../../ui/3.0/TEXT/null.png">
+		<img id="btn_member" src="../../ui/3.0/TEXT/null.png">
+		<img id="btn_info" src="../../ui/3.0/TEXT/null.png">
+		<img id="btn_pet" src="../../ui/3.0/TEXT/null.png">
+	<!-- </div> -->
+	<img id="btn_menu" src="../../ui/2.0/guideBar/btn_menu_2.png">
+	<img id="btn_menu_open" src="../../ui/2.0/guideBar/btn_menu_2.png">
+	<!-- 【2.0版本】顶部导航：道具商城(+tip提示框)、好友/家族、任务中心、交易系统、成为紫钻、个人资料、菜单 -->
+	<!-- <div id="guideBar_20" style="display:none"> -->
+		<img id="guideBar_20_btn_shop" src="../../ui/2.0/guideBar/btn_shop_2.png" style="display:none;position: absolute;top: 0%;left: 0.9%;width: 15.2%;height: 5.5%;cursor: url(../../cursor/dianji_0.png), auto;">
+	<!-- </div> -->
+
+
+	<!-- 交易中心 -->
+	<div id="trade">
+		<!-- 背景 -->
+		<img id="trade_bg" src="../../ui/2.0/deal/bg_pawnshop.png">
+		<!-- 级别：0 -->
+		<img id="trade_rank" src="../../ui/3.0/deal/trade_rank.png">
+		<!-- 酷比宝石：0 -->
+		<img id="trade_kubi" src="../../ui/3.0/deal/trade_rank.png">
+		<!-- 按钮：刷新 -->
+		<img id="btn_update" src="../../ui/2.0/deal/updateBtn_2.png">
+		<!-- 按钮：我要寄售 -->
+		<img id="btn_commit" src="../../ui/2.0/deal/commitbtn_2.png">
+		<!-- 按钮：我的背包 -->
+		<img id="btn_mystorage" src="../../ui/2.0/deal/mystoragebtn_2.png">
+		<!-- 左侧图片 -->
+		<img id="trade_left" src="../../ui/3.0/deal/trade_left.png">
+		<!-- 列表 -->
+		<img id="trade_list" src="../../ui/2.0/deal/trade_list.png">
+		<!-- 列表-滚动条 -->
+		<img id="trade_list_scl_up" src="../../ui/2.0/deal/scl_up_3.png">
+		<img id="trade_list_scl_down" src="../../ui/2.0/deal/scl_down_3.png">
+		<img id="trade_list_scl_bar" src="../../ui/2.0/common/scl_block_1.png">
+		<!-- 右侧-滚动条 -->
+		<img id="trade_right_scl_up" src="../../ui/2.0/deal/scl_up_3.png">
+		<img id="trade_right_scl_down" src="../../ui/2.0/deal/scl_down_3.png">
+		<img id="trade_right_scl_bar" src="../../ui/2.0/common/scl_block_1.png">
+		<!-- 按钮：关闭 -->
+		<img id="trade_cross" src="../../ui/2.0/common/btn_cross_3.png">
+		<!-- 按钮：寄售+已寄售 -->
+		<img id="trade_pawning" src="../../ui/2.0/deal/tab_pawning_1.png">
+		<img id="trade_pawned" src="../../ui/2.0/deal/tab_pawned_0.png">
+		<!-- 右侧图片 -->
+		<img id="trade_right" src="../../ui/2.0/deal/trade_right.png">
+		<!-- 底部按钮：<和> -->
+		<img id="trade_btn_left" src="../../ui/2.0/common/btn_left_3.png">
+		<img id="trade_btn_right" src="../../ui/2.0/common/btn_right_3.png">
+		<img id="trade_number_1" src="../../ui/2.0/deal/trade_number_1-1.png">
+		<!-- 【点击后】按钮：我要寄售 -->
+		<div id="trade_commitpanel">
+			<img id="trade_commitpanel_bg" src="../../ui/2.0/deal/commitpanel_0.png">
+			<!-- 滚动条 -->
+			<img id="trade_commit_scl_up_1" src="../../ui/2.0/deal/scl_up_3.png">
+			<img id="trade_commit_scl_down_1" src="../../ui/2.0/deal/scl_down_3.png">
+			<img id="trade_commit_scl_bar_1" src="../../ui/2.0/common/scl_block_1.png">
+			<img id="trade_commit_scl_up_2" src="../../ui/2.0/deal/scl_up_3.png">
+			<img id="trade_commit_scl_down_2" src="../../ui/2.0/deal/scl_down_3.png">
+			<img id="trade_commit_scl_bar_2" src="../../ui/2.0/common/scl_block_1.png">
+			<!-- 关闭 -->
+			<img id="trade_commit_close" src="../../ui/2.0/common/btn_close_3.png">
+		</div>
+	</div>
+	<!-- 透明黑背景 -->
+	<div id="bg_opacity"></div>
+	<!-- 家族联赛 -->
+	<div id="sociality">
+		<!-- 背景 -->
+		<img id="sociality_bg" src="../../ui/2.0/guideBar/dlg_player_0.png">
+		<!-- 按钮：关闭 -->
+		<img id="sociality_cross" src="../../ui/2.0/common/btn_cross_3.png">	
+		<!-- tab选项卡 -->
+		<img id="tab_kinMatch" src="../../ui/2.0/guideBar/tab_kinMatch_1.png">	
+		<!-- <img id="tab_team" src="../../ui/2.0/guideBar/tab_team_0.png"> -->
+		<img id="tab_allKinMember" src="../../ui/2.0/guideBar/tab_allKinMember_0.png">
+		<img id="tab_kin" src="../../ui/2.0/guideBar/tab_kin_0.png">
+		<!-- 正文区域 -->
+		<!-- 网页错误http403 -->
+		<div id="sociality_con_web">
+			<img id="sociality_web" src="../../ui/3.0/guideBar/web_error403.jpg">
+		</div>
+		<!-- 家族 -->
+		<div id="kin">
+			<img id="tab_kinMember" src="../../ui/2.0/guideBar/tab_kinMember_1.png">
+			<img id="tab_kinMgr" src="../../ui/2.0/guideBar/tab_kinMgr_0.png">
+			<img id="btn_check_blank" src="../../ui/2.0/common/btn_check_0_0_blank.png">
+			<img id="btn_check" src="../../ui/2.0/common/btn_check_0_0.png">
+			<img id="btn_amend" src="../../ui/2.0/guideBar/btn_amend_3.png">
+			<img id="btn_issue" src="../../ui/2.0/guideBar/btn_issue_3.png">
+		</div>
+	</div>
+	<!-- 成为紫钻 -->
+	<div id="member">
+		<img id="web_bg" src="../../ui/2.0/web/bg_web_0_0.png">
+		<img id="btn_backward" src="../../ui/2.0/web/btn_backward_0_2.png">
+		<img id="btn_forward" src="../../ui/2.0/web/btn_forward_0_2.png">
+		<img id="btn_leave" src="../../ui/2.0/web/btn_leave_0_2.png">
+		<!--<div id="member2"></div>-->
+		<div id="window_web2">
+			<!-- 默认加载空网页，js执行对应网页 -->
+			<iframe id="window_web2_iframe" src=""></iframe>
+		</div>
+	</div>
+	<!-- 个人资料 -->
+	<div id="info">
+		<img id="info_bg" src="../../ui/2.0/guideBar/player/dlg_playerInfo_0.png">
+		<img id="info_cross" src="../../ui/2.0/common/btn_cross_3.png">
+		<!-- 【按钮】查看、加为好友、密聊、追踪 -->
+		<!--<img id="btn_lookup" src="../../ui/2.0/guideBar/player/btn_lookupkin_3.png">-->
+		<!--<img id="btn_lookup2" src="../../ui/2.0/guideBar/player/btn_lookupkin_3.png">-->
+		<!-- 空白则按钮不可点击 -->
+		<img id="btn_lookup" src="../../ui/2.0/guideBar/player/btn_lookupkin_1.png">
+		<!-- <img id="btn_lookup2" src="../../ui/2.0/guideBar/player/btn_lookupkin_1.png"> -->
+		<img id="btn_addFriend" src="../../ui/2.0/guideBar/player/btn_addFriend_1.png">
+		<img id="btn_privateChat" src="../../ui/2.0/guideBar/player/btn_privateChat_1.png">
+		<img id="btn_trace" src="../../ui/2.0/guideBar/player/btn_trace_1.png">
+		<!-- 【面板】探险资历、模式等级 -->
+		<img id="dlg_pveInfo" src="../../ui/2.0/guideBar/player/dlg_pveInfo_0.png">
+		<!-- <img id="dlg_modeInfo" src="../../ui/3.0/guideBar/player/dlg_modeInfo_0_0.png"> -->
+		<!-- 【tab选项卡】竞技资历、探险资历、模式等级 -->
+		<img id="tab_pvpInfo" src="../../ui/2.0/guideBar/player/tab_pvpInfo_1.png">
+		<img id="tab_pveInfo" src="../../ui/2.0/guideBar/player/tab_pveInfo_0.png">
+		<!-- <img id="tab_modeInfo" src="../../ui/3.0/guideBar/player/tab_modeInfo_0_0.png"> -->
+		<!-- QQ秀 -->
+		<img id="avt_boy" src="../../ui/avt_boy.gif">
+		<!-- 装备秀：人物下方小黑点+角色 -->
+		<div id="avt_player">
+		    <img id="avt_dot" src="../Room/img/misc131_stand_0.png">
+		    <img id="avt_char" src="../../ui/player/n02_c1_down1.png">
+		</div>
+		
+		<!-- 文字排列：个人资料i：iQQ/iName/iSexIcon/iSex/iState/ -->
+		<div id="iQQ"></div>
+		<div id="iName"></div>
+		<div id="iSexIcon"></div>
+		<div id="iSex"></div>
+		<div id="iState"></div>
+		<div id="iQQ_info">20220420</div>
+		<div id="iName_info">怀念QQ堂</div>
+		<img id="iSexIcon_info" src="../../ui/3.0/guideBar/sex/boy.png" style="top: 24.5%;left: 35%;position:fixed;width: 1.8%;height:2.8%">
+		<div id="iSex_info">男生</div>
+		<div id="iState_info">在线</div>
+		<div id="iStateSER_info">【频道】自由（东部电信）</div>
+		<div id="iStatePD_info">【小区】</div>
+		<div id="iStatePD_name_info"></div>
+	</div>
+	<!-- 宠物之家 -->
+	<div id="pet">
+		<img id="pet_bg" src="../../ui/2.0/pet/dlg_pet_0.png">
+		<img id="pet_cross" src="../../ui/2.0/common/btn_cross_3.png">
+		<img id="pet_btn_left" src="../../ui/2.0/selRoom/btn_left_3.png">
+		<img id="pet_btn_right" src="../../ui/2.0/selRoom/btn_right_3.png">
+		<img id="btn_adopt" src="../../ui/2.0/pet/btn_adopt_2.png">
+		<img id="btn_take" src="../../ui/2.0/pet/btn_take_2.png">
+		<img id="btn_free" src="../../ui/2.0/pet/btn_free_2.png">
+		<img id="btn_change" src="../../ui/2.0/pet/btn_change_name_2.png">
+		<img id="btn_raise" src="../../ui/2.0/pet/btn_raise_2.png">
+		<img id="btn_raise_open" src="../../ui/2.0/pet/btn_raise_0.png">
+		<img id="btn_skill" src="../../ui/2.0/pet/btn_skill_2.png">
+		<img id="btn_skill_open" src="../../ui/2.0/pet/btn_skill_0.png">
+		<img id="dlg_food" src="../../ui/2.0/pet/dlg_food_0.png">
+		<img id="dlg_baseskill" src="../../ui/2.0/pet/dlg_baseskill_0.png">
+		<img id="dlg_skill" src="../../ui/2.0/pet/dlg_skill_0.png">
+	</div>
+	<!-- 菜单：系统设置、帮助说明、在线客服、观看录像、进入官网、家族排名 -->
+	<div id="menu">
+		<img id="dlg_menu" src="../../ui/2.0/guideBar/dlg_menu_0.png">
+		<img id="btn_setup" src="../../ui/2.0/guideBar/btn_setup_3.png">
+		<img id="btn_help" src="../../ui/2.0/guideBar/btn_help_3.png">
+		<img id="btn_GCS" src="../../ui/2.0/guideBar/btn_GCS_3.png">
+		<img id="btn_record" src="../../ui/2.0/guideBar/btn_record_3.png">
+		<img id="btn_web" src="../../ui/2.0/guideBar/btn_web_3.png">
+		<img id="btn_top_kin" src="../../ui/2.0/guideBar/btn_top_kin_2.png">
+	</div>
+	<!-- 【点击后】系统设置 -->
+	<div id="window_system">
+		<!-- 弹窗框 -->
+		<img id="system_setting" src="../../ui/2.0/common/dlg_setup_0.png">
+		<!-- 弹窗框-按钮 -->
+		<img id="system_queding" src="../../ui/2.0/common/btn_confirm_3.png">
+		<img id="system_quxiao" src="../../ui/2.0/common/btn_cancel_3.png">
+	</div>
+	<!-- 【点击后】帮助说明 -->
+	<div id="window_help">
+		<img id="web_bg" src="../../ui/2.0/web/bg_web_0_0.png">
+		<img id="help_btn_backward" src="../../ui/2.0/web/btn_backward_0_2.png">
+		<img id="help_btn_forward" src="../../ui/2.0/web/btn_forward_0_2.png">
+		<img id="help_btn_leave" src="../../ui/2.0/web/btn_leave_0_2.png">
+		<div id="window_help2"></div>
+	</div>
+	<!-- 【点击后】在线客服 -->
+	<div id="window_GCS">
+		<img id="web_bg" src="../../ui/2.0/web/bg_web_0_0.png">
+		<img id="GCS_btn_backward" src="../../ui/2.0/web/btn_backward_0_2.png">
+		<img id="GCS_btn_forward" src="../../ui/2.0/web/btn_forward_0_2.png">
+		<img id="GCS_btn_leave" src="../../ui/2.0/web/btn_leave_0_2.png">
+		<div id="window_GCS2">
+			<img src="../../ui/3.0/guideBar/web_error403.jpg">
+		</div>
+	</div>
+	<!-- 【点击后】观看录像 -->
+	<div id="window_record">
+		<img id="dlg_record" src="../../ui/2.0/guideBar/dlg_record_0.png">
+		<img id="record_cross" src="../../ui/2.0/common/btn_cross_3.png">
+		<!-- 打开文件夹 -->
+		<img id="record_folder" src="../../ui/3.0/record/icon_file_0_0.png">
+		<!-- <img id="record_file" src="../../ui/3.0/record/icon_file_0_0.png"> -->
+		<img id="record_folderUp" src="../../ui/2.0/guideBar/btn_folderUp_3.png">
+		<img id="record_queding" src="../../ui/2.0/common/btn_confirm_3.png">
+		<img id="record_quxiao" src="../../ui/2.0/common/btn_cancel_3.png">
+		<img id="record_bar" src="../../ui/2.0/common/scl_block_1.png">
+	</div>
+	<!-- 【点击后】进入官网 -->
+	<div id="window_web">
+		<img id="web_bg" src="../../ui/2.0/web/bg_web_0_0.png">
+		<img id="web_btn_backward" src="../../ui/2.0/web/btn_backward_0_2.png">
+		<img id="web_btn_forward" src="../../ui/2.0/web/btn_forward_0_2.png">
+		<img id="web_btn_leave" src="../../ui/2.0/web/btn_leave_0_2.png">
+		<div id="window_web2">
+			<iframe src="../../qqtang.qq.com/"></iframe>
+			<!-- 默认加载空网页，js执行对应网页 -->
+			<!--<iframe id="window_web2_iframe" src=""></iframe>-->
+		</div>
+	</div>
+	<!-- 【点击后】家族排名 -->
+	<div id="window_topkin">
+		<!-- 四个窗口 -->
+		<img id="dlg_topkin_telecom_honor" src="../../ui/2.0/guideBar/kin/dlg_topkin.png">	
+		<img id="dlg_topkin_telecom_activity" src="../../ui/2.0/guideBar/kin/dlg_topkin_activity.png">
+		<img id="dlg_topkin_netcom_honor" src="../../ui/2.0/guideBar/kin/dlg_topkin.png">	
+		<img id="dlg_topkin_netcom_activity" src="../../ui/2.0/guideBar/kin/dlg_topkin_activity.png">
+		<!-- 电信、网通、声望值、活跃度 -->
+		<img id="btn_telecom" src="../../ui/2.0/guideBar/kin/btn_telecom_1.png">
+		<img id="btn_netcom" src="../../ui/2.0/guideBar/kin/btn_netcom_0.png">
+		<img id="btn_telecom_honor" src="../../ui/2.0/guideBar/kin/btn_honor_1.png">
+		<img id="btn_telecom_activity" src="../../ui/2.0/guideBar/kin/btn_activity_0.png">
+		<img id="btn_netcom_honor" src="../../ui/2.0/guideBar/kin/btn_honor_1.png">
+		<img id="btn_netcom_activity" src="../../ui/2.0/guideBar/kin/btn_activity_0.png">
+		<img id="topkin_bar" src="../../ui/2.0/common/scl_block_1.png">
+		<!-- 关闭 -->
+		<img id="topkin_cross" src="../../ui/2.0/common/btn_cross_3.png">
+	</div>
+	
+    <!-- 【点击后】window0透明黑 -->
+    <div id="window0"></div>
+    <!-- 【点击后】1新手练习（+window0透明黑） -->
+	<div id="window_xinshou">
+	    <!-- 弹窗框 -->
+		<img id="xinshou_lianxi" src="../../ui/2.0/task/dlg_taskSelect_0.png">
+	    <!-- 弹窗框-按钮取消 -->
+		<img id="xinshou_quxiao" src="../../ui/2.0/common/btn_cancel_3.png">
+	    <!-- 按钮：新手任务、自由练习-->
+		<div id="xinshou1">
+		    <img id="xinshou1_img" src="../../ui/2.0/task/btn_greenHand_0.png" style="display:none;">
+		</div>
+		<div id="xinshou2">
+		    <img id="xinshou2_img" src="../../ui/2.0/task/btn_free_0.png" style="display:none;">
+		</div>
+	</div>
+	<!-- 【点击后】2快速加入【弹窗】提示信息 -->
+	<div id="window2">
+	    <!-- 弹窗框 -->
+		<img id="tishixinxi" src="../../ui/2.0/common/dlg_msgBox_0.png">
+	    <!-- 弹窗：提示信息内容文字（QQ堂字体库） -->
+		<img id="quickJoin_text1" src="../../ui/3.0/TEXT/selRoom_quickJoin_text1.png">
+	    <!-- 弹窗框-按钮关闭 -->
+		<img id="guanbi" src="../../ui/2.0/common/btn_close_3.png">
+	</div>
+    
+    
+<!-- 地址栏参数传递给前端div：../../subpage/selRoom/index.html?QQ=20220420&VER=5.2&SER=east&PD=pd3_1 -->
+<div class="request">
+	<div id="request_QQ"></div>
+	<div id="request_VER"></div>
+	<div id="request_SER"></div>
+	<div id="request_PD"></div>
+</div>
+<style>
+/* 地址栏参数传递给前端div */
+.request{position:absolute;top:0;left:0;width:20%;
+/*background:red;opacity:0.6;*/
+display: none;
+}
+</style>
+
+<!-- 【交互效果】JavaScript〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓〓 -->
+<script type="text/javascript">
+	window.onload = function(){	
+	//  传参
+		var request={
+			QueryString : function(val){
+				var uri = window.location.search;
+				var re = new RegExp("" +val+ "=([^\&\?]*)", "ig");
+				return ((uri.match(re))?(uri.match(re)[0].substr(val.length+1)):null); 
+			}
+		}
+		// VER=版本号；SER=服务器；PD=单频道
+		var QQ = request.QueryString("QQ");
+		var VER = request.QueryString("VER");
+		var SER = request.QueryString("SER");
+		var PD = request.QueryString("PD");
+		// 中文防乱码
+		// alert(decodeURIComponent(VER));
+		// alert(PD);
+		// alert(QQ);
+		// alert(VER);
+		request_QQ.innerHTML = QQ;
+		request_VER.innerHTML = VER;
+		request_SER.innerHTML = SER;
+		request_PD.innerHTML = PD;
+        // alert(QQ);
+        // alert(request_VER.innerHTML);
+
+      
+// 【2.0版本】顶部导航：道具商城(+tip提示框)、好友/家族、任务中心、交易系统、成为紫钻、个人资料、菜单
+// 【2.1-2.2版本】顶部导航：交易中心、家族联赛、任务中心、成为紫钻、个人资料、宠物之家、菜单
+    if(request_VER.innerHTML=="2.1"||request_VER.innerHTML=="2.2"){
+    	btn_trade.src = "../../ui/2.0/guideBar/btn_trade_2.png";
+	    btn_sociality.src = "../../ui/2.0/guideBar/btn_sociality_2.png";
+	    btn_task.src = "../../ui/2.0/guideBar/btn_task_2.png";
+	    btn_member.src = "../../ui/2.0/guideBar/btn_member_2.png";
+	    btn_info.src = "../../ui/2.0/guideBar/btn_info_2.png";
+	    btn_pet.src = "../../ui/2.0/guideBar/btn_pet_2.png";
+    }
+    if(request_VER.innerHTML=="2.0"){
+	    // guideBar_21.style.display = "none";
+	    // guideBar_20.style.display = "block";
+	    guideBar_20_btn_shop.style.display = "block";
+	    btn_sociality.src = "../../ui/2.0/guideBar/btn_sociality20_2.png";
+	    btn_sociality.style = "left:21.8%;";
+	    btn_task.src = "../../ui/2.0/guideBar/btn_task_2.png";
+	    btn_task.style = "left:33.5%;";
+	    btn_trade.src = "../../ui/2.0/guideBar/btn_trade20_2.png";
+	    btn_trade.style = "left: 45.2%;width: 10.5%;height: 6%;";
+	    btn_member.src = "../../ui/2.0/guideBar/btn_member_2.png";
+	    btn_member.style = "left:56.9%";
+	    btn_info.src = "../../ui/2.0/guideBar/btn_info_2.png";
+	    btn_info.style = "left:68.6%";
+	    btn_pet.style.display = "none";		   
+
+	    // 【鼠标事件】道具商城（2.0版本-顶部导航）
+		guideBar_20_btn_shop.onmouseover = function(){
+			guideBar_20_btn_shop.src = "../../ui/2.0/guideBar/btn_shop_1.png";
+		}
+		guideBar_20_btn_shop.onmouseout = function(){
+			guideBar_20_btn_shop.src = "../../ui/2.0/guideBar/btn_shop_2.png";
+		}
+		guideBar_20_btn_shop.onmousedown = function(){
+			guideBar_20_btn_shop.style.cursor = 'url(../../cursor/dianji_1.png),auto';
+			guideBar_20_btn_shop.src = "../../ui/2.0/guideBar/btn_shop_0.png";
+		}
+		guideBar_20_btn_shop.onmouseup = function(){
+			guideBar_20_btn_shop.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+			guideBar_20_btn_shop.src = "../../ui/2.0/guideBar/btn_shop_1.png";
+			sound1.play();
+    	    // 跳转至商城
+    		setInterval("enterShop()",800);
+		}
+		// 【鼠标事件】家族联赛（2.0版本-顶部导航）
+		btn_sociality.onmouseover = function(){
+			btn_sociality.src = "../../ui/2.0/guideBar/btn_sociality20_1.png";
+		}
+		btn_sociality.onmouseout = function(){
+			btn_sociality.src = "../../ui/2.0/guideBar/btn_sociality20_2.png";
+		}
+		btn_sociality.onmousedown = function(){
+			btn_sociality.style.cursor = 'url(../../cursor/dianji_1.png),auto';
+			btn_sociality.src = "../../ui/2.0/guideBar/btn_sociality20_0.png";
+		}
+		btn_sociality.onmouseup = function(){
+			btn_sociality.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+			btn_sociality.src = "../../ui/2.0/guideBar/btn_sociality20_1.png";
+			// 打开“家族联赛”界面
+			sound2.play();
+			sociality.style.display = "block";
+			bg_opacity.style.display = "block";
+			// 重新打开-默认重置
+			tab_kinMatch.src = "../../ui/2.0/guideBar/tab_kinMatch_1.png";
+			// tab_team.src = "../../ui/2.0/guideBar/tab_team_0.png";
+			tab_allKinMember.src = "../../ui/2.0/guideBar/tab_allKinMember_0.png";
+			tab_kin.src = "../../ui/2.0/guideBar/tab_kin_0.png";
+			sociality_con_web.style.display = "block";
+			sociality_bg.src = "../../ui/2.0/guideBar/dlg_player_0.png";
+			tab_kinMember.style.display = "none";
+			tab_kinMgr.style.display = "none";
+			btn_check_blank.style.display = "none";
+			btn_check.style.display = "none";
+			btn_amend.style.display = "none";
+			btn_issue.style.display = "none";
+		}
+		// 【鼠标事件】交易系统（2.0版本-顶部导航）
+		btn_trade.onmouseover = function(){
+			btn_trade.src = "../../ui/2.0/guideBar/btn_trade20_1.png";
+		}
+		btn_trade.onmouseout = function(){
+			btn_trade.src = "../../ui/2.0/guideBar/btn_trade20_2.png";
+		}
+		btn_trade.onmousedown = function(){
+			btn_trade.style.cursor = 'url(../../cursor/dianji_1.png),auto';
+			btn_trade.src = "../../ui/2.0/guideBar/btn_trade20_0.png";
+		}
+		btn_trade.onmouseup = function(){
+			btn_trade.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+			btn_trade.src = "../../ui/2.0/guideBar/btn_trade20_1.png";
+			// 打开“交易中心”界面
+			sound2.play();
+			trade.style.display = "block";
+			// 重新打开-默认重置
+			trade_list.src = "../../ui/2.0/deal/trade_list.png";
+			trade_pawning.src = '../../ui/2.0/deal/tab_pawning_1.png';
+			trade_pawned.src = '../../ui/2.0/deal/tab_pawned_0.png';
+			trade_right.src = "../../ui/2.0/deal/trade_right.png";
+			trade_number_1.style.display = "none";
+		}
+	}
+		
+
+// 左下角-频道名称
+		var server = document.getElementById('server');
+		var pd = document.getElementById('pd');
+		server.style.display = "block";
+		server.src = "source_selRoom/5.2/pd/"+SER+".png";
+		// 默认“东部电信”小区
+		if(SER=="east"){
+			pd.style.display = "block";
+			pd.src = "source_selRoom/5.2/pd/"+PD+".png";
+		}
+		// 不同服务器的第3-12小区名称不同，否则名称与“东部电信”相同
+		if( (PD=="pd3_3"||PD=="pd3_4"||PD=="pd3_5"||PD=="pd3_6"||PD=="pd3_7"||PD=="pd3_8"||PD=="pd3_9"||PD=="pd3_10"||PD=="pd3_11"||PD=="pd3_12") && (SER=="south"||SER=="west"||SER=="north") ) {
+		    pd.style.display = "block";
+		 	pd.src = "source_selRoom/5.2/pd/"+PD+"_"+SER+".png";
+		}
+		if( !(PD=="pd3_3"||PD=="pd3_4"||PD=="pd3_5"||PD=="pd3_6"||PD=="pd3_7"||PD=="pd3_8"||PD=="pd3_9"||PD=="pd3_10"||PD=="pd3_11"||PD=="pd3_12") && (SER=="south"||SER=="west"||SER=="north") ) {
+		    pd.style.display = "block";
+		 	pd.src = "source_selRoom/5.2/pd/"+PD+".png";
+		}
+		// “北部网通”最后一个小区“网通比赛小区”
+		if( PD=="pd3_41" && SER=="north" ) {
+		    pd.style.display = "block";
+		 	pd.src = "source_selRoom/5.2/pd/"+PD+"_"+SER+".png";
+		}
+		if(SER==""||PD==""){
+			server.style.display = "none";
+			pd.style.display = "none";
+		}
+		
+		
+// 右下角-离开
+		var btn_quit = document.getElementById('btn_quit');
+		btn_quit.onmouseover = function(){
+			btn_quit.src = "../../ui/2.0/common/btn_leave_1.png";
+		}
+		btn_quit.onmouseout = function(){
+			btn_quit.src = "../../ui/2.0/common/btn_leave_2.png";
+		}
+		btn_quit.onmousedown = function(){
+			btn_quit.style.cursor = 'url(../../cursor/dianji_1.png),auto';
+			btn_quit.src = "../../ui/2.0/common/btn_leave_0.png";
+		}
+		btn_quit.onmouseup = function(){
+			sound3.play();
+			btn_quit.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+			btn_quit.src = "../../ui/2.0/common/btn_leave_2.png";
+			setInterval("window.history.go(-1)",500);
+		}
+
+// 【判断执行】显示布局
+		// 背景图
+		var bg = document.getElementById('bg');
+		// 手机横屏：图片、关闭
+		var hengping = document.getElementById('hengping');
+		var hengping_img = document.getElementById('hengping_img');
+		var hengping_guanbi = document.getElementById('hengping_guanbi');
+
+// 【手机横屏-关闭按钮】第4版（3.0-5.0）		
+		// 鼠标经过+移出
+		hengping_guanbi.onmouseover = function(){
+			hengping_guanbi.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+			if (VER=="1.6") {
+				hengping_guanbi.src = '../../source/1.1/msgBox/btn_close_1.png';
+			}
+			if (VER=="5.2") {
+				hengping_guanbi.src = '../../ui/2.0/common/btn_close_2.png';
+			}
+		}
+		hengping_guanbi.onmouseout = function(){
+			hengping_guanbi.style.cursor = 'url(../../cursor/arror_0.png),auto';		
+			if (VER=="1.6") {
+				hengping_guanbi.src = '../../source/1.1/msgBox/btn_close_2.png';
+			}
+			if (VER=="5.2") {
+				hengping_guanbi.src = '../../ui/2.0/common/btn_close_3.png';
+			}		
+		}
+		// 鼠标按下+释放
+		hengping_guanbi.onmousedown = function(){
+			hengping_guanbi.style.cursor = 'url(../../cursor/dianji_1.png),auto';
+			if (VER=="1.6") {
+				hengping_guanbi.src = '../../source/1.1/msgBox/btn_close_0.png';
+			}
+			if (VER=="5.2") {
+				hengping_guanbi.src = '../../ui/2.0/common/btn_close_0.png';
+			}
+		}
+		hengping_guanbi.onmouseup = function(){
+			hengping_guanbi.style.cursor = 'url(../../cursor/arror_0.png),auto';	
+			if (VER=="1.6") {
+				hengping_guanbi.src = '../../source/1.1/msgBox/btn_close_1.png';
+			}
+			if (VER=="5.2") {
+				hengping_guanbi.src = '../../ui/2.0/common/btn_close_2.png';
+			}
+			// 点击“关闭”按钮去除：横屏要求窗口
+			hengping.style.display = 'none';
+		}
+		
+		// 【弹窗】系统设置：确定、取消
+		system_queding.onmouseover = function(){
+			system_queding.src = '../../ui/2.0/common/btn_confirm_2.png';
+		}
+		system_queding.onmouseout = function(){
+			system_queding.src = '../../ui/2.0/common/btn_confirm_3.png';
+		}
+		system_queding.onmousedown = function(){
+			system_queding.style.cursor = 'url(../../cursor/dianji_1.png),auto';
+			system_queding.src = '../../ui/2.0/common/btn_confirm_0.png';
+		}
+		system_queding.onmouseup = function(){
+		    sound3.play();
+			window_system.style.display = 'none'; 
+			window0.style.display = 'none';
+		}
+		system_quxiao.onmouseover = function(){
+			system_quxiao.src = '../../ui/2.0/common/btn_cancel_2.png';
+		}
+		system_quxiao.onmouseout = function(){
+			system_quxiao.src = '../../ui/2.0/common/btn_cancel_3.png';
+		}
+		system_quxiao.onmousedown = function(){
+			system_quxiao.style.cursor = 'url(../../cursor/dianji_1.png),auto';
+			system_quxiao.src = '../../ui/2.0/common/btn_cancel_0.png';
+		}
+		system_quxiao.onmouseup = function(){
+		    sound3.play();
+			window_system.style.display = 'none'; 
+			window0.style.display = 'none';
+		}
+		
+		// 可拖动窗口（弹窗：提示信息窗口）
+		window2.onmousedown = function (event) {
+	        var ev = event || window.event;
+	        event.stopPropagation();
+	        var disX = ev.clientX - window2.offsetLeft;
+	        var disY = ev.clientY - window2.offsetTop;
+	        document.onmousemove = function (event) {
+	          var ev = event || window.event;
+	          window2.style.left = ev.clientX - disX + "px";
+	          window2.style.top = ev.clientY - disY + "px";
+	          // window2.style.cursor = "move";
+	          // 【光标】移动
+	          window2.style.cursor = "url(../../cursor/arror_0.png)";
+	        };
+	    };
+        window2.onmouseup = function () {
+            document.onmousemove = null;
+            // this.style.cursor = "default";
+            // 【光标】经过
+            this.style.cursor = "url(../../cursor/arror_0.png)";
+        };
+		// 【弹窗】提示信息
+		guanbi.onmouseover = function(){
+			guanbi.src = '../../ui/2.0/common/btn_close_2.png';
+		}
+		guanbi.onmouseout = function(){
+			guanbi.src = '../../ui/2.0/common/btn_close_3.png';
+		}
+		guanbi.onmousedown = function(){
+			guanbi.style.cursor = 'url(../../cursor/dianji_1.png),auto';
+			guanbi.src = '../../ui/2.0/common/btn_close_0.png';
+		}
+		guanbi.onmouseup = function(){
+		    sound2.play();
+			window2.style.display = 'none'; 
+			window0.style.display = 'none';
+		}
+
+    	
+    // 游戏模式：竞技模式、探险模式、聊天房间
+    // var tab_compete = document.getElementById("tab_compete");
+    // var tab_explore = document.getElementById("tab_explore");
+    // var tab_chat = document.getElementById("tab_chat");
+    // var dlg_chatNormal = document.getElementById("dlg_chatNormal");
+    // var dlg_chatMax = document.getElementById("dlg_chatMax");
+    // var dlg_chatMin = document.getElementById("dlg_chatMin");
+    // var btn_flexDown = document.getElementById("btn_flexDown");
+    // var btn_flexUp = document.getElementById("btn_flexUp");
+    // var state_chat = document.getElementById("state_chat");
+    
+    // 竞技模式
+    	tab_compete.onclick = function(){
+    	    sound2.play();
+    		tab_compete.src = '../../ui/2.0/selRoom/tab_compete_1.png';
+    		tab_explore.src = '../../ui/2.0/selRoom/tab_explore_0.png';
+    		// tab_chat.src = '../../ui/3.0/selRoom/tab_chat_0_0.png';
+    		compete.style.display = "block";
+    		explore.style.display = "none";
+    		// chat.style.display = "none";
+    		tab_noItem.src = '../../ui/2.0/selRoom/tab_noItem_1.png';
+    		tab_item.src = '../../ui/2.0/selRoom/tab_item_0.png';
+    		tab_honor.src = '../../ui/2.0/selRoom/tab_honor_0.png';
+    		noItem.style.display = "block";
+    		item.style.display = "none";
+    		honor.style.display = "none";
+    	    // 标记模式类型
+    	    info_room.innerHTML="竞技";
+    	    // 地图筛选器-列表-恢复至第一个-所有房间
+    	    mapFilter_icon0.src = "../../ui/3.0/TEXT/null.png";
+    	    mapFilter_name0.src = "../../ui/3.0/selRoom/map/name1.png";
+    	}
+    	// 地图筛选（同一按钮显示隐藏）
+    	mapFilter.onmousedown = function(){mapFilter.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	mapFilter.onmouseup = function(){mapFilter.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	mapFilter.onclick = function(){
+    		dlg_mapFilter.style.display = "block";
+    		mapFilter.style.display = "none";
+    		mapFilter_open.style.display = "block";		
+    	}
+    	mapFilter_icon0.onmousedown = function(){mapFilter_icon0.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	mapFilter_icon0.onmouseup = function(){mapFilter_icon0.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	mapFilter_icon0.onclick = function(){
+    		dlg_mapFilter.style.display = "block";
+    		mapFilter.style.display = "none";
+    		mapFilter_open.style.display = "block";		
+    	}
+    	mapFilter_name0.onmousedown = function(){mapFilter_name0.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	mapFilter_name0.onmouseup = function(){mapFilter_name0.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	mapFilter_name0.onclick = function(){
+    		dlg_mapFilter.style.display = "block";
+    		mapFilter.style.display = "none";
+    		mapFilter_open.style.display = "block";		
+    	}
+    	mapFilter_open.onmousedown = function(){mapFilter_open.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	mapFilter_open.onmouseup = function(){mapFilter_open.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	mapFilter_open.onclick = function(){
+    		dlg_mapFilter.style.display = "none";
+    		mapFilter.style.display = "block";
+    		mapFilter_open.style.display = "none";		
+    	}
+    	btn_mapFilter.onmousedown = function(){btn_mapFilter.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	btn_mapFilter.onmouseup = function(){btn_mapFilter.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	btn_mapFilter_open.onmousedown = function(){btn_mapFilter_open.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	btn_mapFilter_open.onmouseup = function(){btn_mapFilter_open.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+        // 	地图筛选器-列表（选中div-图标icon-名称name）
+    	mapFilter_div1.onmouseover = function(){
+    		mapFilter_div1.src = "../../ui/2.0/guideBar/btn_playermenuChoose.png";
+    		mapFilter_div1.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	mapFilter_div1.onmouseout = function(){
+    		mapFilter_div1.src = "../../ui/3.0/TEXT/null.png";
+    		mapFilter_div1.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	mapFilter_div1.onmousedown = function(){
+    		mapFilter_div1.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	mapFilter_div1.onmouseup = function(){sound2.play();
+    		mapFilter_div1.style.cursor = 'url(../../cursor/arror_0.png),auto';
+    		mapFilter_icon0.src = "../../ui/3.0/TEXT/null.png";
+    	    mapFilter_name0.src = "../../ui/3.0/selRoom/map/name1.png";}
+    	mapFilter_div2.onmouseover = function(){
+    		mapFilter_div2.src = "../../ui/2.0/guideBar/btn_playermenuChoose.png";
+    		mapFilter_div2.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	mapFilter_div2.onmouseout = function(){
+    		mapFilter_div2.src = "../../ui/3.0/TEXT/null.png";
+    		mapFilter_div2.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	mapFilter_div2.onmousedown = function(){
+    		mapFilter_div2.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	mapFilter_div2.onmouseup = function(){sound2.play();
+    		mapFilter_div2.style.cursor = 'url(../../cursor/arror_0.png),auto';
+    	    mapFilter_icon0.src = "../../ui/3.0/selRoom/map/all.png";
+    	    mapFilter_name0.src = "../../ui/3.0/selRoom/map/name2.png";}
+    	mapFilter_div3.onmouseover = function(){
+    		mapFilter_div3.src = "../../ui/2.0/guideBar/btn_playermenuChoose.png";
+    		mapFilter_div3.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	mapFilter_div3.onmouseout = function(){
+    		mapFilter_div3.src = "../../ui/3.0/TEXT/null.png";
+    		mapFilter_div3.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	mapFilter_div3.onmousedown = function(){
+    		mapFilter_div3.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	mapFilter_div3.onmouseup = function(){sound2.play();
+    		mapFilter_div3.style.cursor = 'url(../../cursor/arror_0.png),auto';
+    	    mapFilter_icon0.src = "../../ui/3.0/selRoom/map/normal.png";
+    	    mapFilter_name0.src = "../../ui/3.0/selRoom/map/name3.png";}
+    	mapFilter_div4.onmouseover = function(){
+    		mapFilter_div4.src = "../../ui/2.0/guideBar/btn_playermenuChoose.png";
+    		mapFilter_div4.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	mapFilter_div4.onmouseout = function(){
+    		mapFilter_div4.src = "../../ui/3.0/TEXT/null.png";
+    		mapFilter_div4.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	mapFilter_div4.onmousedown = function(){
+    		mapFilter_div4.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	mapFilter_div4.onmouseup = function(){sound2.play();
+    		mapFilter_div4.style.cursor = 'url(../../cursor/arror_0.png),auto';
+    	    mapFilter_icon0.src = "../../ui/3.0/selRoom/map/bomb.png";
+    	    mapFilter_name0.src = "../../ui/3.0/selRoom/map/name4.png";}	
+    	mapFilter_div5.onmouseover = function(){
+    		mapFilter_div5.src = "../../ui/2.0/guideBar/btn_playermenuChoose.png";
+    		mapFilter_div5.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	mapFilter_div5.onmouseout = function(){
+    		mapFilter_div5.src = "../../ui/3.0/TEXT/null.png";
+    		mapFilter_div5.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	mapFilter_div5.onmousedown = function(){
+    		mapFilter_div5.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	mapFilter_div5.onmouseup = function(){sound2.play();
+    		mapFilter_div5.style.cursor = 'url(../../cursor/arror_0.png),auto';
+    	    mapFilter_icon0.src = "../../ui/3.0/selRoom/map/bun.png";
+    	    mapFilter_name0.src = "../../ui/3.0/selRoom/map/name5.png";}
+    	mapFilter_div6.onmouseover = function(){
+    		mapFilter_div6.src = "../../ui/2.0/guideBar/btn_playermenuChoose.png";
+    		mapFilter_div6.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	mapFilter_div6.onmouseout = function(){
+    		mapFilter_div6.src = "../../ui/3.0/TEXT/null.png";
+    		mapFilter_div6.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	mapFilter_div6.onmousedown = function(){
+    		mapFilter_div6.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	mapFilter_div6.onmouseup = function(){sound2.play();
+    		mapFilter_div6.style.cursor = 'url(../../cursor/arror_0.png),auto';
+    	    mapFilter_icon0.src = "../../ui/3.0/selRoom/map/match.png";
+    	    mapFilter_name0.src = "../../ui/3.0/selRoom/map/name6.png";}
+    	mapFilter_div7.onmouseover = function(){
+    		mapFilter_div7.src = "../../ui/2.0/guideBar/btn_playermenuChoose.png";
+    		mapFilter_div7.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	mapFilter_div7.onmouseout = function(){
+    		mapFilter_div7.src = "../../ui/3.0/TEXT/null.png";
+    		mapFilter_div7.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	mapFilter_div7.onmousedown = function(){
+    		mapFilter_div7.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	mapFilter_div7.onmouseup = function(){sound2.play();
+    		mapFilter_div7.style.cursor = 'url(../../cursor/arror_0.png),auto';
+    	    mapFilter_icon0.src = "../../ui/3.0/selRoom/map/treasure.png";
+    	    mapFilter_name0.src = "../../ui/3.0/selRoom/map/name7.png";}
+    	mapFilter_div8.onmouseover = function(){
+    		mapFilter_div8.src = "../../ui/2.0/guideBar/btn_playermenuChoose.png";
+    		mapFilter_div8.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	mapFilter_div8.onmouseout = function(){
+    		mapFilter_div8.src = "../../ui/3.0/TEXT/null.png";
+    		mapFilter_div8.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	mapFilter_div8.onmousedown = function(){
+    		mapFilter_div8.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	mapFilter_div8.onmouseup = function(){sound2.play();
+    		mapFilter_div8.style.cursor = 'url(../../cursor/arror_0.png),auto';
+    	    mapFilter_icon0.src = "../../ui/3.0/selRoom/map/sculpture.png";
+    	    mapFilter_name0.src = "../../ui/3.0/selRoom/map/name8.png";}	
+    	mapFilter_div9.onmouseover = function(){
+    		mapFilter_div9.src = "../../ui/2.0/guideBar/btn_playermenuChoose.png";
+    		mapFilter_div9.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	mapFilter_div9.onmouseout = function(){
+    		mapFilter_div9.src = "../../ui/3.0/TEXT/null.png";
+    		mapFilter_div9.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	mapFilter_div9.onmousedown = function(){
+    		mapFilter_div9.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	mapFilter_div9.onmouseup = function(){sound2.play();
+    		mapFilter_div9.style.cursor = 'url(../../cursor/arror_0.png),auto';
+    	    mapFilter_icon0.src = "../../ui/3.0/selRoom/map/machine.png";
+    	    mapFilter_name0.src = "../../ui/3.0/selRoom/map/name9.png";}
+    	mapFilter_div10.onmouseover = function(){
+    		mapFilter_div10.src = "../../ui/2.0/guideBar/btn_playermenuChoose.png";
+    		mapFilter_div10.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	mapFilter_div10.onmouseout = function(){
+    		mapFilter_div10.src = "../../ui/3.0/TEXT/null.png";
+    		mapFilter_div10.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	mapFilter_div10.onmousedown = function(){
+    		mapFilter_div10.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	mapFilter_div10.onmouseup = function(){sound2.play();
+    		mapFilter_div10.style.cursor = 'url(../../cursor/arror_0.png),auto';
+    	    mapFilter_icon0.src = "../../ui/3.0/selRoom/map/box.png";
+    	    mapFilter_name0.src = "../../ui/3.0/selRoom/map/name10.png";}
+    	mapFilter_div11.onmouseover = function(){
+    		mapFilter_div11.src = "../../ui/2.0/guideBar/btn_playermenuChoose.png";
+    		mapFilter_div11.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	mapFilter_div11.onmouseout = function(){
+    		mapFilter_div11.src = "../../ui/3.0/TEXT/null.png";
+    		mapFilter_div11.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	mapFilter_div11.onmousedown = function(){
+    		mapFilter_div11.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	mapFilter_div11.onmouseup = function(){sound2.play();
+    		mapFilter_div11.style.cursor = 'url(../../cursor/arror_0.png),auto';
+    	    mapFilter_icon0.src = "../../ui/3.0/selRoom/map/tank.png";
+    	    mapFilter_name0.src = "../../ui/3.0/selRoom/map/name11.png";}	
+    		
+    	mapFilter_icon1.onmouseover = function(){
+    	    mapFilter_div1.src = "../../ui/2.0/guideBar/btn_playermenuChoose.png";
+    		mapFilter_icon1.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	mapFilter_icon1.onmouseout = function(){
+    	    mapFilter_div1.src = "../../ui/3.0/TEXT/null.png";
+    		mapFilter_icon1.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	mapFilter_icon1.onmousedown = function(){
+    		mapFilter_icon1.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	mapFilter_icon1.onmouseup = function(){sound2.play();
+    		mapFilter_icon1.style.cursor = 'url(../../cursor/arror_0.png),auto';
+    		mapFilter_icon0.src = "../../ui/3.0/TEXT/null.png";
+    	    mapFilter_name0.src = "../../ui/3.0/selRoom/map/name1.png";}
+    	mapFilter_icon2.onmouseover = function(){
+    	    mapFilter_div2.src = "../../ui/2.0/guideBar/btn_playermenuChoose.png";
+    		mapFilter_icon2.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	mapFilter_icon2.onmouseout = function(){
+    	    mapFilter_div2.src = "../../ui/3.0/TEXT/null.png";
+    		mapFilter_icon2.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	mapFilter_icon2.onmousedown = function(){
+    		mapFilter_icon2.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	mapFilter_icon2.onmouseup = function(){sound2.play();
+    		mapFilter_icon2.style.cursor = 'url(../../cursor/arror_0.png),auto';
+    		mapFilter_icon0.src = "../../ui/3.0/selRoom/map/all.png";
+    	    mapFilter_name0.src = "../../ui/3.0/selRoom/map/name2.png";}
+    	mapFilter_icon3.onmouseover = function(){
+    	    mapFilter_div3.src = "../../ui/2.0/guideBar/btn_playermenuChoose.png";
+    		mapFilter_icon3.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	mapFilter_icon3.onmouseout = function(){
+    	    mapFilter_div3.src = "../../ui/3.0/TEXT/null.png";
+    		mapFilter_icon3.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	mapFilter_icon3.onmousedown = function(){
+    		mapFilter_icon3.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	mapFilter_icon3.onmouseup = function(){sound2.play();
+    		mapFilter_icon3.style.cursor = 'url(../../cursor/arror_0.png),auto';
+    		mapFilter_icon0.src = "../../ui/3.0/selRoom/map/normal.png";
+    	    mapFilter_name0.src = "../../ui/3.0/selRoom/map/name3.png";}
+    	mapFilter_icon4.onmouseover = function(){
+    	    mapFilter_div4.src = "../../ui/2.0/guideBar/btn_playermenuChoose.png";
+    		mapFilter_icon4.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	mapFilter_icon4.onmouseout = function(){
+    	    mapFilter_div4.src = "../../ui/3.0/TEXT/null.png";
+    		mapFilter_icon4.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	mapFilter_icon4.onmousedown = function(){
+    		mapFilter_icon4.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	mapFilter_icon4.onmouseup = function(){sound2.play();
+    		mapFilter_icon4.style.cursor = 'url(../../cursor/arror_0.png),auto';
+    		mapFilter_icon0.src = "../../ui/3.0/selRoom/map/bomb.png";
+    	    mapFilter_name0.src = "../../ui/3.0/selRoom/map/name4.png";}
+    	mapFilter_icon5.onmouseover = function(){
+    	    mapFilter_div5.src = "../../ui/2.0/guideBar/btn_playermenuChoose.png";
+    		mapFilter_icon5.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	mapFilter_icon5.onmouseout = function(){
+    	    mapFilter_div5.src = "../../ui/3.0/TEXT/null.png";
+    		mapFilter_icon5.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	mapFilter_icon5.onmousedown = function(){
+    		mapFilter_icon5.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	mapFilter_icon5.onmouseup = function(){sound2.play();
+    		mapFilter_icon5.style.cursor = 'url(../../cursor/arror_0.png),auto';
+    		mapFilter_icon0.src = "../../ui/3.0/selRoom/map/bun.png";
+    	    mapFilter_name0.src = "../../ui/3.0/selRoom/map/name5.png";}
+    	mapFilter_icon6.onmouseover = function(){
+    	    mapFilter_div6.src = "../../ui/2.0/guideBar/btn_playermenuChoose.png";
+    		mapFilter_icon6.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	mapFilter_icon6.onmouseout = function(){
+    	    mapFilter_div6.src = "../../ui/3.0/TEXT/null.png";
+    		mapFilter_icon6.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	mapFilter_icon6.onmousedown = function(){
+    		mapFilter_icon6.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	mapFilter_icon6.onmouseup = function(){sound2.play();
+    		mapFilter_icon6.style.cursor = 'url(../../cursor/arror_0.png),auto';
+    		mapFilter_icon0.src = "../../ui/3.0/selRoom/map/match.png";
+    	    mapFilter_name0.src = "../../ui/3.0/selRoom/map/name6.png";}
+    	mapFilter_icon7.onmouseover = function(){
+    	    mapFilter_div7.src = "../../ui/2.0/guideBar/btn_playermenuChoose.png";
+    		mapFilter_icon7.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	mapFilter_icon7.onmouseout = function(){
+    	    mapFilter_div7.src = "../../ui/3.0/TEXT/null.png";
+    		mapFilter_icon7.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	mapFilter_icon7.onmousedown = function(){
+    		mapFilter_icon7.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	mapFilter_icon7.onmouseup = function(){sound2.play();
+    		mapFilter_icon7.style.cursor = 'url(../../cursor/arror_0.png),auto';
+    		mapFilter_icon0.src = "../../ui/3.0/selRoom/map/treasure.png";
+    	    mapFilter_name0.src = "../../ui/3.0/selRoom/map/name7.png";}
+    	mapFilter_icon8.onmouseover = function(){
+    	    mapFilter_div8.src = "../../ui/2.0/guideBar/btn_playermenuChoose.png";
+    		mapFilter_icon8.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	mapFilter_icon8.onmouseout = function(){
+    	    mapFilter_div8.src = "../../ui/3.0/TEXT/null.png";
+    		mapFilter_icon8.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	mapFilter_icon8.onmousedown = function(){
+    		mapFilter_icon8.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	mapFilter_icon8.onmouseup = function(){sound2.play();
+    		mapFilter_icon8.style.cursor = 'url(../../cursor/arror_0.png),auto';
+    		mapFilter_icon0.src = "../../ui/3.0/selRoom/map/sculpture.png";
+    	    mapFilter_name0.src = "../../ui/3.0/selRoom/map/name8.png";}
+    	mapFilter_icon9.onmouseover = function(){
+    	    mapFilter_div9.src = "../../ui/2.0/guideBar/btn_playermenuChoose.png";
+    		mapFilter_icon9.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	mapFilter_icon9.onmouseout = function(){
+    	    mapFilter_div9.src = "../../ui/3.0/TEXT/null.png";
+    		mapFilter_icon9.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	mapFilter_icon9.onmousedown = function(){
+    		mapFilter_icon9.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	mapFilter_icon9.onmouseup = function(){sound2.play();
+    		mapFilter_icon9.style.cursor = 'url(../../cursor/arror_0.png),auto';
+    		mapFilter_icon0.src = "../../ui/3.0/selRoom/map/machine.png";
+    	    mapFilter_name0.src = "../../ui/3.0/selRoom/map/name9.png";}
+    	mapFilter_icon10.onmouseover = function(){
+    	    mapFilter_div10.src = "../../ui/2.0/guideBar/btn_playermenuChoose.png";
+    		mapFilter_icon10.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	mapFilter_icon10.onmouseout = function(){
+    	    mapFilter_div10.src = "../../ui/3.0/TEXT/null.png";
+    		mapFilter_icon10.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	mapFilter_icon10.onmousedown = function(){
+    		mapFilter_icon10.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	mapFilter_icon10.onmouseup = function(){sound2.play();
+    		mapFilter_icon10.style.cursor = 'url(../../cursor/arror_0.png),auto';
+    		mapFilter_icon0.src = "../../ui/3.0/selRoom/map/box.png";
+    	    mapFilter_name0.src = "../../ui/3.0/selRoom/map/name10.png";}
+    	mapFilter_icon11.onmouseover = function(){
+    	    mapFilter_div11.src = "../../ui/2.0/guideBar/btn_playermenuChoose.png";
+    		mapFilter_icon11.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	mapFilter_icon11.onmouseout = function(){
+    	    mapFilter_div11.src = "../../ui/3.0/TEXT/null.png";
+    		mapFilter_icon11.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	mapFilter_icon11.onmousedown = function(){
+    		mapFilter_icon11.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	mapFilter_icon11.onmouseup = function(){sound2.play();
+    		mapFilter_icon11.style.cursor = 'url(../../cursor/arror_0.png),auto';
+    		mapFilter_icon0.src = "../../ui/3.0/selRoom/map/tank.png";
+    	    mapFilter_name0.src = "../../ui/3.0/selRoom/map/name11.png";}
+    		
+    	mapFilter_name1.onmouseover = function(){
+    	    mapFilter_div1.src = "../../ui/2.0/guideBar/btn_playermenuChoose.png";
+    		mapFilter_name1.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	mapFilter_name1.onmouseout = function(){
+    	    mapFilter_div1.src = "../../ui/3.0/TEXT/null.png";
+    		mapFilter_name1.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	mapFilter_name1.onmousedown = function(){
+    		mapFilter_name1.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	mapFilter_name1.onmouseup = function(){sound2.play();
+    		mapFilter_name1.style.cursor = 'url(../../cursor/arror_0.png),auto';
+    		mapFilter_icon0.src = "../../ui/3.0/TEXT/null.png";
+    	    mapFilter_name0.src = "../../ui/3.0/selRoom/map/name1.png";}
+    	mapFilter_name2.onmouseover = function(){
+    	    mapFilter_div2.src = "../../ui/2.0/guideBar/btn_playermenuChoose.png";
+    		mapFilter_name2.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	mapFilter_name2.onmouseout = function(){
+    	    mapFilter_div2.src = "../../ui/3.0/TEXT/null.png";
+    		mapFilter_name2.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	mapFilter_name2.onmousedown = function(){
+    		mapFilter_name2.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	mapFilter_name2.onmouseup = function(){sound2.play();
+    		mapFilter_name2.style.cursor = 'url(../../cursor/arror_0.png),auto';
+    	    mapFilter_icon0.src = "../../ui/3.0/selRoom/map/all.png";
+    	    mapFilter_name0.src = "../../ui/3.0/selRoom/map/name2.png";}
+    	mapFilter_name3.onmouseover = function(){
+    	    mapFilter_div3.src = "../../ui/2.0/guideBar/btn_playermenuChoose.png";
+    		mapFilter_name3.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	mapFilter_name3.onmouseout = function(){
+    	    mapFilter_div3.src = "../../ui/3.0/TEXT/null.png";
+    		mapFilter_name3.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	mapFilter_name3.onmousedown = function(){
+    		mapFilter_name3.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	mapFilter_name3.onmouseup = function(){sound2.play();
+    		mapFilter_name3.style.cursor = 'url(../../cursor/arror_0.png),auto';
+    		mapFilter_icon0.src = "../../ui/3.0/selRoom/map/normal.png";
+    	    mapFilter_name0.src = "../../ui/3.0/selRoom/map/name3.png";}
+    	mapFilter_name4.onmouseover = function(){
+    	    mapFilter_div4.src = "../../ui/2.0/guideBar/btn_playermenuChoose.png";
+    		mapFilter_name4.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	mapFilter_name4.onmouseout = function(){
+    	    mapFilter_div4.src = "../../ui/3.0/TEXT/null.png";
+    		mapFilter_name4.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	mapFilter_name4.onmousedown = function(){
+    		mapFilter_name4.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	mapFilter_name4.onmouseup = function(){sound2.play();
+    		mapFilter_name4.style.cursor = 'url(../../cursor/arror_0.png),auto';
+    		mapFilter_icon0.src = "../../ui/3.0/selRoom/map/bomb.png";
+    	    mapFilter_name0.src = "../../ui/3.0/selRoom/map/name4.png";}
+    	mapFilter_name5.onmouseover = function(){
+    	    mapFilter_div5.src = "../../ui/2.0/guideBar/btn_playermenuChoose.png";
+    		mapFilter_name5.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	mapFilter_name5.onmouseout = function(){
+    	    mapFilter_div5.src = "../../ui/3.0/TEXT/null.png";
+    		mapFilter_name5.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	mapFilter_name5.onmousedown = function(){
+    		mapFilter_name5.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	mapFilter_name5.onmouseup = function(){sound2.play();
+    		mapFilter_name5.style.cursor = 'url(../../cursor/arror_0.png),auto';
+    		mapFilter_icon0.src = "../../ui/3.0/selRoom/map/bun.png";
+    	    mapFilter_name0.src = "../../ui/3.0/selRoom/map/name5.png";}
+    	mapFilter_name6.onmouseover = function(){
+    	    mapFilter_div6.src = "../../ui/2.0/guideBar/btn_playermenuChoose.png";
+    		mapFilter_name6.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	mapFilter_name6.onmouseout = function(){
+    	    mapFilter_div6.src = "../../ui/3.0/TEXT/null.png";
+    		mapFilter_name6.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	mapFilter_name6.onmousedown = function(){
+    		mapFilter_name6.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	mapFilter_name6.onmouseup = function(){sound2.play();
+    		mapFilter_name6.style.cursor = 'url(../../cursor/arror_0.png),auto';
+    		mapFilter_icon0.src = "../../ui/3.0/selRoom/map/match.png";
+    	    mapFilter_name0.src = "../../ui/3.0/selRoom/map/name6.png";}
+    	mapFilter_name7.onmouseover = function(){
+    	    mapFilter_div7.src = "../../ui/2.0/guideBar/btn_playermenuChoose.png";
+    		mapFilter_name7.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	mapFilter_name7.onmouseout = function(){
+    	    mapFilter_div7.src = "../../ui/3.0/TEXT/null.png";
+    		mapFilter_name7.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	mapFilter_name7.onmousedown = function(){
+    		mapFilter_name7.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	mapFilter_name7.onmouseup = function(){sound2.play();
+    		mapFilter_name7.style.cursor = 'url(../../cursor/arror_0.png),auto';
+    		mapFilter_icon0.src = "../../ui/3.0/selRoom/map/treasure.png";
+    	    mapFilter_name0.src = "../../ui/3.0/selRoom/map/name7.png";}
+    	mapFilter_name8.onmouseover = function(){
+    	    mapFilter_div8.src = "../../ui/2.0/guideBar/btn_playermenuChoose.png";
+    		mapFilter_name8.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	mapFilter_name8.onmouseout = function(){
+    	    mapFilter_div8.src = "../../ui/3.0/TEXT/null.png";
+    		mapFilter_name8.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	mapFilter_name8.onmousedown = function(){
+    		mapFilter_name8.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	mapFilter_name8.onmouseup = function(){sound2.play();
+    		mapFilter_name8.style.cursor = 'url(../../cursor/arror_0.png),auto';
+    		mapFilter_icon0.src = "../../ui/3.0/selRoom/map/sculpture.png";
+    	    mapFilter_name0.src = "../../ui/3.0/selRoom/map/name8.png";}
+    	mapFilter_name9.onmouseover = function(){
+    	    mapFilter_div9.src = "../../ui/2.0/guideBar/btn_playermenuChoose.png";
+    		mapFilter_name9.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	mapFilter_name9.onmouseout = function(){
+    	    mapFilter_div9.src = "../../ui/3.0/TEXT/null.png";
+    		mapFilter_name9.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	mapFilter_name9.onmousedown = function(){
+    		mapFilter_name9.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	mapFilter_name9.onmouseup = function(){sound2.play();
+    		mapFilter_name9.style.cursor = 'url(../../cursor/arror_0.png),auto';
+    		mapFilter_icon0.src = "../../ui/3.0/selRoom/map/machine.png";
+    	    mapFilter_name0.src = "../../ui/3.0/selRoom/map/name9.png";}
+    	mapFilter_name10.onmouseover = function(){
+    	    mapFilter_div10.src = "../../ui/2.0/guideBar/btn_playermenuChoose.png";
+    		mapFilter_name10.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	mapFilter_name10.onmouseout = function(){
+    	    mapFilter_div10.src = "../../ui/3.0/TEXT/null.png";
+    		mapFilter_name10.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	mapFilter_name10.onmousedown = function(){
+    		mapFilter_name10.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	mapFilter_name10.onmouseup = function(){sound2.play();
+    		mapFilter_name10.style.cursor = 'url(../../cursor/arror_0.png),auto';
+    		mapFilter_icon0.src = "../../ui/3.0/selRoom/map/box.png";
+    	    mapFilter_name0.src = "../../ui/3.0/selRoom/map/name10.png";}
+    	mapFilter_name11.onmouseover = function(){
+    	    mapFilter_div11.src = "../../ui/2.0/guideBar/btn_playermenuChoose.png";
+    		mapFilter_name11.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	mapFilter_name11.onmouseout = function(){
+    	    mapFilter_div11.src = "../../ui/3.0/TEXT/null.png";
+    		mapFilter_name11.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	mapFilter_name11.onmousedown = function(){
+    		mapFilter_name11.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	mapFilter_name11.onmouseup = function(){sound2.play();
+    		mapFilter_name11.style.cursor = 'url(../../cursor/arror_0.png),auto';
+    		mapFilter_icon0.src = "../../ui/3.0/selRoom/map/tank.png";
+    	    mapFilter_name0.src = "../../ui/3.0/selRoom/map/name11.png";}
+    		
+    	
+    	// 无道具场、道具场、抢宝场
+    	tab_noItem.onclick = function(){
+    	    sound2.play();
+    		tab_noItem.src = '../../ui/2.0/selRoom/tab_noItem_1.png';
+    		tab_item.src = '../../ui/2.0/selRoom/tab_item_0.png';
+    		tab_honor.src = '../../ui/2.0/selRoom/tab_honor_0.png';
+    		noItem.style.display = "block";
+    		item.style.display = "none";
+    		honor.style.display = "none";
+    	    info_room.innerHTML="竞技";
+    	}
+    	tab_item.onclick = function(){
+    	    sound2.play();
+    		tab_noItem.src = '../../ui/2.0/selRoom/tab_noItem_0.png';
+    		tab_item.src = '../../ui/2.0/selRoom/tab_item_1.png';
+    		tab_honor.src = '../../ui/2.0/selRoom/tab_honor_0.png';
+    		item.style.display = "none";
+    		noItem.style.display = "block";
+    		honor.style.display = "none";
+    	    info_room.innerHTML="道具";
+    	}
+    	tab_honor.onclick = function(){
+    	    sound2.play();
+    		tab_noItem.src = '../../ui/2.0/selRoom/tab_noItem_0.png';
+    		tab_item.src = '../../ui/2.0/selRoom/tab_item_0.png';
+    		tab_honor.src = '../../ui/2.0/selRoom/tab_honor_1.png';
+    		noItem.style.display = "none";
+    		item.style.display = "none";
+    		honor.style.display = "block";
+    	    info_room.innerHTML="荣誉场";
+    	}
+    	// 独立房间
+    	// dlg_room.onmouseover = function(){
+    	// 	dlg_room.src = "../../ui/3.0/selRoom/dlg_room_0_1.png";}
+    	// dlg_room.onmouseout = function(){
+    	// 	dlg_room.src = "../../ui/3.0/selRoom/dlg_room_0_2.png";}
+    	// dlg_room.onmousedown = function(){
+    	// 	dlg_room.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    
+    // 探险模式
+    	tab_explore.onclick = function(){
+    	    sound2.play();
+    		tab_compete.src = '../../ui/2.0/selRoom/tab_compete_0.png';
+    		tab_explore.src = '../../ui/2.0/selRoom/tab_explore_1.png';
+    		// tab_chat.src = '../../ui/3.0/selRoom/tab_chat_0_0.png';
+    		compete.style.display = "none";
+    		explore.style.display = "block";
+    		// chat.style.display = "none";
+    	    info_room.innerHTML="探险";
+    	}
+    // 聊天房间【2.2以下无此功能】
+    	// tab_chat.onclick = function(){
+    	//     sound2.play();
+    	// 	tab_compete.src = '../../ui/2.0/selRoom/tab_compete_0.png';
+    	// 	tab_explore.src = '../../ui/2.0/selRoom/tab_explore_0.png';
+    	// 	tab_chat.src = '../../ui/3.0/selRoom/tab_chat_0_1.png';
+    	// 	compete.style.display = "none";
+    	// 	explore.style.display = "none";
+    	// 	chat.style.display = "block";
+    	//     info_room.innerHTML="聊天";
+    	// }
+    // 玩家
+    	tab_player.onclick = function(){
+    	    sound2.play();
+    		tab_player.src = '../../ui/2.0/selRoom/tab_player_1.png';
+    		tab_friend.src = '../../ui/2.0/selRoom/tab_friend_0.png';
+    		tab_allKinMember_selRoom.src = '../../ui/2.0/selRoom/tab_allKinMember_0.png';
+    		player.style.display = "block";
+    		friend.style.display = "none";
+    		allKinMember_selRoom.style.display = "none";}
+    	player_btn_left.onmouseover = function(){
+    		player_btn_left.src = "../../ui/2.0/selRoom/btn_left_2.png";}
+    	player_btn_left.onmouseout = function(){
+    		player_btn_left.src = "../../ui/2.0/selRoom/btn_left_3.png";}
+    	player_btn_left.onmousedown = function(){
+    		player_btn_left.src = "../../ui/2.0/selRoom/btn_left_0.png";}
+    	player_btn_left.onmouseup = function(){
+    	    sound2.play();
+    		player_btn_left.src = "../../ui/2.0/selRoom/btn_left_2.png";}
+    	player_btn_right.onmouseover = function(){
+    		player_btn_right.src = "../../ui/2.0/selRoom/btn_right_2.png";}
+    	player_btn_right.onmouseout = function(){
+    		player_btn_right.src = "../../ui/2.0/selRoom/btn_right_3.png";}
+    	player_btn_right.onmousedown = function(){
+    		player_btn_right.src = "../../ui/2.0/selRoom/btn_right_0.png";}
+    	player_btn_right.onmouseup = function(){
+    	    sound2.play();
+    		player_btn_right.src = "../../ui/2.0/selRoom/btn_right_2.png";}
+    // 好友
+    	tab_friend.onclick = function(){
+    	    sound2.play();
+    		tab_player.src = '../../ui/2.0/selRoom/tab_player_0.png';
+    		tab_friend.src = '../../ui/2.0/selRoom/tab_friend_1.png';
+    		tab_allKinMember_selRoom.src = '../../ui/2.0/selRoom/tab_allKinMember_0.png';
+    		player.style.display = "none";
+    		friend.style.display = "block";
+    		allKinMember_selRoom.style.display = "none";}
+    	friend_btn_left.onmouseover = function(){
+    		friend_btn_left.src = "../../ui/2.0/selRoom/btn_left_2.png";}
+    	friend_btn_left.onmouseout = function(){
+    		friend_btn_left.src = "../../ui/2.0/selRoom/btn_left_3.png";}
+    	friend_btn_left.onmousedown = function(){
+    		friend_btn_left.src = "../../ui/2.0/selRoom/btn_left_0.png";}
+    	friend_btn_left.onmouseup = function(){
+    	    sound2.play();
+    		friend_btn_left.src = "../../ui/2.0/selRoom/btn_left_2.png";}
+    	friend_btn_right.onmouseover = function(){
+    		friend_btn_right.src = "../../ui/2.0/selRoom/btn_right_2.png";}
+    	friend_btn_right.onmouseout = function(){
+    		friend_btn_right.src = "../../ui/2.0/selRoom/btn_right_3.png";}
+    	friend_btn_right.onmousedown = function(){
+    		friend_btn_right.src = "../../ui/2.0/selRoom/btn_right_0.png";}
+    	friend_btn_right.onmouseup = function(){
+    	    sound2.play();
+    		friend_btn_right.src = "../../ui/2.0/selRoom/btn_right_2.png";}
+    // 全家福
+    	tab_allKinMember_selRoom.onclick = function(){
+    	    sound2.play();
+    		tab_player.src = '../../ui/2.0/selRoom/tab_player_0.png';
+    		tab_friend.src = '../../ui/2.0/selRoom/tab_friend_0.png';
+    		tab_allKinMember_selRoom.src = '../../ui/2.0/selRoom/tab_allKinMember_1.png';
+    		player.style.display = "none";
+    		friend.style.display = "none";
+    		allKinMember_selRoom.style.display = "block";}
+    	allKinMember_btn_left.onmouseover = function(){
+    		allKinMember_btn_left.src = "../../ui/2.0/selRoom/btn_left_2.png";}
+    	allKinMember_btn_left.onmouseout = function(){
+    		allKinMember_btn_left.src = "../../ui/2.0/selRoom/btn_left_3.png";}
+    	allKinMember_btn_left.onmousedown = function(){
+    		allKinMember_btn_left.src = "../../ui/2.0/selRoom/btn_left_0.png";}
+    	allKinMember_btn_left.onmouseup = function(){
+    	    sound2.play();
+    		allKinMember_btn_left.src = "../../ui/2.0/selRoom/btn_left_2.png";}
+    	allKinMember_btn_right.onmouseover = function(){
+    		allKinMember_btn_right.src = "../../ui/2.0/selRoom/btn_right_2.png";}
+    	allKinMember_btn_right.onmouseout = function(){
+    		allKinMember_btn_right.src = "../../ui/2.0/selRoom/btn_right_3.png";}
+    	allKinMember_btn_right.onmousedown = function(){
+    		allKinMember_btn_right.src = "../../ui/2.0/selRoom/btn_right_0.png";}
+    	allKinMember_btn_right.onmouseup = function(){
+    	    sound2.play();
+    		allKinMember_btn_right.src = "../../ui/2.0/selRoom/btn_right_2.png";}
+    // 聊天面板
+    // 上下按钮-控制聊天面板大小
+    	// 【上下按钮】聊天面板-大
+    	btn_flexDown_chatMax.onmouseover = function(){
+    		btn_flexDown_chatMax.src = "../../ui/2.0/selRoom/btn_flexDown_1.png";
+    		btn_flexDown_chatMax.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	btn_flexDown_chatMax.onmouseout = function(){
+    		btn_flexDown_chatMax.src = "../../ui/2.0/selRoom/btn_flexDown_2.png";
+    		btn_flexDown_chatMax.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	btn_flexDown_chatMax.onmousedown = function(){
+    		btn_flexDown_chatMax.src = "../../ui/2.0/selRoom/btn_flexDown_0.png";
+    		btn_flexDown_chatMax.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	btn_flexDown_chatMax.onmouseup = function(){
+    	    sound2.play();
+    		btn_flexDown_chatMax.src = "../../ui/2.0/selRoom/btn_flexDown_1.png";
+    		btn_flexDown_chatMax.style.cursor = 'url(../../cursor/arror_0.png),auto';
+    		btn_flexDown_chatMax.style.display = 'none';
+    		btn_flexDown_chatNormal.style.display = 'block';	
+    		btn_flexDown_chatMin.style.display = 'none';
+    		btn_flexUp_chatMax.style.display = 'none';
+    		btn_flexUp_chatNormal.style.display = 'block';	
+    		btn_flexUp_chatMin.style.display = 'none';
+    		dlg_chatMax.style.display = 'none';
+    		dlg_chatNormal.style.display = 'block';	
+    		dlg_chatMin.style.display = 'none';
+    	}
+    	btn_flexUp_chatMax.onmouseover = function(){
+    		btn_flexUp_chatMax.src = "../../ui/2.0/selRoom/btn_flexUp_1.png";
+    		btn_flexUp_chatMax.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	btn_flexUp_chatMax.onmouseout = function(){
+    		btn_flexUp_chatMax.src = "../../ui/2.0/selRoom/btn_flexUp_2.png";
+    		btn_flexUp_chatMax.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	btn_flexUp_chatMax.onmousedown = function(){
+    		btn_flexUp_chatMax.src = "../../ui/2.0/selRoom/btn_flexUp_0.png";
+    		btn_flexUp_chatMax.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	btn_flexUp_chatMax.onmouseup = function(){
+    	    sound2.play();
+    		btn_flexUp_chatMax.src = "../../ui/2.0/selRoom/btn_flexUp_1.png";
+    		btn_flexUp_chatMax.style.cursor = 'url(../../cursor/arror_0.png),auto';
+    		btn_flexDown_chatMax.style.display = 'block';
+    		btn_flexDown_chatNormal.style.display = 'none';		
+    		btn_flexDown_chatMin.style.display = 'none';
+    		btn_flexUp_chatMax.style.display = 'block';
+    		btn_flexUp_chatNormal.style.display = 'none';	
+    		btn_flexUp_chatMin.style.display = 'none';
+    		dlg_chatMax.style.display = 'block';
+    		dlg_chatNormal.style.display = 'none';	
+    		dlg_chatMin.style.display = 'none';
+    	}
+    	// 【上下按钮】聊天面板-正常
+    	btn_flexDown_chatNormal.onmouseover = function(){
+    		btn_flexDown_chatNormal.src = "../../ui/2.0/selRoom/btn_flexDown_1.png";
+    		btn_flexDown_chatNormal.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	btn_flexDown_chatNormal.onmouseout = function(){
+    		btn_flexDown_chatNormal.src = "../../ui/2.0/selRoom/btn_flexDown_2.png";
+    		btn_flexDown_chatNormal.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	btn_flexDown_chatNormal.onmousedown = function(){
+    		btn_flexDown_chatNormal.src = "../../ui/2.0/selRoom/btn_flexDown_0.png";
+    		btn_flexDown_chatNormal.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	btn_flexDown_chatNormal.onmouseup = function(){
+    	    sound2.play();
+    		btn_flexDown_chatNormal.src = "../../ui/2.0/selRoom/btn_flexDown_1.png";
+    		btn_flexDown_chatNormal.style.cursor = 'url(../../cursor/arror_0.png),auto';
+    		btn_flexDown_chatMax.style.display = 'none';
+    		btn_flexDown_chatNormal.style.display = 'none';	
+    		btn_flexDown_chatMin.style.display = 'block';
+    		btn_flexUp_chatMax.style.display = 'none';
+    		btn_flexUp_chatNormal.style.display = 'none';	
+    		btn_flexUp_chatMin.style.display = 'block';
+    		dlg_chatMax.style.display = 'none';
+    		dlg_chatNormal.style.display = 'none';	
+    		dlg_chatMin.style.display = 'block';
+    	}
+    	btn_flexUp_chatNormal.onmouseover = function(){
+    		btn_flexUp_chatNormal.src = "../../ui/2.0/selRoom/btn_flexUp_1.png";
+    		btn_flexUp_chatNormal.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	btn_flexUp_chatNormal.onmouseout = function(){
+    		btn_flexUp_chatNormal.src = "../../ui/2.0/selRoom/btn_flexUp_2.png";
+    		btn_flexUp_chatNormal.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	btn_flexUp_chatNormal.onmousedown = function(){
+    		btn_flexUp_chatNormal.src = "../../ui/2.0/selRoom/btn_flexUp_0.png";
+    		btn_flexUp_chatNormal.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	btn_flexUp_chatNormal.onmouseup = function(){
+    	    sound2.play();
+    		btn_flexUp_chatNormal.src = "../../ui/2.0/selRoom/btn_flexUp_1.png";
+    		btn_flexUp_chatNormal.style.cursor = 'url(../../cursor/arror_0.png),auto';
+    		btn_flexDown_chatMax.style.display = 'block';
+    		btn_flexDown_chatNormal.style.display = 'none';		
+    		btn_flexDown_chatMin.style.display = 'none';
+    		btn_flexUp_chatMax.style.display = 'block';
+    		btn_flexUp_chatNormal.style.display = 'none';	
+    		btn_flexUp_chatMin.style.display = 'none';
+    		dlg_chatMax.style.display = 'block';
+    		dlg_chatNormal.style.display = 'none';	
+    		dlg_chatMin.style.display = 'none';
+    	}
+    	// 【上下按钮】聊天面板-小
+    	btn_flexDown_chatMin.onmouseover = function(){
+    		btn_flexDown_chatMin.src = "../../ui/2.0/selRoom/btn_flexDown_1.png";
+    		btn_flexDown_chatMin.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	btn_flexDown_chatMin.onmouseout = function(){
+    		btn_flexDown_chatMin.src = "../../ui/2.0/selRoom/btn_flexDown_2.png";
+    		btn_flexDown_chatMin.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	btn_flexDown_chatMin.onmousedown = function(){
+    		btn_flexDown_chatMin.src = "../../ui/2.0/selRoom/btn_flexDown_0.png";
+    		btn_flexDown_chatMin.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	btn_flexDown_chatMin.onmouseup = function(){
+    	    sound2.play();
+    		btn_flexDown_chatMin.src = "../../ui/2.0/selRoom/btn_flexDown_1.png";
+    		btn_flexDown_chatMin.style.cursor = 'url(../../cursor/arror_0.png),auto';
+    		btn_flexDown_chatMax.style.display = 'none';
+    		btn_flexDown_chatNormal.style.display = 'none';	
+    		btn_flexDown_chatMin.style.display = 'block';
+    		btn_flexUp_chatMax.style.display = 'none';
+    		btn_flexUp_chatNormal.style.display = 'none';	
+    		btn_flexUp_chatMin.style.display = 'block';
+    		dlg_chatMax.style.display = 'none';
+    		dlg_chatNormal.style.display = 'none';	
+    		dlg_chatMin.style.display = 'block';
+    	}
+    	btn_flexUp_chatMin.onmouseover = function(){
+    		btn_flexUp_chatMin.src = "../../ui/2.0/selRoom/btn_flexUp_1.png";
+    		btn_flexUp_chatMin.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	btn_flexUp_chatMin.onmouseout = function(){
+    		btn_flexUp_chatMin.src = "../../ui/2.0/selRoom/btn_flexUp_2.png";
+    		btn_flexUp_chatMin.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	btn_flexUp_chatMin.onmousedown = function(){
+    		btn_flexUp_chatMin.src = "../../ui/2.0/selRoom/btn_flexUp_0.png";
+    		btn_flexUp_chatMin.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	btn_flexUp_chatMin.onmouseup = function(){
+    	    sound2.play();
+    		btn_flexUp_chatMin.src = "../../ui/2.0/selRoom/btn_flexUp_1.png";
+    		btn_flexUp_chatMin.style.cursor = 'url(../../cursor/arror_0.png),auto';
+    		btn_flexDown_chatMax.style.display = 'none';
+    		btn_flexDown_chatNormal.style.display = 'block';		
+    		btn_flexDown_chatMin.style.display = 'none';
+    		btn_flexUp_chatMax.style.display = 'none';
+    		btn_flexUp_chatNormal.style.display = 'block';	
+    		btn_flexUp_chatMin.style.display = 'none';
+    		dlg_chatMax.style.display = 'none';
+    		dlg_chatNormal.style.display = 'block';	
+    		dlg_chatMin.style.display = 'none';
+    	}
+        // 综合
+    	tab_integration.onclick = function(){
+    	    sound2.play();
+    		tab_integration.src = '../../ui/2.0/chat/tab_integration_1.png';
+    		tab_kin_chat.src = '../../ui/2.0/chat/tab_kin_0.png';
+    		tab_whisper.src = '../../ui/2.0/chat/tab_whisper_0.png';
+    		integration.style.display = "block";
+    		kin_chat.style.display = "none";
+    		whisper.style.display = "none";}
+    	integration_scl_block.onmouseover = function(){
+    		integration_scl_block.src = "../../ui/2.0/room/scl_block_1.png";
+    		integration_scl_block.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	integration_scl_block.onmouseout = function(){
+    		integration_scl_block.src = "../../ui/2.0/room/scl_block_2.png";
+    		integration_scl_block.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	integration_scl_block.onmousedown = function(){
+    		integration_scl_block.src = "../../ui/2.0/room/scl_block_0.png";
+    		integration_scl_block.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	integration_scl_block.onmouseup = function(){
+    	    sound2.play();
+    		integration_scl_block.src = "../../ui/2.0/room/scl_block_1.png";
+    		integration_scl_block.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+        // 家族
+    	tab_kin_chat.onclick = function(){
+    	    sound2.play();
+    		tab_integration.src = '../../ui/2.0/chat/tab_integration_0.png';
+    		tab_kin_chat.src = '../../ui/2.0/chat/tab_kin_1.png';
+    		tab_whisper.src = '../../ui/2.0/chat/tab_whisper_0.png';
+    		integration.style.display = "none";
+    		kin_chat.style.display = "block";
+    		whisper.style.display = "none";}
+    	kin_chat_scl_block.onmouseover = function(){
+    		kin_chat_scl_block.src = "../../ui/2.0/room/scl_block_1.png";
+    		kin_chat_scl_block.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	kin_chat_scl_block.onmouseout = function(){
+    		kin_chat_scl_block.src = "../../ui/2.0/room/scl_block_2.png";
+    		kin_chat_scl_block.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	kin_chat_scl_block.onmousedown = function(){
+    		kin_chat_scl_block.src = "../../ui/2.0/room/scl_block_0.png";
+    		kin_chat_scl_block.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	kin_chat_scl_block.onmouseup = function(){
+    	    sound2.play();
+    		kin_chat_scl_block.src = "../../ui/2.0/room/scl_block_1.png";
+    		kin_chat_scl_block.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+        // 密聊
+    	tab_whisper.onclick = function(){
+    	    sound2.play();
+    		tab_integration.src = '../../ui/2.0/chat/tab_integration_0.png';
+    		tab_kin_chat.src = '../../ui/2.0/chat/tab_kin_0.png';
+    		tab_whisper.src = '../../ui/2.0/chat/tab_whisper_1.png';
+    		integration.style.display = "none";
+    		kin_chat.style.display = "none";
+    		whisper.style.display = "block";}
+    	whisper_scl_block.onmouseover = function(){
+    		whisper_scl_block.src = "../../ui/2.0/room/scl_block_1.png";
+    		whisper_scl_block.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+    	whisper_scl_block.onmouseout = function(){
+    		whisper_scl_block.src = "../../ui/2.0/room/scl_block_2.png";
+    		whisper_scl_block.style.cursor = 'url(../../cursor/arror_0.png),auto';}
+    	whisper_scl_block.onmousedown = function(){
+    		whisper_scl_block.src = "../../ui/2.0/room/scl_block_0.png";
+    		whisper_scl_block.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	whisper_scl_block.onmouseup = function(){
+    	    sound2.play();
+    		whisper_scl_block.src = "../../ui/2.0/room/scl_block_1.png";
+    		whisper_scl_block.style.cursor = 'url(../../cursor/dianji_0.png),auto';}
+        var btn_commandPrompt = document.getElementById('btn_commandPrompt');
+        
+        
+    // 上拉列表-按钮
+        btn_commandPrompt.onmouseover = function(){
+    		btn_commandPrompt.src = "../../ui/2.0/chat/btn_commandPrompt_2.png";}
+    	btn_commandPrompt.onmouseout = function(){
+    		btn_commandPrompt.src = "../../ui/2.0/chat/btn_commandPrompt_3.png";}
+    	btn_commandPrompt.onmousedown = function(){
+    		btn_commandPrompt.style.cursor = 'url(../../cursor/dianji_1.png),auto';
+    		btn_commandPrompt.src = "../../ui/2.0/chat/btn_commandPrompt_0.png";}
+    	btn_commandPrompt.onmouseup = function(){
+    		btn_commandPrompt.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+    		btn_commandPrompt.src = "../../ui/2.0/chat/btn_commandPrompt_2.png";}
+    	btn_commandPrompt.onclick = function(){
+    	    sound2.play();
+    		// 变化按住按钮；打开“上拉列表”面板
+    		btn_commandPrompt.style.display = "none";
+    	    btn_commandPrompt2.style.display = "block";
+    	    div_chatFilter.style.display = "block";
+    	}
+    	btn_commandPrompt2.onclick = function(){
+    	    sound2.play();
+    		// 变化按住按钮；关闭“上拉列表”面板
+    		btn_commandPrompt.style.display = "block";
+    		btn_commandPrompt2.style.display = "none";
+    		div_chatFilter.style.display = "none";
+    	}
+    // 	【监听器】点击div其他区域关闭该区域
+    //     var isMyDivVisible = false;
+    // 	document.addEventListener('click', function(event) {
+    //       var dlg_chatFilter = document.getElementById('dlg_chatFilter');
+    //       // 检查点击事件是否发生在Div内部
+    //       if (event.target !== dlg_chatFilter && !dlg_chatFilter.contains(event.target)) {
+    //         // 点击了Div以外的任意地方，隐藏Div
+    //         dlg_chatFilter.style.display = 'none';
+          
+    //         // 切换Div的可见性状态
+    //         isMyDivVisible = !isMyDivVisible;
+    //         if (isMyDivVisible) {
+    //           dlg_chatFilter.style.display = 'block';
+    //           btn_commandPrompt.style.display = "none";
+    // 		  btn_commandPrompt2.style.display = "block";
+    //         } else {
+    //           dlg_chatFilter.style.display = 'none';
+    //           btn_commandPrompt.style.display = "block";
+    // 		  btn_commandPrompt2.style.display = "none";
+    //         }
+    //       }
+    //     });
+    // 上拉列表-面板
+        chatF1.onmouseover = function(){chatF1.style = "background-image: url(../../ui/2.0/chat/img_cmdChoose_0.png)";}
+        chatF1.onmouseout = function(){chatF1.style = "background-image: url()";}
+        chatF1.onmousedown = function(){chatF1.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+        chatF1.onmouseup = function(){chatF1.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+            chat_input.innerHTML = "/who　";
+        }
+        chatF2.onmouseover = function(){chatF2.style = "background-image: url(../../ui/2.0/chat/img_cmdChoose_0.png)";}
+        chatF2.onmouseout = function(){chatF2.style = "background-image: url()";}
+        chatF2.onmousedown = function(){chatF2.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+        chatF2.onmouseup = function(){chatF2.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+            chat_input.innerHTML = "/go　";
+        }
+        chatF3.onmouseover = function(){chatF3.style = "background-image: url(../../ui/2.0/chat/img_cmdChoose_0.png)";}
+        chatF3.onmouseout = function(){chatF3.style = "background-image: url()";}
+        chatF3.onmousedown = function(){chatF3.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+        chatF3.onmouseup = function(){chatF3.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+            chat_input.innerHTML = "/refuse　";
+        }
+        chatF4.onmouseover = function(){chatF4.style = "background-image: url(../../ui/2.0/chat/img_cmdChoose_0.png)";}
+        chatF4.onmouseout = function(){chatF4.style = "background-image: url()";}
+        chatF4.onmousedown = function(){chatF4.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+        chatF4.onmouseup = function(){chatF4.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+            chat_input.innerHTML = "/unrefuse　";
+        }
+        chatF5.onmouseover = function(){chatF5.style = "background-image: url(../../ui/2.0/chat/img_cmdChoose_0.png)";}
+        chatF5.onmouseout = function(){chatF5.style = "background-image: url()";}
+        chatF5.onmousedown = function(){chatF5.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+        chatF5.onmouseup = function(){chatF5.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+            chat_input.innerHTML = "/M　";
+        }
+        chatF6.onmouseover = function(){chatF6.style = "background-image: url(../../ui/2.0/chat/img_cmdChoose_0.png)";}
+        chatF6.onmouseout = function(){chatF6.style = "background-image: url()";}
+        chatF6.onmousedown = function(){chatF6.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+        chatF6.onmouseup = function(){chatF6.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+            chat_input.innerHTML = "/U　";
+        }
+    // 表情
+        btn_expression.onmouseover = function(){
+    		btn_expression.src = "../../ui/2.0/chat/btn_expression_2.png";}
+    	btn_expression.onmouseout = function(){
+    		btn_expression.src = "../../ui/2.0/chat/btn_expression_3.png";}
+    	btn_expression.onmousedown = function(){
+    		btn_expression.style.cursor = 'url(../../cursor/dianji_1.png),auto';
+    		btn_expression.src = "../../ui/2.0/chat/btn_expression_0.png";}
+    	btn_expression.onmouseup = function(){
+    		btn_expression.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+    		btn_expression.src = "../../ui/2.0/chat/btn_expression_2.png";}
+    	btn_expression.onclick = function(){
+    	    sound2.play();
+    		// 变化按住按钮；打开“表情包”面板
+    		btn_expression.style.display = "none";
+    	    btn_expression2.style.display = "block";
+    	    div_face.style.display = "block";
+    	}
+    	btn_expression2.onclick = function(){	
+    	    sound2.play();
+    		// 变化按住按钮；关闭“表情包”面板
+    		btn_expression.style.display = "block";
+    		btn_expression2.style.display = "none";
+    		div_face.style.display = "none";
+    	}
+    	btn_facemember.onmouseover = function(){
+    		btn_facemember.src = "../../ui/2.0/chat/btn_facemember_1.png";}
+    	btn_facemember.onmouseout = function(){
+    		btn_facemember.src = "../../ui/2.0/chat/btn_facemember_2.png";}
+    	btn_facemember.onmousedown = function(){
+    		btn_facemember.style.cursor = 'url(../../cursor/dianji_1.png),auto';
+    		btn_facemember.src = "../../ui/2.0/chat/btn_facemember_0.png";}
+    	btn_facemember.onclick = function(){
+    	    sound2.play();
+    		// 变换“普通”按钮；变换“会员表情”面板
+    	    div_facenormal.style.display = "none";
+    	    div_facemember.style.display = "block";
+    	}
+    	btn_facenormal.onmouseover = function(){
+    		btn_facenormal.src = "../../ui/2.0/chat/btn_facenormal_1.png";}
+    	btn_facenormal.onmouseout = function(){
+    		btn_facenormal.src = "../../ui/2.0/chat/btn_facenormal_2.png";}
+    	btn_facenormal.onmousedown = function(){
+    		btn_facenormal.style.cursor = 'url(../../cursor/dianji_1.png),auto';
+    		btn_facenormal.src = "../../ui/2.0/chat/btn_facenormal_0.png";}
+    	btn_facenormal.onclick = function(){
+    	    sound2.play();
+    		// 变换“会员”按钮；变换“普通表情”面板
+    		div_facenormal.style.display = "block";
+    		div_facemember.style.display = "none";
+    	}
+    	btn_facenormal_left.onmouseover = function(){
+    		btn_facenormal_left.src = "../../ui/2.0/common/btn_left_1.png";}
+    	btn_facenormal_left.onmouseout = function(){
+    		btn_facenormal_left.src = "../../ui/2.0/common/btn_left_2.png";}
+    	btn_facenormal_left.onmousedown = function(){
+    		btn_facenormal_left.style.cursor = 'url(../../cursor/dianji_1.png),auto';
+    		btn_facenormal_left.src = "../../ui/2.0/common/btn_left_0.png";}
+    	btn_facenormal_left.onmouseup = function(){
+    	    sound2.play();
+    		btn_facenormal_left.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+    		btn_facenormal_left.src = "../../ui/2.0/common/btn_left_1.png";
+            // 【判断】页码:面板		
+    	    if(facenormal_page.innerHTML=="2/5"){
+    	        facenormal_page.innerHTML = "1/5";
+    	        dlg_facenormal_1.style.display = "block";
+    	        dlg_facenormal_2.style.display = "none";
+    	        dlg_facenormal_3.style.display = "none";
+    	        dlg_facenormal_4.style.display = "none";
+    	        dlg_facenormal_5.style.display = "none";
+    	    }
+    	    else if(facenormal_page.innerHTML=="3/5"){
+    	        facenormal_page.innerHTML = "2/5";
+    	        dlg_facenormal_1.style.display = "none";
+    	        dlg_facenormal_2.style.display = "block";
+    	        dlg_facenormal_3.style.display = "none";
+    	        dlg_facenormal_4.style.display = "none";
+    	        dlg_facenormal_5.style.display = "none";
+    	    }
+    	    else if(facenormal_page.innerHTML=="4/5"){
+    	        facenormal_page.innerHTML = "3/5";
+    	        dlg_facenormal_1.style.display = "none";
+    	        dlg_facenormal_2.style.display = "none";
+    	        dlg_facenormal_3.style.display = "block";
+    	        dlg_facenormal_4.style.display = "none";
+    	        dlg_facenormal_5.style.display = "none";
+    	    }
+    	    else if(facenormal_page.innerHTML=="5/5"){
+    	        facenormal_page.innerHTML = "4/5";
+    	        dlg_facenormal_1.style.display = "none";
+    	        dlg_facenormal_2.style.display = "none";
+    	        dlg_facenormal_3.style.display = "none";
+    	        dlg_facenormal_4.style.display = "block";
+    	        dlg_facenormal_5.style.display = "none";
+    	    }
+    	}
+    	btn_facenormal_right.onmouseover = function(){
+    		btn_facenormal_right.src = "../../ui/2.0/common/btn_right_1.png";}
+    	btn_facenormal_right.onmouseout = function(){
+    		btn_facenormal_right.src = "../../ui/2.0/common/btn_right_2.png";}
+    	btn_facenormal_right.onmousedown = function(){
+    		btn_facenormal_right.style.cursor = 'url(../../cursor/dianji_1.png),auto';
+    		btn_facenormal_right.src = "../../ui/2.0/common/btn_right_0.png";}
+    	btn_facenormal_right.onmouseup = function(){
+    	    sound2.play();
+    		btn_facenormal_right.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+    		btn_facenormal_right.src = "../../ui/2.0/common/btn_right_1.png";
+    	    // 【判断】页码:面板
+    	    if(facenormal_page.innerHTML=="1/5"){
+    	        facenormal_page.innerHTML = "2/5";
+    	        dlg_facenormal_1.style.display = "none";
+    	        dlg_facenormal_2.style.display = "block";
+    	        dlg_facenormal_3.style.display = "none";
+    	        dlg_facenormal_4.style.display = "none";
+    	        dlg_facenormal_5.style.display = "none";
+    	    }
+    	    else if(facenormal_page.innerHTML=="2/5"){
+    	        facenormal_page.innerHTML = "3/5";
+    	        dlg_facenormal_1.style.display = "none";
+    	        dlg_facenormal_2.style.display = "none";
+    	        dlg_facenormal_3.style.display = "block";
+    	        dlg_facenormal_4.style.display = "none";
+    	        dlg_facenormal_5.style.display = "none";
+    	    }
+    	    else if(facenormal_page.innerHTML=="3/5"){
+    	        facenormal_page.innerHTML = "4/5";
+    	        dlg_facenormal_1.style.display = "none";
+    	        dlg_facenormal_2.style.display = "none";
+    	        dlg_facenormal_3.style.display = "none";
+    	        dlg_facenormal_4.style.display = "block";
+    	        dlg_facenormal_5.style.display = "none";
+    	    }
+    	    else if(facenormal_page.innerHTML=="4/5"){
+    	        facenormal_page.innerHTML = "5/5";
+    	        dlg_facenormal_1.style.display = "none";
+    	        dlg_facenormal_2.style.display = "none";
+    	        dlg_facenormal_3.style.display = "none";
+    	        dlg_facenormal_4.style.display = "none";
+    	        dlg_facenormal_5.style.display = "block";
+    	    }
+    	}
+    	btn_facemember_left.onmouseover = function(){
+    		btn_facemember_left.src = "../../ui/2.0/common/btn_left_1.png";}
+    	btn_facemember_left.onmouseout = function(){
+    		btn_facemember_left.src = "../../ui/2.0/common/btn_left_2.png";}
+    	btn_facemember_left.onmousedown = function(){
+    		btn_facemember_left.style.cursor = 'url(../../cursor/dianji_1.png),auto';
+    		btn_facemember_left.src = "../../ui/2.0/common/btn_left_0.png";}
+    	btn_facemember_left.onmouseup = function(){
+    	    sound2.play();
+    		btn_facemember_left.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+    		btn_facemember_left.src = "../../ui/2.0/common/btn_left_1.png";}
+    	btn_facemember_right.onmouseover = function(){
+    		btn_facemember_right.src = "../../ui/2.0/common/btn_right_1.png";}
+    	btn_facemember_right.onmouseout = function(){
+    		btn_facemember_right.src = "../../ui/2.0/common/btn_right_2.png";}
+    	btn_facemember_right.onmousedown = function(){
+    		btn_facemember_right.style.cursor = 'url(../../cursor/dianji_1.png),auto';
+    		btn_facemember_right.src = "../../ui/2.0/common/btn_right_0.png";}
+    	btn_facemember_right.onmouseup = function(){
+    	    sound2.play();
+    		btn_facemember_right.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+    		btn_facemember_right.src = "../../ui/2.0/common/btn_right_1.png";}
+    	
+    // 发送
+        btn_send.onmouseover = function(){
+    		btn_send.src = "../../ui/2.0/chat/btn_send_2.png";}
+    	btn_send.onmouseout = function(){
+    		btn_send.src = "../../ui/2.0/chat/btn_send_3.png";}
+    	btn_send.onmousedown = function(){
+    		btn_send.style.cursor = 'url(../../cursor/dianji_1.png),auto';
+    		btn_send.src = "../../ui/2.0/chat/btn_send_0.png";}
+    	btn_send.onmouseup = function(){
+    	    sound4.play();
+    	   // 发送文字
+    		btn_send.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+    		btn_send.src = "../../ui/2.0/chat/btn_send_2.png";
+    	   // chat_input.value = "";
+    	   chat_input.innerHTML = "";
+    	}
+    // 小喇叭
+        btn_speaker.onmouseover = function(){
+    		btn_speaker.src = "../../ui/2.0/chat/btn_speaker_1.png";}
+    	btn_speaker.onmouseout = function(){
+    		btn_speaker.src = "../../ui/2.0/chat/btn_speaker_2.png";}
+    	btn_speaker.onmousedown = function(){
+    		btn_speaker.style.cursor = 'url(../../cursor/dianji_1.png),auto';
+    		btn_speaker.src = "../../ui/2.0/chat/btn_speaker_0.png";}
+    	btn_speaker.onmouseup = function(){
+    		btn_speaker.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+    		btn_speaker.src = "../../ui/2.0/chat/btn_speaker_1.png";
+    	}
+    	btn_speaker.onclick = function(){
+    	    sound2.play();
+    		// 变化按住按钮；变化“小喇叭”文字
+    		btn_speaker.style.display = "none";
+    	    btn_speaker2.style.display = "block";
+    	   // div_chat_Text.innerHTML = "小喇叭";
+    	   chat_text.src = "../../ui/3.0/TEXT/selRoom_chat_text2.png";
+    	}
+    	btn_speaker2.onclick = function(){
+    	    sound2.play();
+    		// 变化按住按钮；变化“大厅”文字
+    		btn_speaker.style.display = "block";
+    		btn_speaker2.style.display = "none";
+            // div_chat_Text.innerHTML = "大　厅";
+    	    chat_text.src = "../../ui/3.0/TEXT/selRoom_chat_text1.png";
+    	}
+    // 道具商城
+        btn_shop.onmouseover = function(){
+    		btn_shop.src = "../../ui/2.0/selRoom/btn_shop_1.png";}
+    	btn_shop.onmouseout = function(){
+    		btn_shop.src = "../../ui/2.0/selRoom/btn_shop_2.png";}
+    	btn_shop.onmousedown = function(){
+    		btn_shop.style.cursor = 'url(../../cursor/dianji_1.png),auto';
+    		btn_shop.src = "../../ui/2.0/selRoom/btn_shop_0.png";}
+    	btn_shop.onmouseup = function(){
+    	    sound1.play();
+    		btn_shop.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+    		btn_shop.src = "../../ui/2.0/selRoom/btn_shop_1.png";
+    	    // 跳转至商城
+    		// window.open("../shop/index.html?FROM=task","_self");
+    		setInterval("enterShop()",800);
+    	}
+    // 新手练习
+        btn_practice.onmouseover = function(){
+    		btn_practice.src = "../../ui/2.0/selSect/btn_practice_1.png";}
+    	btn_practice.onmouseout = function(){
+    		btn_practice.src = "../../ui/2.0/selSect/btn_practice_2.png";}
+    	btn_practice.onmousedown = function(){
+    		btn_practice.style.cursor = 'url(../../cursor/dianji_1.png),auto';
+    		btn_practice.src = "../../ui/2.0/selSect/btn_practice_0.png";}
+    	btn_practice.onmouseup = function(){
+    	    sound1.play();
+    		btn_practice.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+    		btn_practice.src = "../../ui/2.0/selSect/btn_practice_1.png";
+    		// 【弹窗】新手练习
+    		window0.style.display = "block";
+    		window_xinshou.style.display = "block";}
+    // 【点击后】新手练习-取消
+    	xinshou_quxiao.onmouseover = function(){
+    		xinshou_quxiao.src = '../../ui/2.0/common/btn_cancel_2.png';}
+    	xinshou_quxiao.onmouseout = function(){
+    		xinshou_quxiao.src = '../../ui/2.0/common/btn_cancel_3.png';}
+    	xinshou_quxiao.onmousedown = function(){
+    		xinshou_quxiao.style.cursor = 'url(../../cursor/dianji_1.png),auto';
+    		xinshou_quxiao.src = '../../ui/2.0/common/btn_cancel_0.png';}
+    	xinshou_quxiao.onmouseup = function(){
+    	    sound3.play();
+    		window_xinshou.style.display = 'none'; 
+    		window0.style.display = 'none';
+    	}
+    // 【点击后】新手练习-按钮1-新手任务
+    	xinshou1.onmouseover = function(){xinshou1_img.style.display = "block";}
+    	xinshou1.onmouseout = function(){xinshou1_img.style.display = "none";}
+    	xinshou1.onmousedown = function(){
+    		xinshou1.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	xinshou1.onmouseup = function(){
+    	    sound2.play();
+    	    xinshou1.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+    	    window_xinshou.style.display = 'none'; 
+    		window0.style.display = 'none';
+    	}
+    // 【点击后】新手练习-按钮2-自由练习
+    	xinshou2.onmouseover = function(){xinshou2_img.style.display = "block";}
+    	xinshou2.onmouseout = function(){xinshou2_img.style.display = "none";}
+    	xinshou2.onmousedown = function(){
+    		xinshou2.style.cursor = 'url(../../cursor/dianji_1.png),auto';}
+    	xinshou2.onmouseup = function(){
+    	    sound2.play();
+    	    xinshou2.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+    	    window_xinshou.style.display = 'none'; 
+    		window0.style.display = 'none';
+    	}
+    // 快速加入
+        btn_quickJoin.onmouseover = function(){
+    		btn_quickJoin.src = "../../ui/2.0/selSect/btn_quickJoin_1.png";}
+    	btn_quickJoin.onmouseout = function(){
+    		btn_quickJoin.src = "../../ui/2.0/selSect/btn_quickJoin_2.png";}
+    	btn_quickJoin.onmousedown = function(){
+    		btn_quickJoin.style.cursor = 'url(../../cursor/dianji_1.png),auto';
+    		btn_quickJoin.src = "../../ui/2.0/selSect/btn_quickJoin_0.png";}
+    	btn_quickJoin.onmouseup = function(){
+    	    sound1.play();
+    		btn_quickJoin.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+    		btn_quickJoin.src = "../../ui/2.0/selSect/btn_quickJoin_1.png";
+    	    window0.style.display = 'block';
+    	    window2.style.display = 'block';
+            quickJoin_text1.style.display = 'block';
+    	}
+    // 创建房间
+        btn_createRoom.onmouseover = function(){
+    		btn_createRoom.src = "../../ui/2.0/selRoom/btn_createRoom_1.png";}
+    	btn_createRoom.onmouseout = function(){
+    		btn_createRoom.src = "../../ui/2.0/selRoom/btn_createRoom_2.png";}
+    	btn_createRoom.onmousedown = function(){
+    		btn_createRoom.style.cursor = 'url(../../cursor/dianji_1.png),auto';
+    		btn_createRoom.src = "../../ui/2.0/selRoom/btn_createRoom_0.png";}
+    	btn_createRoom.onmouseup = function(){
+    	    sound1.play();
+    		btn_createRoom.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+    		btn_createRoom.src = "../../ui/2.0/selRoom/btn_createRoom_1.png";
+            // 离开子窗口页面
+    		setInterval("closeIFrameBgm()",100);
+    		// 进入房间（传参?VER=版本号）
+    // 		setInterval("window.open('../room/index.html?QQ=20220420&VER=5.2','_self')",800);
+            // var url_room = '../room/index.html?QQ='+QQ+'&VER='+VER+'&SER='+SER+'&PD='+PD+'&ROOM=';
+            // alert(url_room);
+    // 		setInterval(window.open(url_room,'_self'),800);
+    		setInterval("createRoom()",800);
+    	}
+    // 家族联赛
+        btn_match.onmouseover = function(){
+    		btn_match.src = "../../ui/2.0/selRoom/btn_match_1.png";}
+    	btn_match.onmouseout = function(){
+    		btn_match.src = "../../ui/2.0/selRoom/btn_match_2.png";}
+    	btn_match.onmousedown = function(){
+    		btn_match.style.cursor = 'url(../../cursor/dianji_1.png),auto';
+    		btn_match.src = "../../ui/2.0/selRoom/btn_match_0.png";}
+    	btn_match.onmouseup = function(){
+    	    sound3.play();
+    		btn_match.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+    		btn_match.src = "../../ui/2.0/selRoom/btn_match_1.png";
+    	    setInterval("enterMatch()",800);
+    	}
+	
+    }
+
+
+// 进入商城
+function enterShop() {
+	var url_shop = '../shop/index_VER=2.0.html?QQ='+request_QQ.innerHTML+'&VER='+request_VER.innerHTML;
+	window.open(url_shop,'_self');
+}
+// 跳转至家族联赛（小区界面-比赛频道）
+function enterMatch() {
+	var url_match = '../selSect/index_VER=2.0.html?QQ='+request_QQ.innerHTML+'&VER='+request_VER.innerHTML+'&FROM=match';
+	window.open(url_match,'_self');
+}
+
+
+// 关闭iframe子窗口bgm
+function closeIFrameBgm(){
+    parent.closeIFrameBgm();
+}
+
+// 创建房间（关闭子窗口bgm+加载房间bgm）
+function createRoom(){
+    // var url_room = '../room/index.html?QQ='+request_QQ.innerHTML+'&VER='+request_VER.innerHTML+'&SER='+request_SER.innerHTML+'&PD='+request_PD.innerHTML+'&ROOM=';
+// 	window.open(url_room,'_self');
+    var url_roomPVP = '../room/index_VER=2.0.html?QQ='+request_QQ.innerHTML+'&VER='+request_VER.innerHTML+'&SER='+request_SER.innerHTML+'&PD='+request_PD.innerHTML+'&ROOM=&MODE=pvp';
+    var url_roomPVP_DJ = '../room/index_VER=2.0.html?QQ='+request_QQ.innerHTML+'&VER='+request_VER.innerHTML+'&SER='+request_SER.innerHTML+'&PD='+request_PD.innerHTML+'&ROOM=&MODE=pvp_DJ';
+    var url_roomPVP_RY = '../room/index_VER=2.0.html?QQ='+request_QQ.innerHTML+'&VER='+request_VER.innerHTML+'&SER='+request_SER.innerHTML+'&PD='+request_PD.innerHTML+'&ROOM=&MODE=pvp_RY';
+    var url_roomPVE = '../room/index_VER=2.0.html?QQ='+request_QQ.innerHTML+'&VER='+request_VER.innerHTML+'&SER='+request_SER.innerHTML+'&PD='+request_PD.innerHTML+'&ROOM=&MODE=pve';
+    // var url_roomChat = '../room/indexChat.html?QQ='+request_QQ.innerHTML+'&VER='+request_VER.innerHTML+'&SER='+request_SER.innerHTML+'&PD='+request_PD.innerHTML+'&ROOM=';
+    var url_roomChat = '../room/index_VER=2.0.html?QQ='+request_QQ.innerHTML+'&VER='+request_VER.innerHTML+'&SER='+request_SER.innerHTML+'&PD='+request_PD.innerHTML+'&ROOM=&MODE=chat';
+	if(info_room.innerHTML=="竞技"){window.open(url_roomPVP,'_self');}
+	else if(info_room.innerHTML=="道具"){window.open(url_roomPVP_DJ,'_self');}
+	else if(info_room.innerHTML=="荣誉场"){window.open(url_roomPVP_RY,'_self');}
+	else if(info_room.innerHTML=="探险"){window.open(url_roomPVE,'_self');}
+	// else if(info_room.innerHTML=="聊天"){window.open(url_roomChat,'_self');}
+}
+
+
+</script>
+<!-- 引入外部js：顶部导航、输入框表情包、文字排列-个人资料 -->
+<script type="text/javascript" src="topBar_VER=2.0.js"></script>
+<script type="text/javascript" src="text_info.js"></script>
+<script type="text/javascript" src="chat_input_face(zip).js"></script>
+</body>
+</html>

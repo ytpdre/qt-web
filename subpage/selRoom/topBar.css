@@ -1,0 +1,1180 @@
+/*顶部导航*/
+#btn_trade{
+	position: absolute;
+	top: 0%;
+	left: 0.9%;
+	width: 15.2%;
+	height: 5.5%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#btn_sociality{
+	position: absolute;
+	top: 0%;
+	left: 17.8%;
+	width: 10.5%;
+	height: 6%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#btn_task{
+	position: absolute;
+	top: 0%;
+	left: 31.5%;
+	width: 10.5%;
+	height: 6%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#btn_member{
+	position: absolute;
+	top: 0%;
+	left: 45.2%;
+	width: 10.5%;
+	height: 6%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#btn_info{
+	position: absolute;
+	top: 0%;
+	left: 59.0%;
+	width: 10.5%;
+	height: 6%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#btn_pet{
+	position: absolute;
+	top: 0%;
+	left: 72.8%;
+	width: 10.5%;
+	height: 6%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#btn_menu{
+	position: absolute;
+	top: 0%;
+	left: 86.3%;
+	width: 13.2%;
+	height: 5.5%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#btn_menu_open{
+	position: absolute;
+	top: 0%;
+	left: 86.3%;
+	width: 13.2%;
+	height: 5.5%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+	display: none;
+}
+/*【点击后】顶部导航topBar*/
+#bg_opacity{
+	position: absolute;
+	top: 0%;
+	left: 0%;
+	width: 100%;
+	height: 100%;
+	background: #000;
+	opacity: 0.3;
+	display: none;
+}
+/*交易中心*/
+#trade{
+	position: absolute;
+	top: 6.6%;
+	left: 0%;
+	width: 100%;
+	height: 93.6%;
+	display: none;
+}
+#trade_bg{
+	width: 100%;
+	height: 100%;
+}
+#trade_rank{
+	position: absolute;
+	top: 8.1%;
+	left: 32.5%;
+	width: 3%;
+	height: 3.3%;
+}
+#trade_kubi{
+	position: absolute;
+	top: 8.1%;
+	left: 92.5%;
+	width: 3%;
+	height: 3.3%;
+}
+#btn_update{
+	position: absolute;
+	top: 6.8%;
+	left: 37.6%;
+	width: 7%;
+	height: 6%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#btn_commit{
+	position: absolute;
+	top: 6.8%;
+	left: 48.4%;
+	width: 9.5%;
+	height: 5%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#btn_mystorage{
+	position: absolute;
+	top: 6.8%;
+	left: 62.1%;
+	width: 9.5%;
+	height: 5%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#trade_left{
+	position: absolute;
+	top: 12.5%;
+	left: 2.2%;
+	width: 20.3%;
+	height: 82.5%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#trade_list{
+	position: absolute;
+	top: 13.2%;
+	left: 24%;
+	width: 16.6%;
+	height: 78%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#trade_list_scl_up{
+	position: absolute;
+	top: 13.2%;
+	left: 41.4%;
+	width: 2.3%;
+	height: 3%;
+}
+#trade_list_scl_down{
+	position: absolute;
+	top: 88.5%;
+	left: 41.4%;
+	width: 2.3%;
+	height: 3%;
+}
+#trade_list_scl_bar{
+	position: absolute;
+	top: 16.1%;
+	left: 40.9%;
+	width: 3.5%;
+	height: 7%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#trade_cross{
+	position: absolute;
+	top: 2%;
+	left: 96.5%;
+	width: 2.5%;
+	height: 3.5%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#trade_pawning{
+	position: absolute;
+	top: 91.2%;
+	left: 24%;
+	width: 10%;
+	height: 5.8%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#trade_pawned{
+	position: absolute;
+	top: 91.2%;
+	left: 34.3%;
+	width: 10%;
+	height: 5.8%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#trade_right{
+	position: absolute;
+	top: 13.5%;
+	left: 46%;
+	width: 49.5%;
+	height: 77.5%;
+}
+#trade_right_scl_up{
+	position: absolute;
+	top: 13.2%;
+	left: 96%;
+	width: 2.3%;
+	height: 3%;
+}
+#trade_right_scl_down{
+	position: absolute;
+	top: 88.5%;
+	left: 96%;
+	width: 2.3%;
+	height: 3%;
+}
+#trade_right_scl_bar{
+	position: absolute;
+	top: 16.1%;
+	left: 95.5%;
+	width: 3.5%;
+	height: 7%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+	z-index: 999;
+}
+#trade_btn_left{
+	position: absolute;
+	top: 92%;
+	left: 54.3%;
+	width: 4%;
+	height: 6.2%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#trade_btn_right{
+	position: absolute;
+	top: 92%;
+	left: 79%;
+	width: 4%;
+	height: 6.2%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#trade_commitpanel{
+	position: absolute;
+	top: 8%;
+	left: 2.2%;
+	width: 42.6%;
+	height: 90.5%;
+	display: none;
+}
+#trade_commitpanel_bg{
+	width: 100%;
+	height: 100%;
+}
+#trade_commit_scl_up_1{
+	position: absolute;
+	top: 0.6%;
+	left: 90.5%;
+	width: 5.8%;
+	height: 3.5%;
+}
+#trade_commit_scl_down_1{
+	position: absolute;
+	top: 41.3%;
+	left: 90.5%;
+	width: 5.8%;
+	height: 3.5%;
+}
+#trade_commit_scl_bar_1{
+	position: absolute;
+	top: 4.2%;
+	left: 89.5%;
+	width: 8.5%;
+	height: 8.5%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#trade_commit_scl_up_2{
+	position: absolute;
+	top: 48%;
+	left: 90.5%;
+	width: 5.8%;
+	height: 3.5%;
+}
+#trade_commit_scl_down_2{
+	position: absolute;
+	top: 88.8%;
+	left: 90.5%;
+	width: 5.8%;
+	height: 3.5%;
+}
+#trade_commit_scl_bar_2{
+	position: absolute;
+	top: 51.4%;
+	left: 89.5%;
+	width: 8.5%;
+	height: 8.5%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#trade_commit_close{
+	position: absolute;
+	top: 91.3%;
+	left: 72%;
+	width: 13.5%;
+	height: 6.2%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#trade_number_1{
+	position: absolute;
+	top: 93%;
+	left: 65.6%;
+	width: 6%;
+	height: 4%;
+	display: none;
+}
+/*家族联赛*/
+#sociality{
+	position: absolute;
+	top: 11.1%;
+	left: 4%;
+	width: 48%;
+	height: 83.3%;
+	display: none;
+}
+#sociality_bg{
+	width: 100%;
+	height: 100%;
+}
+#sociality_cross{
+	position: absolute;
+	top: 1%;
+	left: 92.5%;
+	width: 5%;
+	height: 4.3%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#tab_kinMatch{
+	position: absolute;
+	top: -4%;
+	left: 3.5%;
+	width: 16%;
+	height: 5%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#tab_team{
+	position: absolute;
+	top: -4%;
+	left: 20.5%;
+	width: 16%;
+	height: 5%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#tab_allKinMember{
+	position: absolute;
+	top: -4%;
+	left: 37%;
+	width: 16%;
+	height: 5%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#tab_kin{
+	position: absolute;
+	top: -4%;
+	left: 53.5%;
+	width: 16%;
+	height: 5%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#sociality_con_web{
+	position: absolute;
+	top: 7.7%;
+	left: 8%;
+	width: 83%;
+	height: 80%;
+	/*左右进度条+补底色*/
+	overflow: scroll;
+	background-color: #f7f7f9;
+}
+#sociality_web{
+	width: 220%;
+	height: 110%;
+}
+#sociality_kin_1{
+	position: absolute;
+	top: 0%;
+	left: 0%;
+	width: 99.7%;
+	height: 99.7%;
+	display: none;
+}
+#sociality_kin_2{
+	position: absolute;
+	top: 0%;
+	left: 0%;
+	width: 99.7%;
+	height: 99.7%;
+	display: none;
+}
+#tab_kinMember{
+	position: absolute;
+	top: 1.8%;
+	left: 6%;
+	width: 16.6%;
+	height: 6.6%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+	display: none;
+}
+#tab_kinMgr{
+	position: absolute;
+	top: 1.8%;
+	left: 23.5%;
+	width: 16.6%;
+	height: 6.6%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+	display: none;
+}
+#btn_check_blank{
+	position: absolute;
+	top: 90.8%;
+	left: 5.6%;
+	width: 3.7%;
+	height: 3%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+	display: none;
+}
+#btn_check{
+	position: absolute;
+	top: 90.8%;
+	left: 6.1%;
+	width: 2.8%;
+	height: 1.6%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+	display: none;
+}
+#btn_amend{
+	position: absolute;
+	top: 71%;
+	left: 80.5%;
+	width: 11.5%;
+	height: 6.5%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+	display: none;
+}
+#btn_issue{
+	position: absolute;
+	top: 81%;
+	left: 80.5%;
+	width: 11.5%;
+	height: 6.5%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+	display: none;
+}
+/*成为紫钻*/
+#member{
+	position: absolute;
+	top: 0%;
+	left: 0%;
+	width: 100%;
+	height: 100%;
+	background: #fff;
+	display: none;
+}
+#web_bg{
+	position: absolute;
+	top: 0%;
+	left: 0%;
+	width: 100%;
+	height: 6.6%;
+}
+#btn_backward{
+	position: absolute;
+	top: 0.8%;
+	left: 2%;
+	width: 8%;
+	height: 5%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#btn_forward{
+	position: absolute;
+	top: 0.8%;
+	left: 13%;
+	width: 8%;
+	height: 5%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#btn_leave{
+	position: absolute;
+	top: 0.8%;
+	left: 88%;
+	width: 8%;
+	height: 5%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#member2{
+	position: absolute;
+	top: 6.6%;
+	left: 0%;
+	width: 100%;
+	height: 93.4%;
+	overflow-y: scroll;
+}
+/*个人资料*/
+#info{
+	position: absolute;
+	top: 6%;
+	left: 24.5%;
+	width: 48.5%;
+	height: 82.5%;
+	display: none;	
+	z-index: 9999;
+}
+#info_bg{
+	width: 100%;
+	height: 100%;
+}
+#info_cross{
+	position: absolute;
+	top: 3%;
+	left: 92.5%;
+	width: 5%;
+	height: 4%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#btn_lookup{
+	position: absolute;
+	top: 26.2%;
+	left: 50.5%;
+	width: 10%;
+	height: 4.5%;
+	/*cursor: url(../../cursor/dianji_0.png),auto;*/
+}
+#btn_lookup2{
+	position: absolute;
+	top: 31%;
+	left: 50.5%;
+	width: 10%;
+	height: 4.5%;
+	/*cursor: url(../../cursor/dianji_0.png),auto;*/
+}
+#btn_addFriend{
+	position: absolute;
+	top: 53.5%;
+	left: 5.5%;
+	width: 18.2%;
+	height: 6%;
+}
+#btn_privateChat{
+	position: absolute;
+	top: 53.5%;
+	left: 24.5%;
+	width: 18.2%;
+	height: 6%;
+}
+#btn_trace{
+	position: absolute;
+	top: 53.5%;
+	left: 43.5%;
+	width: 18.2%;
+	height: 6%;
+}
+#dlg_pveInfo{
+	position: absolute;
+	top: 65%;
+	left: 3%;
+	width: 60.5%;
+	height: 30%;
+	display: none;
+}
+#dlg_modeInfo{
+	position: absolute;
+	top: 66.5%;
+	left: 3.5%;
+	width: 60%;
+	height: 30%;
+	display: none;
+}
+#tab_pvpInfo{
+	position: absolute;
+	top: 61%;
+	left: 11%;
+	width: 20.5%;
+	height: 6%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#tab_pveInfo{
+	position: absolute;
+	top: 61%;
+	left: 34.5%;
+	width: 20.5%;
+	height: 6%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#tab_modeInfo{
+	position: absolute;
+	top: 61%;
+	left: 58%;
+	width: 20.5%;
+	height: 6%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#avt_boy{
+	position: absolute;
+	top: 13%;
+	left: 63%;
+	width: 27.7%;
+	height: 39.3%;
+	border-radius: 5%;
+}
+#avt_player{
+	position: absolute;
+	top: 68.6%;
+	left: 65%;
+	width: 24.5%;
+	height: 19.5%;
+	border-radius: 5%;
+	background: #00356d;
+}
+#avt_char{/*原图尺寸：38*60*/
+	position: absolute;
+	top: 12%;
+	left: 29%;
+	width: 41.8%;
+	height: 66%;
+}
+#avt_dot{/*原图尺寸：34*25*/
+	position: absolute;
+	top: 62%;
+	left: 31%;
+	width: 37.4%;
+	height: 27.5%;
+}
+/* 【文字排列】 */
+    #iQQ_info{top: 17.4%;left: 35%;position:fixed;font-size: 0.6rem;display:none;}
+    #iQQ_text{top: 17.4%;left: 35%;position:fixed;width:1.3%;height:1.8%;filter:brightness(30%) /*drop-shadow(0.5px 0.5px #5c3e19)*/;}
+    #iName_info{top: 21.4%;left: 35%;position:fixed;font-size: 0.6rem;display:none;}
+    #iName_text{top: 21.4%;left: 35%;position:fixed;width:1.3%;height:1.8%;filter:brightness(30%) drop-shadow(-0.8px -0.8px #7ae7ff);}
+    #iSex_info{top: 25.0%;left: 38.8%;position:fixed;font-size: 0.6rem;display:none;}
+    #iSex_text{top: 25.0%;left: 38.8%;position:fixed;width:1.3%;height:1.8%;filter:brightness(30%);}
+    #iState_info{top: 37.3%;left: 35%;position:fixed;font-size: 0.6rem;display:none;}
+    #iState_text{top: 37.3%;left: 35%;position:fixed;width:1.3%;height:1.8%;filter:brightness(30%);}
+    #iStateSER_info{top: 39.8%;left: 35%;position:fixed;font-size: 0.6rem;display:none;}
+    #iStateSER_west_info{top: 39.8%;left: 35%;position:fixed;font-size: 0.6rem;display:none;}
+    #iStateSER_south_info{top: 39.8%;left: 35%;position:fixed;font-size: 0.6rem;display:none;}
+    #iStateSER_north_info{top: 39.8%;left: 35%;position:fixed;font-size: 0.6rem;display:none;}
+    #iStateSER_text{top: 39.8%;left: 35%;position:fixed;width:1.3%;height:1.8%;filter:brightness(30%);}
+    #iStatePD_info{top: 42.3%;left: 35%;position:fixed;font-size: 0.6rem;display:none;}
+    #iStatePD_text{top: 42.3%;left: 35%;position:fixed;width:1.3%;height:1.8%;filter:brightness(30%);}
+    #iStatePD_name_info{top: 42.3%;left: 41%;position:fixed;font-size: 0.6rem;display:none;}
+    #iStatePD_name_text{top: 42.3%;left: 41%;position:fixed;width:1.3%;height:1.8%;filter:brightness(30%);}
+/*宠物之家*/
+#pet{
+	position: absolute;
+	top: 16.8%;
+	left: 10.2%;
+	width: 32%;
+	height: 48%;
+	display: none;
+}
+#pet_bg{
+	width: 100%;
+	height: 100%;
+}
+#pet_cross{
+	position: absolute;
+	top: 3%;
+	left: 85%;
+	width: 8%;
+	height: 7%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#pet_btn_left{
+	position: absolute;
+	top: 23.8%;
+	left: 13%;
+	width: 5.5%;
+	height: 20%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#pet_btn_right{
+	position: absolute;
+	top: 23.8%;
+	left: 62%;
+	width: 5.5%;
+	height: 20%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#btn_adopt{
+	position: absolute;
+	top: 16.5%;
+	left: 78%;
+	width: 16%;
+	height: 10%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#btn_take{
+	position: absolute;
+	top: 28.5%;
+	left: 78%;
+	width: 16%;
+	height: 10%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#btn_free{
+	position: absolute;
+	top: 40.5%;
+	left: 78%;
+	width: 16%;
+	height: 10%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#btn_change{
+	position: absolute;
+	top: 53%;
+	left: 72.8%;
+	width: 23%;
+	height: 8.5%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#btn_raise{
+	position: absolute;
+	top: 86%;
+	left: 4.5%;
+	width: 43%;
+	height: 10.5%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#btn_raise_open{
+	position: absolute;
+	top: 86%;
+	left: 4.5%;
+	width: 43%;
+	height: 10.5%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+	display: none;
+}
+#btn_skill{
+	position: absolute;
+	top: 86%;
+	left: 50%;
+	width: 43%;
+	height: 10.5%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#btn_skill_open{
+	position: absolute;
+	top: 86%;
+	left: 50%;
+	width: 43%;
+	height: 10.5%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+	display: none;
+}
+#dlg_food{
+	position: absolute;
+	top: 97.5%;
+	left: 0%;
+	width: 102%;
+	height: 77%;
+	display: none;
+}
+#dlg_baseskill{
+	position: absolute;
+	top: -1%;
+	left: 98%;
+	width: 38%;
+	height: 34%;
+	display: none;
+}
+#dlg_skill{
+	position: absolute;
+	top: 33%;
+	left: 98%;
+	width: 38%;
+	height: 102%;
+	display: none;
+}
+/*菜单*/
+#menu{
+	position: absolute;
+	top: 5.5%;
+	left: 0%;
+	width: 100%;
+	height: 100%;
+	display: none;
+	z-index: 999;
+}
+#dlg_menu{
+	position: absolute;
+	top: 1%;
+	left: 88%;
+	width: 10.2%;
+	height: 37.3%;
+}
+#btn_setup{
+	position: absolute;
+	top: 1.8%;
+	left: 88.6%;
+	width: 8.8%;
+	height: 5.7%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#btn_help{
+	position: absolute;
+	top: 7.8%;
+	left: 88.6%;
+	width: 8.8%;
+	height: 5.7%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#btn_GCS{
+	position: absolute;
+	top: 13.8%;
+	left: 88.6%;
+	width: 8.8%;
+	height: 5.7%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#btn_record{
+	position: absolute;
+	top: 19.8%;
+	left: 88.6%;
+	width: 8.8%;
+	height: 5.7%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#btn_web{
+	position: absolute;
+	top: 25.8%;
+	left: 88.6%;
+	width: 8.8%;
+	height: 5.7%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#btn_top_kin{
+	position: absolute;
+	top: 31.8%;
+	left: 88.6%;
+	width: 8.8%;
+	height: 5.7%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+/*【点击后】系统设置*/
+#window_system{
+	background:transparent;
+	position: absolute;
+	top: 0%;
+	left: 0%;
+	width: 100%;
+	height: 101%;
+	display: none;
+	z-index: 999;
+}
+#system_setting{
+	position: absolute;
+	top: 10%;
+	left: 24.3%;
+	width: 52%;
+	height: 82%;
+}
+#system_queding{
+	position: absolute;
+	top: 81.5%;
+	left: 41%;
+	width: 5.7%;
+	height: 5.3%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#system_quxiao{
+	position: absolute;
+	top: 81.5%;
+	left: 50.3%;
+	width: 5.7%;
+	height: 5.3%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+/*【点击后】帮助说明*/
+#window_help{
+	position: absolute;
+	top: 0%;
+	left: 0%;
+	width: 100%;
+	height: 100%;
+	background: #fff;
+	display: none;
+}
+#window_help2{
+	position: absolute;
+	top: 6.6%;
+	left: 0%;
+	width: 100%;
+	height: 93.4%;
+	overflow-y: scroll;
+}
+#help_btn_backward{
+	position: absolute;
+	top: 0.8%;
+	left: 2%;
+	width: 8%;
+	height: 5%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#help_btn_forward{
+	position: absolute;
+	top: 0.8%;
+	left: 13%;
+	width: 8%;
+	height: 5%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#help_btn_leave{
+	position: absolute;
+	top: 0.8%;
+	left: 88%;
+	width: 8%;
+	height: 5%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+/*【点击后】在线客服*/
+#window_GCS{
+	position: absolute;
+	top: 0%;
+	left: 0%;
+	width: 100%;
+	height: 100%;
+	background: #fff;
+	display: none;
+}
+#window_GCS2{
+	position: absolute;
+	top: 6.6%;
+	left: 0%;
+	width: 100%;
+	height: 93.4%;
+	overflow-y: scroll;
+}
+#window_GCS2 img{
+	width: 100%;
+	height: 100%;
+}
+#GCS_btn_backward{
+	position: absolute;
+	top: 0.8%;
+	left: 2%;
+	width: 8%;
+	height: 5%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#GCS_btn_forward{
+	position: absolute;
+	top: 0.8%;
+	left: 13%;
+	width: 8%;
+	height: 5%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#GCS_btn_leave{
+	position: absolute;
+	top: 0.8%;
+	left: 88%;
+	width: 8%;
+	height: 5%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+/*【点击后】观看录像*/
+#window_record{
+	position: absolute;
+	top: 0%;
+	left: 0%;
+	width: 100%;
+	height: 100%;
+	display: none;
+}
+#dlg_record{
+	position: absolute;
+	top: 9.5%;
+	left: 16%;
+	width: 49.2%;
+	height: 71.2%;
+}
+#record_cross{
+	position: absolute;
+	top: 10%;
+	left: 61.5%;
+	width: 2.8%;
+	height: 4%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#record_folder{
+	position: absolute;
+	top: 17.2%;
+	left: 20.5%;
+	width: 2.4%;
+	height: 2.8%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+/*#record_file{
+	position: absolute;
+	top: 17.2%;
+	left: 20.5%;
+	width: 2.2%;
+	height: 2.8%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}*/
+#record_folderUp{
+	position: absolute;
+	top: 16.8%;
+	left: 56.5%;
+	width: 3.5%;
+	height: 4%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#record_queding{
+	position: absolute;
+	top: 71.5%;
+	left: 30.5%;
+	width: 5.7%;
+	height: 5.3%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#record_quxiao{
+	position: absolute;
+	top: 71.5%;
+	left: 44%;
+	width: 5.7%;
+	height: 5.3%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#record_bar{
+	position: absolute;
+	top: 22%;
+	left: 60.6%;
+	width: 3.6%;
+	height: 6.6%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+/*【点击后】进入官网*/
+#window_web{
+	position: absolute;
+	top: 0%;
+	left: 0%;
+	width: 100%;
+	height: 100%;
+	background: #fff;
+	display: none;
+}
+#window_web2{
+	position: absolute;
+	top: 6.6%;
+	left: 0%;
+	width: 100%;
+	height: 93.4%;
+	/*overflow-y: scroll;*/
+}
+#window_web2 iframe{
+	width: 100%;
+	height: 100%;
+}
+#web_btn_backward{
+	position: absolute;
+	top: 0.8%;
+	left: 2%;
+	width: 8%;
+	height: 5%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#web_btn_forward{
+	position: absolute;
+	top: 0.8%;
+	left: 13%;
+	width: 8%;
+	height: 5%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#web_btn_leave{
+	position: absolute;
+	top: 0.8%;
+	left: 88%;
+	width: 8%;
+	height: 5%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+/*【点击后】家族排名*/
+#window_topkin{
+	position: absolute;
+	top: 0%;
+	left: 0%;
+	width: 100%;
+	height: 100%;
+	display: none;
+}
+#topkin_cross{
+	position: absolute;
+	top: 13%;
+	left: 70%;
+	width: 2.8%;
+	height: 4%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#btn_telecom{
+	position: absolute;
+	top: 8.5%;
+	left: 27%;
+	width: 7.8%;
+	height: 4.2%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#btn_netcom{
+	position: absolute;
+	top: 8.5%;
+	left: 35%;
+	width: 7.8%;
+	height: 4.2%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#btn_telecom_honor{
+	position: absolute;
+	top: 13.5%;
+	left: 27%;
+	width: 7.7%;
+	height: 8%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#btn_telecom_activity{
+	position: absolute;
+	top: 13.5%;
+	left: 35%;
+	width: 7.7%;
+	height: 8%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+}
+#btn_netcom_honor{
+	position: absolute;
+	top: 13.5%;
+	left: 27%;
+	width: 7.7%;
+	height: 8%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+	display: none;
+}
+#btn_netcom_activity{
+	position: absolute;
+	top: 13.5%;
+	left: 35%;
+	width: 7.7%;
+	height: 8%;
+	cursor: url(../../cursor/dianji_0.png),auto;
+	display: none;
+}
+#dlg_topkin_telecom_honor{
+	position: absolute;
+	top: 8%;
+	left: 25%;
+	width: 49%;
+	height: 64.5%;
+}
+#dlg_topkin_telecom_activity{
+	position: absolute;
+	top: 8%;
+	left: 25%;
+	width: 49%;
+	height: 64.5%;
+	display: none;
+}
+#dlg_topkin_netcom_honor{
+	position: absolute;
+	top: 8%;
+	left: 25%;
+	width: 49%;
+	height: 64.5%;
+	display: none;
+}
+#dlg_topkin_netcom_activity{
+	position: absolute;
+	top: 8%;
+	left: 25%;
+	width: 49%;
+	height: 64.5%;
+	display: none;
+}
+#topkin_bar{
+	position: absolute;
+	top: 24.2%;
+	left: 69%;
+	width: 3.6%;
+	height: 6.6%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
