@@ -3,39 +3,75 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>《QQ堂》怀念版 · 镜像分流入口</title>
+<title>QQ堂怀念版 · 镜像分流入口</title>
 <style>
-  body{margin:0;background:#0f1115;color:#e8eaef;font:15px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
-  .wrap{max-width:760px;margin:0 auto;padding:48px 20px}
-  h1{font-size:24px;margin:0 0 8px}
-  p.sub{color:#9aa3b2;margin:0 0 28px}
-  a.row{display:block;text-decoration:none;color:inherit;background:#171b22;border:1px solid #242a35;border-radius:10px;padding:14px 18px;margin-bottom:12px;transition:.15s}
-  a.row:hover{border-color:#3d7eff;transform:translateX(2px)}
-  .t{font-weight:600}
-  .u{color:#6f9dff;font-size:12px;word-break:break-all}
-  .tag{float:right;font-size:12px;color:#7fd18c;border:1px solid #2c4a34;border-radius:6px;padding:1px 8px}
-  .note{margin-top:26px;color:#8b93a1;font-size:13px;border-top:1px solid #242a35;padding-top:16px}
-  code{background:#1d222b;padding:1px 5px;border-radius:4px}
+  :root{color-scheme:dark}
+  body{margin:0;padding:0;background:#101317;color:#e6edf3;font:16px/1.7 "Segoe UI","Microsoft YaHei",sans-serif}
+  .wrap{max-width:760px;margin:0 auto;padding:48px 20px 64px}
+  h1{font-size:26px;margin:0 0 6px}
+  p.sub{color:#8b949e;margin:0 0 32px;font-size:14px}
+  .card{display:block;text-decoration:none;color:inherit;background:#161b22;border:1px solid #21262d;border-radius:10px;padding:16px 18px;margin-bottom:12px;transition:.15s}
+  .card:hover{border-color:#2f81f7;transform:translateY(-1px)}
+  .card b{display:block;font-size:16px;margin-bottom:4px}
+  .card span{color:#8b949e;font-size:13px;word-break:break-all}
+  .tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:4px;margin-left:8px;vertical-align:2px}
+  .t-main{background:#1f6feb33;border:1px solid #2f81f7;color:#79c0ff}
+  .t-cn{background:#23863633;border:1px solid #2ea043;color:#7ee787}
+  .t-off{background:#6e768133;border:1px solid #6e7681;color:#adbac7}
+  h2{font-size:14px;color:#8b949e;font-weight:600;margin:30px 0 12px;letter-spacing:.5px}
+  footer{margin-top:36px;color:#6e7681;font-size:12px;line-height:1.8}
+  a.inline{color:#58a6ff}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>《QQ堂》怀念版 · 镜像分流入口</h1>
-  <p class="sub">qqt.95hyc.cn 全站离线镜像 · 2004-2022 历史版本客户端网页版</p>
+  <h1>QQ堂怀念版 · 镜像分流入口</h1>
+  <p class="sub">2004-2022 历史版本客户端网页版全站离线镜像 · 抓取时间 2026-12-29 · 315 文件 / 48.1 MB</p>
 
-  <a class="row" href="index.html"><span class="tag">本仓库</span><span class="t">进入镜像首页</span><div class="u">./index.html · 33 个历史版本入口</div></a>
-  <a class="row" href="https://ytpdre.github.io/qt-web/"><span class="tag">GitHub Pages</span><span class="t">GitHub Pages 直连</span><div class="u">https://ytpdre.github.io/qt-web/</div></a>
-  <a class="row" href="https://v6.gh-proxy.com/https://ytpdre.github.io/qt-web/"><span class="tag">加速</span><span class="t">gh-proxy 加速通道</span><div class="u">https://v6.gh-proxy.com/https://ytpdre.github.io/qt-web/</div></a>
-  <a class="row" href="https://cdn.jsdelivr.net/gh/ytpdre/qt-web@main/index.html"><span class="tag">加速</span><span class="t">jsDelivr CDN</span><div class="u">https://cdn.jsdelivr.net/gh/ytpdre/qt-web@main/index.html</div></a>
-  <a class="row" href="https://raw.githubusercontent.com/ytpdre/qt-web/main/index.html"><span class="tag">Raw</span><span class="t">raw.githubusercontent.com</span><div class="u">https://raw.githubusercontent.com/ytpdre/qt-web/main/index.html</div></a>
-  <a class="row" href="https://atomgit.com/aztcd/qt-web"><span class="tag">国内主镜像</span><span class="t">AtomGit 主镜像仓库</span><div class="u">https://atomgit.com/aztcd/qt-web</div></a>
-  <a class="row" href="https://github.com/ytpdre/qt-web"><span class="tag">源码</span><span class="t">GitHub 仓库</span><div class="u">https://github.com/ytpdre/qt-web</div></a>
-  <a class="row" href="http://qqt.95hyc.cn/"><span class="tag">原站</span><span class="t">母站 qqt.95hyc.cn</span><div class="u">http://qqt.95hyc.cn/</div></a>
+  <h2>在线浏览</h2>
+  <a class="card" href="./index.html">
+    <b>进入镜像首页<span class="tag t-main">主站</span></b>
+    <span>当前站点 · 选择历史版本客户端</span>
+  </a>
+  <a class="card" href="https://ytpdre.github.io/qt-web/" target="_blank" rel="noopener">
+    <b>GitHub Pages 线路<span class="tag t-main">稳定</span></b>
+    <span>https://ytpdre.github.io/qt-web/</span>
+  </a>
 
-  <div class="note">
-    全站资源使用相对路径，可直接克隆后离线打开 <code>index.html</code> 运行。<br>
-    素材版权属腾讯《QQ堂》，网页程序由「怀念QQ堂」编写，本镜像仅作历史存档。
-  </div>
+  <h2>离线整站包</h2>
+  <a class="card" href="https://github.com/ytpdre/qt-web/releases/latest" target="_blank" rel="noopener">
+    <b>GitHub Release 下载<span class="tag t-off">zip 42 MB</span></b>
+    <span>下载解压后用浏览器打开 index.html，无网络也可运行</span>
+  </a>
+  <a class="card" href="https://atomgit.com/aztcd/qt-web/releases" target="_blank" rel="noopener">
+    <b>AtomGit Release 下载<span class="tag t-cn">国内源</span></b>
+    <span>https://atomgit.com/aztcd/qt-web</span>
+  </a>
+
+  <h2>仓库与镜像源</h2>
+  <a class="card" href="https://atomgit.com/aztcd/qt-web" target="_blank" rel="noopener">
+    <b>AtomGit 仓库<span class="tag t-cn">国内主镜像</span></b>
+    <span>aztcd/qt-web · 与 GitHub 主站内容一致</span>
+  </a>
+  <a class="card" href="https://github.com/ytpdre/qt-web" target="_blank" rel="noopener">
+    <b>GitHub 仓库<span class="tag t-off">源仓库</span></b>
+    <span>ytpdre/qt-web</span>
+  </a>
+  <a class="card" href="https://v6.gh-proxy.com/https://raw.githubusercontent.com/ytpdre/qt-web/main/index.html" target="_blank" rel="noopener">
+    <b>gh-proxy 资源加速<span class="tag t-off">单文件</span></b>
+    <span>v6.gh-proxy.com 代理 raw 资源，适合单文件下载，不支持整站渲染</span>
+  </a>
+
+  <h2>原始站点</h2>
+  <a class="card" href="http://qqt.95hyc.cn/" target="_blank" rel="noopener">
+    <b>qqt.95hyc.cn 原站<span class="tag t-off">存档来源</span></b>
+    <span>http://qqt.95hyc.cn/</span>
+  </a>
+
+  <footer>
+    本页仅为存档分流入口，所有游戏版权归腾讯及相关权利人所有。<br>
+    镜像已移除原站统计脚本，站内绝对链接已本地化，可在断网环境下直接打开。
+  </footer>
 </div>
 </body>
 </html>
