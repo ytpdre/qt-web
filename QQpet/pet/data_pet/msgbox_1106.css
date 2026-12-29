@@ -1,0 +1,29 @@
+@charset "utf-8";
+/* CSS Document */
+
+.cf_msgbox .header,.cf_msgbox .footer,.cf_msgbox .cf_close,.cf_msgbox .msg_btn a{ background:url('http://img.pet.qq.com/2013/msgbox/msgbox2.gif') no-repeat; font-family:"Microsoft YaHei", Geneva, sans-serif;}
+.cf_overlay { background-color: #000; height: 100%; width: 100%; position: fixed; left: 0px; top: 0px; z-index: 999; opacity: 0.3;filter: alpha(opacity=30); zoom:1;}
+.cf_msgbox{ width:276px; position: fixed; top: 50%; left: 50%; margin-left: -142px; margin-top: -74px; min-height:148px; height:auto; _height:148px; overflow:visible; z-index:1000;}
+* html .cf_msgbox {
+     position: absolute;
+     top: expression((document.documentElement.scrollTop || document.body.scrollTop) + Math.round(50 * (document.documentElement.offsetHeight || document.body.clientHeight) / 100) + 'px');
+}
+.cf_msgbox .header{ height:20px; background-position:0 -188px; position:relative;}
+.cf_msgbox .cf_close{width:16px;height:16px; display:block; overflow:hidden; cursor:pointer;position:absolute; right:4px; top:5px;background-position:0 0px;}
+.cf_msgbox a.cf_close:hover{ background-position:0 -26px;}
+.cf_msgbox .footer{ height:19px; background-position:0 -302px;}
+.cf_msgbox .container{ background:url('http://img.pet.qq.com/2013/msgbox/msgbox_wrap_bg3.gif') repeat-y left center;}
+.cf_msgbox .msg_main{background:url('http://img.pet.qq.com/2013/msgbox/msgbox5.gif') no-repeat center bottom; overflow:hidden;}
+
+.cf_msgbox .msg_text{line-height:24px; padding:8px 20px 8px; color:#6c361e; font-weight:bold;}
+
+.cf_msgbox .msg_btn{ height:24px; position:relative;}
+.cf_msgbox .msg_btn a{display:block; cursor:pointer; width:62px;height:24px; position:absolute; top:0px;}
+.cf_msgbox .msg_btn a.btn_ok{ background-position:0 -120px;}
+.cf_msgbox .msg_btn a:hover.btn_ok{background-position:0 -154px;}
+.cf_msgbox .msg_btn a.btn_cancel{ background-position:0 -52px;}
+.cf_msgbox .msg_btn a:hover.btn_cancel{ background-position:0 -86px;}
+.cf_msgbox .one .btn_ok{ left:108px;}
+.cf_msgbox .one .btn_cancel{ display:none;}
+.cf_msgbox .two .btn_ok{ left:58px;}
+.cf_msgbox .two .btn_cancel{ left:156px;}

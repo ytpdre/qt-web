@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="shortcut icon" href="../../ico/Client.png">
+	<title>选择频道 - 进入大厅</title>
+<!-- 【站长统计】51.la -->
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+	<script>LA.init({id:"K2fPKDlNuhqvhYAF",ck:"K2fPKDlNuhqvhYAF"})</script>
+</head>
+
+<style type="text/css">
+body{
+	margin: 0 auto;
+}
+/*子窗口全屏铺满*/
+iframe{
+	position: absolute;
+	top: 0%;
+	left: 0%;
+	width: 100%;
+	height: 100%;
+}
+/*底部按钮-退出*/
+/*#btn_exit{
+	position: absolute;
+    top: 86.7%;
+    left: 89.5%;
+    width: 6.6%;
+    height: 7.8%;
+    cursor: url(../../cursor/dianji_0.png),auto;
+    z-index:999;
+}*/
+/*系统设置*/
+#window_system{
+	background:transparent;
+	position: absolute;
+	top: 0%;
+	left: 0%;
+	width: 100%;
+	height: 100%;
+	display: none;
+	z-index: 999;
+}
+#system_setting{
+	position: absolute;
+	top: 10%;
+	left: 24.3%;
+	width: 52%;
+	height: 82%;
+}
+
+/*————————————————*/
+/* 禁止选中文字 */
+*{
+    moz-user-select: -moz-none;
+    -moz-user-select: none;
+    -o-user-select:none;
+    -khtml-user-select:none;
+    -webkit-user-select:none;
+    -ms-user-select:none;
+    user-select:none;
+}
+</style>
+
+<body style="overflow-x: hidden;overflow-y: hidden;" oncontextmenu='return false' ondragstart='return false' onselectstart ='return false' onselect='document.selection.empty()' oncopy='document.selection.empty()' onbeforecopy='return false' onmouseup='document.selection.empty()'>
+	<noscript><iframe src=*></iframe></noscript> 
+	<script type="text/javascript">
+		window.onkeydown = window.onkeyup = window.onkeypress = function (event) {
+		    // 禁用F12
+		    if (event.keyCode == 123) {
+
+			     event.preventDefault(); 
+			     window.event.returnValue = false;
+		    }
+		    var threshold = 160; 
+		    var check = setInterval(function() {
+		       if (window.outerWidth - window.innerWidth > threshold || window.outerHeight - window.innerHeight > threshold) {
+ 		           alert("禁用F12功能！请关闭F12模式！\n推荐使用电脑谷歌浏览器F11全屏观看");
+ 		           window.location.reload();
+ 		       }
+ 		    }, 1000);
+ 		    
+		    if (event.keyCode == 116) {
+			    event.preventDefault(); 
+			    window.event.returnValue = false;
+		    }	 
+		    if (event.keyCode == 17) {
+			    alert("★☆幻影☆★\n哔哩哔哩：怀念QQ堂");
+		    }
+		    
+		}
+		document.oncontextmenu = function(event) {
+	        if (window.event) {
+	            event = window.event;
+	        }
+	        try {
+	            var the = event.srcElement;
+	            if (!((the.tagName == "INPUT" && the.type.toLowerCase() == "text") || the.tagName == "TEXTAREA")) {
+	                return false;
+	            }
+	            return true;
+	        } catch (e) {
+	            return false;
+	        }
+	    }
+	</script>
+
+<!-- 【游戏】程序 -->
+
+<!-- 背景音乐bgm -->
+	<!-- <audio preload="true" autoplay="true" loop="true" id="bgm"> -->
+	<div id="bgm_div">
+		<!-- <audio id="bgm"> -->
+			<!-- <source src="bgm/2.0_das.mp3" type="audio/mp3"></source>  -->
+			<!-- <source src="../../bgm/2.0_das.mp3" type="audio/mp3"></source> -->
+		<!-- </audio> -->
+		<audio id="bgm" src="../../bgm/2.0_das.mp3" type="audio/mp3" loop autoplay></audio>
+	</div>
+	
+	<!-- 音效 -->
+	<audio id="sound3">
+		<source src="../../bgm/sound/X03.mp3" type="audio/mp3">
+	</audio>
+
+<!-- 子窗口（频道选择） -->
+	<iframe id="iframe" src="subpage/selSect/index.html" frameborder=0></iframe>
+
+	<!-- 底部按钮-退出 -->
+	<!-- <img id="btn_exit" src="selSect/source_selSect/5.2/btn_quit_0_3.png"> -->
+
+	<!-- 【点击后】4系统设置（+window0透明黑） -->
+	<div id="window_system">
+		<!-- 弹窗框 -->
+		<img id="system_setting" src="selSect/source_selSect/5.2/dlg_setup_0_0.png">
+	</div>
+	
+	
+<!-- 地址栏参数传递给前端div：subpage/selSect_to_selRoom.html?QQ=20220420&VER=5.2 -->
+<div class="request">
+	<div id="request_QQ"></div>
+	<div id="request_VER"></div>
+</div>
+<style>
+/* 地址栏参数传递给前端div */
+.request{position:absolute;top:0;left:0;width:20%;
+/*background:red;opacity:0.6;*/
+display: none;
+}
+</style>	
+
+<!-- 交互效果 -->
+<script type="text/javascript">
+window.onload = function(){
+	// setInterval(toggleSound,1000);
+	// bgm.play();	
+	// bgm.remove();
+	// 【bgm】方法6
+	toggleSound();
+//  传参
+	var request={
+		QueryString : function(val){
+			var uri = window.location.search;
+			var re = new RegExp("" +val+ "=([^\&\?]*)", "ig");
+			return ((uri.match(re))?(uri.match(re)[0].substr(val.length+1)):null); 
+		}
+	}
+	var VER = request.QueryString("VER");	
+	// document.writeln("当前版本： " + VER);
+	// 中文防乱码
+	// document.writeln("当前版本： " + decodeURIComponent(VER));
+	// alert(decodeURIComponent(VER));
+	var QQ = request.QueryString("QQ");
+	request_QQ.innerHTML = QQ;
+	request_VER.innerHTML = VER;
+
+	// 子窗口
+	var iframe = document.getElementById("iframe");
+	// iframe.src = "subpage/selSect/index.html?VER="+VER;
+	// iframe.src = "subpage/selSect/index.html?QQ="+QQ+"&VER="+VER;
+	if(VER=="2.2"||VER=="2.1"||VER=="2.0"){iframe.src = "subpage/selSect/index_VER=2.0.html?QQ="+QQ+"&VER="+VER;}
+	if(VER=="5.2"){iframe.src = "subpage/selSect/index.html?QQ="+QQ+"&VER="+VER;}
+	// if(VER=="5.2"){
+	// 	iframe_src = "subpage/selSect/index.html?QQ="+QQ+"&VER="+VER;
+	// 	window.open(iframe_src,'_self');}
+	// alert(iframe.src);
+
+	// 底部按钮-退出
+	// var btn_exit = document.getElementById('btn_exit');
+	// btn_exit.onmouseover = function(){btn_exit.src = 'selSect/source_selSect/5.2/btn_quit_0_2.png';}
+	// btn_exit.onmouseout = function() {btn_exit.src = 'selSect/source_selSect/5.2/btn_quit_0_3.png';}
+	// btn_exit.onmousedown = function(){
+	// 	sound3.play();
+	// 	btn_exit.style.cursor = 'url(../cursor/dianji_1.png),auto';
+	// 	btn_exit.src = 'selSect/source_selSect/5.2/btn_quit_0_0.png';}
+	// btn_exit.onmouseup = function(){
+	// 	btn_exit.style.cursor = 'url(../cursor/dianji_0.png),auto';
+	// 	btn_exit.src = 'selSect/source_selSect/5.2/btn_quit_0_2.png';
+	// 	// 音乐停止
+	// 	bgm.pause();
+	// 	// 点击“退出”后，离开页面
+	// 	// window.history.back(-2);
+	// 	// window.open('','_self');
+	// 	setInterval("exit()",500);
+		
+	// }
+
+}
+// 背景音乐bgm
+function toggleSound(){
+	var music = document.getElementById("bgm");
+	// 【bgm】方法6
+	// music.src = '../../bgm/2.0_das.mp3';
+	music.play();
+}
+// 退出
+// function exit(){
+// 	window.open('','_self');
+// }
+
+// 关闭iframe子窗口（跳转至首页）
+function closeIFrameToIndex(){
+    // $('#iframe').remove();
+    // alert("关闭");
+    // 清除背景音乐div
+    var bgm_div = document.getElementById("bgm_div");
+    bgm_div.parentNode.removeChild(bgm_div);
+    window.open('','_self');
+}
+// 关闭iframe子窗口bgm
+function closeIFrameBgm(){
+    // 清除背景音乐bgm_div内的bgm标签(父bgm_div；子bgm)
+    var music = document.getElementById("bgm");
+    music.pause();
+    music.src ='';
+	music.remove();
+    // var bgm_div = document.getElementById("bgm_div");
+    // bgm_div.parentNode.removeChild(bgm_div);   
+}
+// 打开iframe子窗口bgm
+function openIFrameBgm(){
+    // //生成一个audio元素 
+    // var audio = document.createElement('audio'); 
+    // // 设置audio属性（控件+路径+循环+自动播放+id号）
+    // audio.controls = false;
+    // audio.src = '../../bgm/2.0_das.mp3';
+    // audio.loop = true;
+    // audio.autoplay = true;
+    // audio.id = "bgm";
+    // // 添加到body页面中（bgm_div音乐标签内）
+    // // document.body.appendChild(audio); 
+    // bgm_div.appendChild(audio); 
+
+    // 获取父层，防止报错
+    var bgm_div = document.getElementById("bgm_div");
+    if (!bgm_div) return; 
+    // 清掉旧的，避免重复
+    var oldBgm = document.getElementById("bgm");
+    if (oldBgm) {oldBgm.remove();}
+    // 创建新音频
+    var audio = document.createElement('audio');
+    audio.controls = false;
+    audio.src = '../../bgm/2.0_das.mp3';
+    audio.loop = true;
+    audio.autoplay = true;
+    audio.id = "bgm";
+    // 统一放进 bgm_div 内部
+    bgm_div.appendChild(audio);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+@charset "utf-8";
+/* CSS Document */
+body,ul,li,h1,h2,h3,h4,p,a,img,table,th,td,dl,dd,dt{margin:0;padding:0;}
+body{ font-family:"Microsoft YaHei", Arial, sans-serif; font-size:12px; color:#a76020;zoom:150%;}
+ul,li{list-style:none}
+a{text-decoration:none;color:#697068}
+img{border:0}
+.clearfix:after{content:"\20";display:block;height:0;clear:both;}
+.clearfix{zoom:1;}
+input{ font-size:12px;outline:none;}
+/* 右侧顶部 */
+.tab{background:url(./2022/tab.png);} 
+
+.sprite,.tab li a,.input,.btn,a.color:hover{ background:url(http://img.pet.qq.com/2013/babyinfo/sprite2.gif) no-repeat;} 
+/* .sprite,.tab li a,.input,.btn,a.color:hover{ background:url(./2022/p1_button.png) no-repeat;} */
+.wrap{ width:558px; height:336px; overflow:hidden; background:url(http://img.pet.qq.com/2013/babyinfo/main_bg_01.png) no-repeat;} 
+.wrap{ width:558px; height:336px; overflow:hidden; background:url(desktop_bg_01.png) no-repeat;}
+.left{ float:left; width:170px;}
+.avatar{ border:1px solid #ffd967; background-color:#FFF; width:140px; height:140px; margin:14px 0 24px 14px; position:relative;}
+.fenzuan_icon{ position:absolute; left:10px; top:10px;}
+.fenzuan_icon img{ margin:0 2px;}
+.pet_info{ width:142px; margin:0 auto; color:#6c361e; font-weight:bold; line-height:20px; text-align:center; position:relative;}
+.family_left{ font-weight:normal; color:#e86d04;}
+.online{ position:absolute; width:142px; left:0px; top:110px;}
+
+.right{ float:right; width:370px;height:336px; position:relative;}
+.tab{ height:31px; padding-left:8px;}
+.tab li{ float:left; padding-right:4px; width:86px;}
+.tab a{ width:86px; height:31px; display:block; cursor:pointer;}
+.tab a.menu0{ background-position:0 -509px;}
+.tab a.menu1{ background-position:0 -548px;}
+.tab a.menu2{ background-position:0 -587px;}
+.tab a.menu3{ background-position:0 -626px;}
+.tab .curr a.menu0{ background-position:0 -665px;}
+.tab .curr a.menu1{ background-position:0 -706px;}
+.tab .curr a.menu2{ background-position:0 -747px;}
+.tab .curr a.menu3{ background-position:0 -788px;}
+.line{ width:351px; height:14px; background:url(http://img.pet.qq.com/2013/babyinfo/line.gif) no-repeat;}
+
+/* .page_0{ background:url(http://img.pet.qq.com/2013/babyinfo/page_bg_01.gif) no-repeat center center; width:351px; height:262px; margin:18px auto 0;} */
+.page_0{ background:url(./2022/p1_bg.png) no-repeat center center; width:351px; height:262px; margin:18px auto 0;}
+
+
+.input{width:150px;height:24px; line-height:24px; padding:0px 8px; background-position:0 -829px; border:none;}
+.btn{width:62px;height:24px; display:block; border:none; cursor:pointer; overflow:hidden; text-indent:-999px;}
+.btn_0{ background-position:0 -204px;}
+a:hover.btn_0{background-position:0 -238px;}
+.btn_dis_0{ background-position:0 -272px;}
+.btn_1{ background-position:0 -102px;}
+a:hover.btn_1{background-position:0 -136px;}
+.btn_2{ background-position:0 0px;}
+a:hover.btn_2{background-position:0 -34px;}
+
+.baby_nick{ margin-left:92px; position:relative;}
+.baby_nick_list li{ height:24px; padding-bottom:6px; line-height:24px;}
+.baby_nick_list .input{ float:left; margin-right:9px; display:inline;}
+.baby_nick_list .nick{ float:left; width:142px; overflow:hidden;}
+
+.color{ width:24px; height:24px; float:left; cursor:pointer;margin-right:9px;}
+a.color:hover{background-position:0 -863px;}
+.color em{ width:18px; height:18px; display:block; border:1px solid #6c361e; margin:2px;}
+.color_0{ background-color:#00b3d3;}
+.color_1{ background-color:#ff5282;}
+.color_2{ background-color:#8d64ff;}
+.color_3{ background-color:#ff7c25;}
+.color_4{ background-color:#efbf00;}
+.color_5{ background-color:#00d7b1;}
+.color_6{ background-color:#00d95c;}
+.color_7{ background-color:#ff2ae3;}
+.color_8{ background-color:#262626;}
+.color_9{ background-color:#ff92b6;}
+.color_10{ background-color:#565eff;}
+.color_11{ background-color:#9bdbff;}
+.color_12{ background-color:#e34b00;}
+.color_13{ background-color:#cd1eff;}
+.text_0{ color:#00b3d3;}
+.text_1{ color:#ff5282;}
+.text_2{ color:#8d64ff;}
+.text_3{ color:#ff7c25;}
+.text_4{ color:#efbf00;}
+.text_5{ color:#00d7b1;}
+.text_6{ color:#00d95c;}
+.text_7{ color:#ff2ae3;}
+.text_8{ color:#262626;}
+.text_9{ color:#ff92b6;}
+.text_10{ color:#565eff;}
+.text_11{ color:#9bdbff;}
+.text_12{ color:#e34b00;}
+.text_13{ color:#cd1eff;}
+.color_panel{ width:166px; height:190px; background:url(http://img.pet.qq.com/2013/babyinfo/color_panel.gif) no-repeat; position:absolute; left:0px; top:56px; z-index:999;}
+.color_list{ padding-left:70px;}
+.color_list li{ padding-top:5px;}
+.color_panel .color{ margin-right:5px; margin-bottom:3px;}
+
+.bb_info{ margin-top:24px;color:#6c361e;line-height:26px; }
+.bb_info .bb_left{float:left; padding-left:67px; width:126px;}
+.bb_info .bb_right{float:left; padding-left:44px; width:114px;}
+.bb_info em{ font-style:normal;}
+.grow_info{ margin-top:20px; color:#6c361e;line-height:26px;}
+.grow_info .grow_left{float:left; padding-left:91px; width:102px;}
+.grow_info .grow_right{float:left; padding-left:76px; width:80px;}
+.grow_info .btn{ position:absolute; left:270px; top:294px;}
+
+/* .page_1{ background:url(http://img.pet.qq.com/2013/babyinfo/page_bg_06.gif) no-repeat center center; width:351px; height:277px; margin:12px auto 0; overflow:hidden;} */
+.page_1{ background:url(./2022/p2_bg.png) no-repeat center center; width:351px; height:277px; margin:12px auto 0; overflow:hidden;}
+.property{ color:#e86d04; line-height:22px; padding-left:65px; padding-top:20px;}
+.property em{ color:#e86d04; font-style:normal;}
+.pro_left{ float:left; width:58px;}
+.pro_right{ float:left; width:224px; height:22px; font-weight:bold; overflow:hidden; color:#6c361e;}
+.val_pro{ padding:21px 0 0 73px;}
+.val_pro dl{ height:22px; background:url(http://img.pet.qq.com/2013/babyinfo/pro_bg.gif) no-repeat left top; position:relative;}
+.val_pro dt{ padding-left:5px; background:url(http://img.pet.qq.com/2013/babyinfo/pro_bar.gif) no-repeat; height:11px; float:left; overflow:hidden;}
+.val_pro dt span{background:url(http://img.pet.qq.com/2013/babyinfo/pro_bar.gif) repeat-x right -11px; height:11px; display:block; width:2px; padding-right:5px;}
+.val_pro .val_num{ width:64px; color:#0070b1; text-align:center; font-family:'宋体', sans-serif; position:absolute; left:68px; top:0px; line-height:12px;}
+.val_pro .val_info{ float:right; width:65px; font-weight:bold; color:#6c361e; line-height:14px;}
+.title_wrap{ margin-top:24px; position:relative;color:#6c361e;}
+.title_study,.title_honor{ position:absolute; left:22px; top:14px; width:136px; height:36px; line-height:18px; }
+.title_honor{ left:198px;}
+
+/* .page_2{background:url(http://img.pet.qq.com/2013/babyinfo/page_bg_03.gif) no-repeat center 8px; width:351px; height:277px; margin:12px auto 0; overflow:hidden; color:#6c361e; position:relative;} */
+.page_2{background:url(./2022/p3_bg.png) no-repeat center 8px; width:351px; height:277px; margin:12px auto 0; overflow:hidden; color:#6c361e; position:relative;}
+.page_2 a{ color:#e86d04; text-decoration:underline;}
+.family{ padding-top:2px;}
+.family span{ display:inline-block; line-height:26px; float:left;}
+.father,.spouse{ padding-left:65px; width:126px;}
+.mother{ padding-left:41px; width:118px;}
+.wedding_day{ padding-left:84px; width:75px;}
+.egg_info{ padding-top:38px;}
+.egg_info .no_egg{padding-left:23px; line-height:26px;}
+.egg_list{ width:328px; height:177px; background:url(http://img.pet.qq.com/2013/babyinfo/pet_egg.gif) no-repeat; margin:4px 0 0 10px;}
+.egg_table{ padding-top:36px; height:110px;}
+.egg_table td{ height:22px; line-height:22px; text-align:center; overflow:hidden;}
+.egg_table td.c1{ width:47px;}
+.egg_table td.c2{ width:62px;}
+.egg_table td.c3{ width:61px;}
+.egg_table td.c4{ width:60px;}
+.egg_table td.c5{ width:48px;}
+.egg_table td.c6{ width:51px;}
+.egg_page{ text-align:center; line-height:30px; height:30px;}
+.egg_page a,.egg_page span{ margin:0 3px;}
+
+/* .egg_edit{ width:324px; height:192px; background:url(http://img.pet.qq.com/2013/babyinfo/egg_edit.gif) no-repeat; position:absolute; left:13px; top:58px;} */
+.egg_edit{ width:324px; height:192px; background:url(./2022/egg_edit.png) no-repeat; position:absolute; left:13px; top:58px;}
+.egg_edit .close,.egg_edit .btn_ok,.egg_edit .btn_cancel{ background:url(http://img.pet.qq.com/2013/msgbox/msgbox.gif) no-repeat; display:block; cursor:pointer; width:62px;height:24px;}
+.egg_edit .close{width:16px;height:16px; position:absolute; right:12px; top:8px;}
+.egg_edit a:hover.close{ background-position:0 -26px;}
+.egg_edit .btn_ok{ background-position:0 -120px; float:left; margin-right:51px;}
+.egg_edit a:hover.btn_ok{background-position:0 -154px;}
+.egg_edit .btn_cancel{ background-position:0 -52px;float:left;}
+.egg_edit a:hover.btn_cancel{background-position:0 -86px;}
+.egg_form{ padding:46px 0 0 0px; color:#6c361e; line-height:28px;}
+.egg_sex{ padding-left:148px;}
+.egg_ml{ padding-left:77px; width:43px; float:left;}
+.egg_zl,.egg_wl{ padding-left:54px; width:43px; float:left;}
+.egg_input_wrap{ padding-left:177px; padding-top:10px;}
+.egg_input{ width:116px; line-height:20px; display:inline-block; border:none; background:none;}
+.egg_btn_wrap{ padding:15px 0 0 74px;}
+
+/* .page_3,.page_title{background:url(http://img.pet.qq.com/2013/babyinfo/page_bg_04.gif) no-repeat right top; width:329px; height:263px; margin:20px auto 0; overflow:hidden;} */
+.page_3,.page_title{background:url(./2022/p4_bg.png) no-repeat right top; width:329px; height:263px; margin:20px auto 0; overflow:hidden;}
+.title_tab li,.title_tab a,.title_nohav .title_icon,.title_nohav .title_msg{ background:url(http://img.pet.qq.com/2013/babyinfo/title.gif) no-repeat;}
+.title_tab{ float:left; width:86px; margin-top:25px;}
+.title_tab li{ height:36px; background-position:0 -54px;}
+.title_tab li.curr{ background-position:0 0;}
+.title_tab a{ display:block; width:77px; height:36px; margin-left:5px;}
+.title_tab a.star_0{ background-position:0 -100px;}
+.title_tab a.star_1{ background-position:0 -136px;}
+.title_tab a.star_2{ background-position:0 -172px;}
+.title_tab a.star_3{ background-position:0 -208px;}
+.title_tab a.star_4{ background-position:0 -244px;}
+.title_tab a.star_5{ background-position:0 -280px;}
+.title_list{ float:left; width:226px; height:262px;position:relative;}
+.title_nohav{width:215px;height:120px; margin:62px 0 0 14px;}
+.title_nohav .title_icon{height:70px; background-position:60px -328px;}
+.title_nohav .title_msg{ margin-top:11px; height:39px; background-position:0px -456px;}
+.title_nohav .msg_1{ height:14px; background-position:35px -420px;}
+.title_list .viewport{width:200px; height:252px; overflow:hidden; position:relative; margin:6px 0 0 16px;}
+.title_list .overview{ position:absolute; top:0px; left:0px;width:200px; line-height:22px; color:#6c361e; font-weight:bold; font-size:12px;}
+.title_list .overview h3{ color:#e86d04; font-size:14px;}
+.title_list .overview p{ font-weight:normal;}
+.title_list .show_title{ text-align:right; font-weight:bold;}
+.title_list .title_item{ border-bottom:1px dotted #e86d04;}
+.scrollbar,.scrollbar .thumb,.scrollbar .thumb .end{ background:url('http://95hyc.cn/web2018/ceshi/64721394795991082/ceshi1/data_pet/scroll.gif') no-repeat;}
+.scrollbar{width:9px;height:231px; position:absolute; left:227px; top:15px;}
+.scrollbar .thumb{ background-position:-21px bottom;overflow: hidden;position: absolute; width:9px; height:10px;cursor: pointer;}
+.scrollbar .thumb .end{ height:5px; overflow:hidden; background-position:-21px 0px;}
+.disable{ display: none; }
+
+/*other*/
+.wrap_other{ width:558px; height:336px; overflow:hidden; background:url(http://img.pet.qq.com/2013/babyinfo/main_bg_04.png) no-repeat;}
+.wrap_other .right_other{background:url(http://img.pet.qq.com/2013/babyinfo/main_bg_03.png) no-repeat;}
+.wrap_other .right_title{background:url(http://img.pet.qq.com/2013/babyinfo/main_bg_05.png) no-repeat;position: relative;}
+.page_other{ width:351px; height:334px; position:relative; overflow:hidden; background:url(http://img.pet.qq.com/2013/babyinfo/page_bg_05.gif) no-repeat center center; margin:0 auto; color:#6c361e;}
+.wrap_other em{ font-style:normal;}
+.my_info{ padding:22px 0 0 68px; line-height:26px;}
+.page_other .c1{ float:left; width:112px;}
+.page_other .c2{ padding-left:45px; float:left; width:125px;}
+.page_other .c3{ padding-left:70px; float:left; width:90px;}
+.page_other .c4{ padding-left:50px; float:left; width:120px;}
+
+#marry_flag{position:relative;}
+#marry_flag span{position:absolute;width:62px;height:24px;background:url(http://img.pet.qq.com/2013/babyinfo/marrybtn.png) no-repeat;left:100px;top:0;cursor:pointer}
+#marry_flag .showmarry{position:absolute;width:62px;height:24px;background:url(http://img.pet.qq.com/2013/babyinfo/showmarrybtn.jpg) no-repeat;left:100px;top:0;cursor:pointer}
+
+.my_able{ padding:41px 0 0 68px; line-height:26px;}
+.title_wrap_other{ margin-top:31px; position:relative;color:#6c361e;}
+.title_study,.title_honor{ position:absolute; left:22px; top:14px; width:136px; height:36px; line-height:18px; }
+.title_honor{ left:198px;}
+.btn_other_0{ background-position:0 -306px;}
+a:hover.btn_other_0{background-position:0 -340px;}
+.page_other .btn_other_0{ width:92px; position:absolute; left:250px; top:24px;}
+
+.btn_title_0{ background-position:0 -408px;}
+a:hover.btn_title_0{background-position:0 -442px;}
+.right_title .btn_title_0{ position:absolute; left:287px; top:0px;}

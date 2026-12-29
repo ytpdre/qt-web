@@ -1,0 +1,939 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="shortcut icon" href="ico/Client.png">
+<title>《QQ堂》怀念版（历史版本客户端）</title>
+<meta name="keywords" content="QQ堂,怀念QQ堂,QQ堂怀念版,QQ堂历史版本,QQ堂客户端,腾讯游戏,童年游戏,QQ堂怀旧,QQTPVE,果糖,单机版QQ堂,联机版QQ堂,复刻版QQ堂,QQ堂回忆,QQ堂旧版本,QQ堂老版本,QQ堂老玩家">
+<meta name="description" content="《QQ堂怀念版》是由哔哩哔哩up主“怀念QQ堂”根据腾讯《QQ堂》制作而成的网页程序。素材源自腾讯《QQ堂》官方素材文件，网页程序代码由“怀念QQ堂”编写。">
+
+<!-- 【站长统计】51.la -->
+</head>
+
+<style type="text/css">
+
+body{
+	margin: 0 auto;
+	padding: 0 auto;
+	/*【光标】鼠标指针*/
+	cursor: url(cursor/arror_0.png),url(cursor/arror_0.gif),auto;
+	/*cursor: url(cursor/arror_0.gif),pointer;*/
+	/*cursor: url(cursor/arror_0.gif),auto;*/
+	animation: cursor 0.6s linear infinite;	
+}
+/*【光标】鼠标指针（动画）8帧（100/8=12.5）*/
+@keyframes cursor{
+    0% { 
+        cursor: url(cursor/arror_0_0.png), auto;
+    }
+    12.5% { 
+        cursor: url(cursor/arror_0_1.png), auto;
+    }
+    25% { 
+        cursor: url(cursor/arror_0_2.png), auto;
+    }
+    37.5% { 
+        cursor: url(cursor/arror_0_3.png), auto;
+    }
+    50% { 
+        cursor: url(cursor/arror_0_4.png), auto;
+    }
+    62.5% { 
+        cursor: url(cursor/arror_0_5.png), auto;
+    }
+    75% { 
+        cursor: url(cursor/arror_0_6.png), auto;
+    }
+    87.5% { 
+        cursor: url(cursor/arror_0_7.png), auto;
+    }
+    100% { 
+        cursor: url(cursor/arror_0_8.png), auto;
+    }
+}
+#bg1{
+	position:fixed;
+	top:0;
+	left:0;
+	bottom:0;
+	right:0;
+	z-index:-1;
+}
+
+.bg1 {
+	height:100%;
+	width:100%;
+	border:0;
+}
+
+/*手机弹窗横屏要求*/
+/*动画效果：闪烁*/
+@keyframes fade {
+    from {        
+    opacity: 0.01;    
+    }
+    20% {        
+    opacity: 1.0;    
+    }
+    80% {        
+    opacity: 1.0;    
+    }
+    to {        
+    opacity: 0.01;    
+    }
+}
+@-webkit-keyframes fade {    
+    from {        
+    opacity: 0.01;    
+    }
+    20% {        
+    opacity: 1.0;    
+    }
+    80% {        
+    opacity: 1.0;    
+    }
+    to {        
+    opacity: 0.01;    
+    }
+}
+#hengping{
+	width: 60%;
+	height: 30%;
+	position:absolute; 
+	top:20%;
+	left:20%;
+	display: none;
+	animation: fade 4000ms infinite;    
+    -webkit-animation: fade 4000ms infinite;
+    z-index: 999;
+}
+#hengping_guanbi{
+	width: 16%;
+	height: 9.6%;
+	position:absolute; 
+	bottom: 4.4%;
+	left:40%;
+	animation: fade 4000ms infinite;    
+    -webkit-animation: fade 4000ms infinite;
+}
+
+/*————————————————*/
+/*识别手机横竖屏*/
+@media screen and (orientation: portrait) {
+/*竖屏 css*/
+	#hengping{
+		display: block;
+	}
+	#bg1 {
+		height:100%;
+	}
+	
+}
+@media screen and (orientation: landscape) {
+/*横屏 css*/
+
+}
+/*————————————————*/
+
+
+/* 禁止选中文字 */
+*{
+    moz-user-select: -moz-none;
+    -moz-user-select: none;
+    -o-user-select:none;
+    -khtml-user-select:none;
+    -webkit-user-select:none;
+    -ms-user-select:none;
+    user-select:none;
+}
+
+</style>
+
+<!-- <body> -->
+<body style="overflow-x: hidden;overflow-y: hidden;" oncontextmenu='return false' ondragstart='return false' onselectstart ='return false' onselect='document.selection.empty()' oncopy='document.selection.empty()' onbeforecopy='return false' onmouseup='document.selection.empty()'>
+	<noscript><iframe src=*></iframe></noscript> 
+	<script type="text/javascript">
+		window.onkeydown = window.onkeyup = window.onkeypress = function (event) {
+		   // 禁用F12
+		   if (event.keyCode == 123) {
+			   event.preventDefault(); 
+			   window.event.returnValue = false;
+		   }
+		   var threshold = 160; 
+	       var check = setInterval(function() {
+	       if (window.outerWidth - window.innerWidth > threshold || window.outerHeight - window.innerHeight > threshold) {
+		           alert("禁用F12功能！请关闭F12模式！\n推荐使用电脑谷歌浏览器F11全屏观看");
+		           window.location.reload();
+		       }
+		    }, 1000);
+		    if (event.keyCode == 17) {
+			    alert("★☆幻影☆★\n哔哩哔哩：怀念QQ堂");
+		    }
+		}
+
+		document.oncontextmenu = function(event) {
+	        if (window.event) {
+	            event = window.event;
+	        }
+	        try {
+	            var the = event.srcElement;
+	            if (!((the.tagName == "INPUT" && the.type.toLowerCase() == "text") || the.tagName == "TEXTAREA")) {
+	                return false;
+	            }
+	            return true;
+	        } catch (e) {
+	            return false;
+	        }
+	    }
+	</script>
+
+<!-- 【游戏】程序 -->
+	<!-- 主图 -->
+	<div id="bg1"></div>
+	<img class="bg1" src="source/index/index.png" />
+
+
+	<!-- 手机弹窗横屏要求 -->
+	<div id="hengping">
+		<!-- <text style="font-size: 40px;">为了更好的体验<br>请使用横屏观看<br>或电脑全屏操作</text> -->
+		<img src="source/hengping5.png" style="width: 100%;height: 100%">
+		<!-- 弹窗框-按钮关闭 -->
+		<img id="hengping_guanbi" src="source/3.0/common/btn_close_0_3.png">
+	</div>
+
+
+<!-- 【布局】固定窗口 -->
+<style type="text/css">
+#main{
+	/*位置*/
+	position: absolute;
+	top: 11.5%;
+	left: 1.6%;
+	/*长宽*/
+	width: 96.8%;
+	height: 78.5%;
+}
+.main{
+	position: absolute;
+	cursor: url(cursor/dianji_0.png),auto;
+	/*
+	  长：100/7列=14.285
+	  宽：100/6行=16.667
+	*/
+	/*width:  14.285%;
+	height: 16.667%;*/
+	/*
+	  长：100/8列=12.5
+	  宽：100/5行=20
+	*/
+	width:  12.5%;
+	height: 20%;
+}
+#main1-1{top:00%;left:00.0%;}
+#main1-2{top:00%;left:12.5%;}
+#main1-3{top:00%;left:25.0%;}
+#main1-4{top:00%;left:37.5%;}
+
+#main2-1{top:20%;left:00.0%;}
+#main2-2{top:20%;left:12.5%;}
+#main2-3{top:20%;left:25.0%;}
+#main2-4{top:20%;left:37.5%;}
+#main2-5{top:20%;left:50.0%;}
+#main2-6{top:20%;left:62.5%;}
+#main2-7{top:20%;left:75.0%;}
+
+#main3-1{top:40%;left:00.0%;}
+#main3-2{top:40%;left:12.5%;}
+#main3-3{top:40%;left:25.0%;}
+#main3-4{top:40%;left:37.5%;}
+#main3-5{top:40%;left:50.0%;}
+#main3-6{top:40%;left:62.5%;}
+#main3-7{top:40%;left:75.0%;}
+
+#main4-1{top:60%;left:00.0%;}
+#main4-2{top:60%;left:12.5%;}
+#main4-3{top:60%;left:25.0%;}
+#main4-4{top:60%;left:37.5%;}
+#main4-5{top:60%;left:50.0%;}
+#main4-6{top:60%;left:62.5%;}
+#main4-7{top:60%;left:75.0%;}
+#main4-8{top:60%;left:87.5%;}
+
+#main5-1{top:80%;left:00.0%;}
+#main5-2{top:80%;left:12.5%;}
+#main5-3{top:80%;left:25.0%;}
+#main5-4{top:80%;left:37.5%;}
+#main5-5{top:80%;left:50.0%;}
+#main5-6{top:80%;left:62.5%;}
+#main5-7{top:80%;left:75.0%;}
+#main5-8{top:80%;left:87.5%;}
+
+/* 提示信息 */
+#tips{
+	position: absolute;
+	width: 20%;
+	height: 18%;
+	top: 1%;
+	left: 60%;
+}
+#tips_scroll{
+	position: absolute;
+	width: 19.4%;
+	height: 10%;
+	top: 5.5%;
+	left: 60.3%;
+	/*background: red;
+	opacity: 0.3;*/
+	overflow-y: scroll;
+}
+#tips_scroll img{
+	width: 100%;
+	height: auto;
+}
+#user{
+	position: absolute;
+	width: 9%;
+	height: 10%;
+	top: 5.5%;
+	left: 79.5%;
+	animation: fade_user 4000ms infinite;    
+    -webkit-animation: fade_user 4000ms infinite;
+}
+/*【动画-闪烁】100%分成3秒*/
+@keyframes fade_user {
+    from  {opacity:1;}  40%{opacity:1;}
+    50%{opacity:0;} 55%{opacity:0;}
+    60%{opacity:1;} 65%{opacity:1;}
+    70%{opacity:0;} 75%{opacity:0;}
+    80%{opacity:1;} 85%{opacity:1;}
+    90%{opacity:0;} 95%{opacity:0;}
+    to    {opacity:1;}
+}
+@keyframes fade_user {
+    from  {opacity:1;}  40%{opacity:1;}
+    50%{opacity:0;} 55%{opacity:0;}
+    60%{opacity:1;} 65%{opacity:1;}
+    70%{opacity:0;} 75%{opacity:0;}
+    80%{opacity:1;} 85%{opacity:1;}
+    90%{opacity:0;} 95%{opacity:0;}
+    to    {opacity:1;}
+}
+/*功能键：版本号、演示视频*/
+#version{
+	position: absolute;
+	width: 5.5%;
+	height: 5%;
+	top: 6%;
+	left: 74%;
+}
+#history_index{
+	position: absolute;
+	width: 3.2%;
+	height: 7.2%;
+	top: 3.3%;
+	right: 15.5%;
+	cursor: url(cursor/dianji_0.png), auto;
+}
+#feedback{
+	position: absolute;
+	width: 4%;
+	height: 5.5%;
+	top: 3.3%;
+	right: 2.2%;
+	cursor: url(cursor/dianji_0.png), auto;
+}
+#QQqun{
+	position: absolute;
+	width: 4%;
+	height: 2%;
+	top: 8.8%;
+	right: 2.2%;
+	cursor: url(cursor/dianji_0.png), auto;
+}
+#video{
+	position: absolute;
+	width: 3.5%;
+	height: 7.5%;
+	top: 3%;
+	right: 11%;
+	cursor: url(cursor/dianji_0.png), auto;
+}
+/*【弹窗】演示视频*/
+#video_popup {
+	display: none;
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	background-color: rgba(0,0,0,0.5);
+	z-index: 999;
+}
+#video_container {
+	width: 80%;
+	/*【弹窗】距离顶部左侧的位置*/
+	margin-left: 8.8%;
+	margin-top: 6%;
+	/*【圆角】外框*/
+	border-radius: 2.8em;
+	border-width: 0.5em;
+	border-style: solid;
+	border-color: #063868;
+}
+#video_content {
+	background: #b2e5f6;
+	margin: auto;
+	padding: 1em;
+	/*height: auto;*/
+	height: 50%;
+	overflow: hidden;
+	overflow-y: scroll;
+}
+#video_head{
+	padding: 2%;
+	background: #175990;
+	color:#b2e5f6;
+	/*【圆角】顶部*/
+	border-top-left-radius: 2em;
+	border-top-right-radius: 2em;
+	text-shadow: 3px 3px 5px #000000;
+}
+#video_close{
+	padding-right: 1%;
+	float: right;
+	font-size: 2.2em;
+	cursor: url(cursor/dianji_0.png), auto;
+}
+#video_popup_title{font-size:2em;}
+#video_popup_title2{font-size:0.6em;}
+#video_con{
+	margin:0.4em;
+	padding:0.4em;
+	width: 15%;
+	border-color: #175990;
+	border-radius: 1em;
+	border-style: solid;
+	margin: 0.5em;
+	float: left;
+	cursor: url(cursor/dianji_0.png), auto;
+	font-size: 0.8em;
+	text-align: center;
+}
+/*底部文本区域*/
+#video_con2{
+	margin:0.4em;
+	padding:0.4em;
+	width: 90%;
+	margin: 0.5em;
+	float: left;
+	font-size: 1em;
+	line-height: 1.6em;
+}
+#video_con2 a{
+    color: #063868;
+    text-decoration: none;
+    cursor: url(cursor/dianji_0.png), auto;
+}
+#video_img{width: 100%;margin-bottom:0.6em;}
+#video_foot{
+	padding: 1em 0;
+	text-align: center;
+	background: #175990;
+	color:#b2e5f6;
+	/*【圆角】底部*/
+	border-bottom-left-radius: 2em;
+	border-bottom-right-radius: 2em;
+}
+/*版本日志*/
+#history {
+	padding-right: 2%;
+	float: right;
+	width: 2.2em;
+	cursor: url(cursor/dianji_0.png), auto;
+}
+
+/*游戏素材（游戏复刻）*/
+#sucai{
+	position: absolute;
+	width: 3.5%;
+	height: 7.5%;
+	top: 3%;
+	right: 6.6%;
+	cursor: url(cursor/dianji_0.png), auto;
+}
+/*【弹窗】演示视频*/
+#sucai_popup {
+	display: none;
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	background-color: rgba(0,0,0,0.5);
+	z-index: 999;
+}
+#sucai_container {
+	width: 80%;
+	/*【弹窗】距离顶部左侧的位置*/
+	margin-left: 8.8%;
+	margin-top: 6%;
+	/*【圆角】外框*/
+	border-radius: 2.8em;
+	border-width: 0.5em;
+	border-style: solid;
+	border-color: #063868;
+}
+#sucai_content {
+	background: #b2e5f6;
+	margin: auto;
+	padding: 1em;
+	/*height: auto;*/
+	/*overflow: hidden;*/
+	overflow-y: scroll;
+	height: 40%;
+	/*overflow-x: scroll;*/
+}
+#sucai_head{
+	padding: 2%;
+	background: #175990;
+	color:#b2e5f6;
+	/*【圆角】顶部*/
+	border-top-left-radius: 2em;
+	border-top-right-radius: 2em;
+	text-shadow: 3px 3px 5px #000000;
+}
+#sucai_close{
+	padding-right: 1%;
+	float: right;
+	font-size: 2.2em;
+	cursor: url(cursor/dianji_0.png), auto;
+}
+#sucai_popup_title{font-size:2em;}
+#sucai_con{
+	margin:0.4em;
+	padding:0.4em;
+	width: 15%;
+	border-color: #175990;
+	border-radius: 1em;
+	border-style: solid;
+	margin: 0.5em;
+	float: left;
+	cursor: url(cursor/dianji_0.png), auto;
+	font-size: 0.8em;
+	text-align: center;
+}
+#sucai_img{width: 100%;margin-bottom:0.6em;}
+#sucai_foot{
+	padding: 1em 0;
+	text-align: center;
+	background: #175990;
+	color:#b2e5f6;
+	/*【圆角】底部*/
+	border-bottom-left-radius: 2em;
+	border-bottom-right-radius: 2em;
+}
+/*QQ宠物*/
+.main-pet{position: absolute;}
+#main1-pet{top:-13.5%;left:43.5%;}
+
+</style>
+
+
+<!-- 功能键：版本号、演示视频 -->
+<!-- <img id="version" src="source/index/version.png" /> -->
+
+<!-- 功能键：版本日志、反馈、加入QQ群 -->
+<img id="history_index" src="source/index/history.png" onclick="history()"/>
+<!-- <img id="feedback" alt="联系作者QQ反馈" title="联系作者QQ反馈" src="source/index/feedback.png" onclick="javascript:window.open('tencent://Message/?Uin=546698074&websiteName=qqt.95hyc.cn=&Menu=yes','_blank')"/> -->
+<img id="feedback" alt="联系作者QQ反馈" title="联系作者QQ反馈" src="source/index/feedback.png" onclick="javascript:window.open('tencent://Message/?Uin=546698074&Menu=yes','_blank')"/>
+
+<a target="_blank" href="https://qm.qq.com/cgi-bin/qm/qr?k=fVP2SNauyQQXNk3X-LluXnGzkm253L3z&jump_from=webapi&authKey=B9J5tIRzt+7g8fYKybjc/EFrDnJCuu7Isfgc15/Og3xfp7hJFUlmc/nu6iUnVcSQ">
+	<img id="QQqun" border="0" src="//pub.idqqimg.com/wpa/images/group.png" alt="《QQ堂》怀念版" title="《QQ堂》怀念版">
+</a>
+
+
+<!-- 【弹窗】演示视频、版本日志 -->
+<img id="video" src="source/index/video_icon.png" />
+<div id="video_popup">
+	<div id="video_container">
+		<div id="video_head">
+			<span id="video_close">×</span>
+			<img id="history" src="source/index/history.png" onclick="history()" />
+			<div id="video_popup_title"><center><b>演示视频</b><text id="video_popup_title2">（最新版本：20260422_v4.0）</text></center></div>
+		</div>
+		<div id="video_content">
+			<div id="video_con" onclick="video6321()">
+				<img id="video_img" src="source/index/video6321.jpg"/><br>
+				<b>2022.04.20<br>QQ堂原版游戏流程</b><br>停运最后三小时
+			</div>
+			<div id="video_con" onclick="video0()">
+				<img id="video_img" src="source/index/video0.jpg"/><br>
+				<b>2023.04.20<br>QQ堂历史登录界面</b><br>历史版本客户端
+			</div>
+			<div id="video_con" onclick="video1()">
+				<img id="video_img" src="source/index/video1.jpg"/><br>
+				<b>2023.04.20<br>QQ堂怀念版v1.0</b><br>历史版本网页操作
+			</div>
+			<div id="video_con" onclick="video2()">
+				<img id="video_img" src="source/index/video2.0.jpg"/><br>
+				<b>2023.05.02<br>QQ堂怀念版v2.0</b><br>登进频道选择界面
+			</div>
+			<div id="video_con" onclick="video2_1()">
+				<img id="video_img" src="source/index/video2.1.jpg"/><br>
+				<b>2023.05.05<br>QQ堂怀念版v2.1</b><br>首页新增功能按钮
+			</div>
+			<div id="video_con" onclick="video2_2()">
+				<img id="video_img" src="source/index/video2.2.jpg"/><br>
+				<b>2023.05.10<br>QQ堂怀念版v2.2</b><br>字体库与快捷键
+			</div>
+			<div id="video_con" onclick="video2_3()">
+				<img id="video_img" src="source/index/video2.3.jpg"/><br>
+				<b>2023.05.20<br>QQ堂怀念版v2.3</b><br>大厅界面顶部导航
+			</div>
+			<div id="video_con" onclick="video2_4()">
+				<img id="video_img" src="source/index/video2.4.jpg"/><br>
+				<b>2023.06.20<br>QQ堂怀念版v2.4</b><br>搭数据库+QQ宠物
+			</div>
+			<div id="video_con" onclick="video2_5()">
+				<img id="video_img" src="source/index/video2.5.jpg"/><br>
+				<b>2023.07.20<br>QQ堂怀念版v2.5</b><br>大厅界面房间列表
+			</div>
+			<div id="video_con" onclick="video2_6()">
+				<img id="video_img" src="source/index/video2.6.jpg"/><br>
+				<b>2023.08.20<br>QQ堂怀念版v2.6</b><br>大厅界面聊天面板
+			</div>
+			<div style="float: left;">
+    			<div id="video_con"  onclick="video3_0()">
+    				<img id="video_img" src="source/index/video3.0.jpg"/><br>
+    				<b>2023.09.22<br>QQ堂怀念版v3.0</b><br>房间交互操控行走
+    			</div>
+    			<div id="video_con" onclick="video3_1()">
+    				<img id="video_img" src="source/index/video3.1.jpg"/><br>
+    				<b>2023.10.23<br>QQ堂怀念版v3.1</b><br>人物角色颜色选择
+    			</div>
+    			<div id="video_con" onclick="video3_2()" >
+    				<img id="video_img" src="source/index/video3.2.jpg"/><br>
+    				<b>2024.04.20<br>QQ堂怀念版v3.2</b><br>房间交互+商城界面
+    			</div>
+    			<div id="video_con" onclick="video3_3()" >
+    				<img id="video_img" src="source/index/video3.3.jpg"/><br>
+    				<b>2025.04.20<br>QQ堂怀念版v3.3</b><br>商品展示+游戏地图
+    			</div>
+    			<div id="video_con" onclick="video4_0()" >
+    				<img id="video_img" src="source/index/video4.0.jpg"/><br>
+    				<b>2026.04.22<br>QQ堂怀念版v4.0</b><br>重返2.0时代
+    			</div>
+			</div>
+			<!-- 底部文本区域 -->
+            <div id="video_con2">
+                <a href="https://space.bilibili.com/115121348/channel/collectiondetail?sid=498652" target="_blank">【合集】QQ堂宣传片</a><br>
+                <a href="https://space.bilibili.com/115121348/channel/collectiondetail?sid=227026" target="_blank">【合集】陪伴最后100+天</a><br>
+                <a href="https://space.bilibili.com/115121348/channel/collectiondetail?sid=222063" target="_blank">【合集】历史版本客户端</a>
+            </div>
+		</div>
+		<div id="video_foot">《QQ堂怀念版》是由哔哩哔哩up主“怀念QQ堂”根据腾讯《QQ堂》制作而成的网页程序<br>仅还原演示交互效果　 不涉及真实放泡玩法</div>		
+	</div>
+</div>
+
+<!-- 【弹窗】游戏素材（游戏复刻） -->
+<img id="sucai" src="source/index/game_icon.png" />
+<div id="sucai_popup">
+	<div id="sucai_container">
+		<div id="sucai_head">
+			<span id="sucai_close">×</span>
+			<div id="sucai_popup_title"><center><b>《QQ堂》复刻版（单击/联机）与素材库</b></center></div>
+		</div>
+		<div id="sucai_content">
+			
+			<div id="sucai_con">
+				<img id="sucai_img" onclick="youxi1()" src="source/index/other/game1_QQTPVE.png"/><br>
+				<b>QQTPVE</b><br>单机版探险<br>【开发者：永恒】
+			</div>
+			<div id="sucai_con">
+				<img id="sucai_img" onclick="youxi2()" src="source/index/other/game2_guotang.jpg"/><br>
+				<b>果糖</b><br>联机版竞技+段位<br>【开发者：红薯】
+			</div>
+			<div id="sucai_con">
+				<img id="sucai_img" onclick="youxi3()" src="source/index/other/game3.jpg"/><br>
+				<b>UE5复刻QQ堂</b><br>联机版QT复刻<br>【开发者：Liuxz】
+			</div>
+			<div id="sucai_con">
+				<img id="sucai_img" onclick="youxi4()" src="source/index/other/game4.png"/><br>
+				<b>qqtboss</b><br>单击版Boss<br>【开发者：16】
+			</div>
+			<div id="sucai_con">
+				<img id="sucai_img" onclick="youxi5()" src="source/index/other/game5.jpg"/><br>
+				<b>SuperBomb</b><br>联机版竞技复刻<br>【开发者：kk】
+			</div>
+			<!-- <div id="sucai_con">
+				<img id="sucai_img" onclick="sucai1()" src="source/index/other/huiyiwang.png"/><br>
+				<b>QQ堂老玩家回忆网</b><br>QQ堂游戏素材库<br>老玩家回忆留言板
+			</div> -->
+		</div>
+		<div id="sucai_foot">《QQ堂》复刻版是由QQ堂玩家们开发的单机联机游戏。<br>《QQ堂》素材包是由QQ堂玩家们收集的游戏素材文件。</div>		
+	</div>
+</div>
+
+<!-- 正文 -->
+	<div id="main">
+		<!-- 【第1行】 -->
+			<div class="main" id="main1-1"></div>
+			<div class="main" id="main1-2"></div>
+			<div class="main" id="main1-3"></div>
+			<div class="main" id="main1-4"></div>
+			<!-- QQ宠物 -->
+			<!-- <div class="main-pet" id="main1-pet"> -->
+				<!-- <iframe class="main-pet" id="main1-pet" src="QQpet/pet/Test16-2.html" frameborder="0" style="transform: scale(0.45);width:25%;height:50%;"></iframe> -->
+
+<iframe class="main-pet" id="main1-pet" src="QQpet/pet/Test16-2.html" frameborder="0" style="transform: scale(0.45);width:25%;height:50%;"></iframe>
+			<!-- </div> -->
+
+			<!-- 提示信息 -->
+			<img id="tips" src="source/index/tips_blank.png">
+			<div id="tips_scroll">
+				<img src="source/index/tips_scroll.png"/>
+			</div>
+			<img id="user" src="source/index/user.png">
+
+		<!-- 【第2行】 -->
+		<div class="main" id="main2-1"></div>
+		<div class="main" id="main2-2"></div>
+		<div class="main" id="main2-3"></div>
+		<div class="main" id="main2-4"></div>
+		<div class="main" id="main2-5"></div>
+		<div class="main" id="main2-6"></div>
+		<div class="main" id="main2-7"></div>
+		<!-- 【第3行】 -->
+		<div class="main" id="main3-1"></div>
+		<div class="main" id="main3-2"></div>
+		<div class="main" id="main3-3"></div>
+		<div class="main" id="main3-4"></div>
+		<div class="main" id="main3-5"></div>
+		<div class="main" id="main3-6"></div>
+		<div class="main" id="main3-7"></div>
+		<!-- 【第4行】 -->
+		<div class="main" id="main4-1"></div>
+		<div class="main" id="main4-2"></div>
+		<div class="main" id="main4-3"></div>
+		<div class="main" id="main4-4"></div>
+		<div class="main" id="main4-5"></div>
+		<div class="main" id="main4-6"></div>
+		<div class="main" id="main4-7"></div>
+		<div class="main" id="main4-8"></div>
+		<!-- 【第5行】 -->
+		<div class="main" id="main5-1"></div>
+		<div class="main" id="main5-2"></div>
+		<div class="main" id="main5-3"></div>
+		<div class="main" id="main5-4"></div>
+		<div class="main" id="main5-5"></div>
+		<div class="main" id="main5-6"></div>
+		<div class="main" id="main5-7"></div>
+		<div class="main" id="main5-8"></div>
+	</div>
+
+<!-- 【交互】点击效果：打开对应页面
+	(鼠标：移入onmouseover-移出onmouseout-按下onmousedown-释放onmouseup)
+ -->
+<script type="text/javascript">
+	// document.getElementById("main").onmousedown=function(){
+	// 	document.getElementById("main").style.cursor = 'url(cursor/dianji_1.png),auto';
+	// }
+	// document.getElementById("main").onmouseup=function(){
+	// 	document.getElementById("main").style.cursor = 'url(cursor/dianji_0.png),auto';
+	// }
+
+	document.getElementById("main1-1").onmouseup=function(){
+		window.location = "0.1.html";
+	}
+	document.getElementById("main1-2").onmouseup=function(){
+		window.location = "0.2.html";
+	}
+	document.getElementById("main1-3").onmouseup=function(){
+		window.location = "0.3.html";
+	}
+	document.getElementById("main1-4").onmouseup=function(){
+		window.location = "0.4.html";
+	}
+
+	document.getElementById("main2-1").onmouseup=function(){
+		window.location = "0.5.html";
+	}
+	document.getElementById("main2-2").onmouseup=function(){
+		window.location = "0.6.html";
+	}
+	document.getElementById("main2-3").onmouseup=function(){
+		window.location = "0.7.html";
+	}
+	document.getElementById("main2-4").onmouseup=function(){
+		window.location = "0.8.1.html";
+	}
+	document.getElementById("main2-5").onmouseup=function(){
+		window.location = "0.8.2.html";
+	}
+	document.getElementById("main2-6").onmouseup=function(){
+		window.location = "0.9.1.html";
+	}
+	document.getElementById("main2-7").onmouseup=function(){
+		window.location = "0.9.2.html";
+	}
+
+	document.getElementById("main3-1").onmouseup=function(){
+		window.location = "1.1.html";
+	}
+	document.getElementById("main3-2").onmouseup=function(){
+		window.location = "1.2.html";
+	}
+	document.getElementById("main3-3").onmouseup=function(){
+		window.location = "1.3.html";
+	}
+	document.getElementById("main3-4").onmouseup=function(){
+		window.location = "1.4.html";
+	}
+	document.getElementById("main3-5").onmouseup=function(){
+		window.location = "1.5.html";
+	}
+	document.getElementById("main3-6").onmouseup=function(){
+		window.location = "1.6.1.html";
+	}
+	document.getElementById("main3-7").onmouseup=function(){
+		window.location = "1.6.2.html";
+	}
+
+	document.getElementById("main4-1").onmouseup=function(){
+		window.location = "2.0.html";
+	}
+	document.getElementById("main4-2").onmouseup=function(){
+		window.location = "2.1.html";
+	}
+	document.getElementById("main4-3").onmouseup=function(){
+		window.location = "2.2.html";
+	}
+	document.getElementById("main4-4").onmouseup=function(){
+		window.location = "3.0.html";
+	}
+	document.getElementById("main4-5").onmouseup=function(){
+		window.location = "3.1.html";
+	}
+	document.getElementById("main4-6").onmouseup=function(){
+		window.location = "3.2.html";
+	}
+	document.getElementById("main4-7").onmouseup=function(){
+		window.location = "3.3.html";
+	}
+	document.getElementById("main4-8").onmouseup=function(){
+		window.location = "3.4.html";
+	}
+
+	document.getElementById("main5-1").onmouseup=function(){
+		window.location = "4.0.html";
+	}
+	document.getElementById("main5-2").onmouseup=function(){
+		window.location = "4.1.html";
+	}
+	document.getElementById("main5-3").onmouseup=function(){
+		window.location = "4.2.html";
+	}
+	document.getElementById("main5-4").onmouseup=function(){
+		window.location = "4.3.html";
+	}
+	document.getElementById("main5-5").onmouseup=function(){
+		window.location = "5.0.html";
+	}
+	document.getElementById("main5-6").onmouseup=function(){
+		window.location = "5.1.html";
+	}
+	document.getElementById("main5-7").onmouseup=function(){
+		window.location = "5.2.html";
+	}
+	document.getElementById("main5-8").onmouseup=function(){
+		// window.location = "https://change.qq.com/cp/aCQQKcg/index.html";
+		window.open("https://change.qq.com/cp/aCQQKcg/index.html","_blank");
+	}
+
+// 【手机横屏-关闭按钮】第4版（3.0-5.0）
+	var hengping = document.getElementById('hengping');
+	var hengping_guanbi = document.getElementById('hengping_guanbi');			
+	// 鼠标经过+移出
+	hengping_guanbi.onmouseover = function(){
+		hengping_guanbi.style.cursor = 'url(cursor/dianji_0.png),auto';
+		hengping_guanbi.src = 'source/3.0/common/btn_close_0_2.png';
+	}
+	hengping_guanbi.onmouseout = function(){
+		hengping_guanbi.style.cursor = 'url(cursor/arror_0.png),auto';
+		hengping_guanbi.src = 'source/3.0/common/btn_close_0_3.png';
+	}
+	// 鼠标按下+释放
+	hengping_guanbi.onmousedown = function(){
+		hengping_guanbi.style.cursor = 'url(cursor/dianji_1.png),auto';
+		hengping_guanbi.src = 'source/3.0/common/btn_close_0_0.png';
+	}
+	hengping_guanbi.onmouseup = function(){
+		hengping_guanbi.style.cursor = 'url(cursor/arror_0.png),auto';
+		hengping_guanbi.src = 'source/3.0/common/btn_close_0_2.png';
+		// 点击“关闭”按钮去除：横屏要求窗口
+		hengping.style.display = 'none';
+	}
+
+// 【弹窗】演示视频
+	var video = document.getElementById('video');
+	var video_popup = document.getElementById('video_popup');
+	var video_close = document.getElementById('video_close');
+	video.onclick = function show() {
+		video_popup.style.display = "block";
+	}
+	video_close.onclick = function close() {
+		video_popup.style.display = "none";
+	}
+	video_popup.onclick = function close(e) {
+		if (e.target == video_popup) {
+			video_popup.style.display = "none";
+		}
+	}
+
+// 【弹窗】游戏素材(游戏复刻)
+	var sucai = document.getElementById('sucai');
+	var sucai_popup = document.getElementById('sucai_popup');
+	var sucai_close = document.getElementById('sucai_close');
+	sucai.onclick = function show() {
+		sucai_popup.style.display = "block";
+	}
+	sucai_close.onclick = function close() {
+		sucai_popup.style.display = "none";
+	}
+	sucai_popup.onclick = function close(e) {
+		if (e.target == sucai_popup) {
+			sucai_popup.style.display = "none";
+		}
+	}
+
+	
+	// 版本日志
+	function history(){window.open("source/index/history.txt");}
+	// “游戏素材”点击跳转
+	function youxi1(){alert("请添加【QQ群133753304（欢聚一堂2.0）】自行下载");}
+	function youxi2(){window.open("https://bsw4box20z.feishu.cn/docx/doxcndSdCvAqu4ogWAo5Qy3cIZd");}
+	function youxi3(){alert("请添加【QQ群297055730（联机版QT复刻）】自行下载");}
+	function youxi4(){window.open("source/index/other/qqtboss/BOSS单机版.rar");}
+	function youxi5(){window.open("https://flowus.cn/share/a3b41587-dc1e-4f70-a41a-77f9a23b90e2");}
+	function sucai1(){window.open("http://qqqt.ysepan.com/");}
+
+
+	// “演示视频”点击跳转哔哩哔哩视频
+	function video6321(){window.open("https://www.bilibili.com/video/BV1aY4y1a72Z");}
+	function video0(){window.open("https://www.bilibili.com/video/BV1pX4y167RZ");}
+	function video1(){window.open("https://www.bilibili.com/video/BV1e24y1c7Aa");}
+	function video2(){window.open("https://www.bilibili.com/video/BV1wo4y1A7v3");}
+	function video2_1(){window.open("source/index/video/video2_1.mp4");}
+	function video2_2(){window.open("https://www.bilibili.com/video/BV15V4y1677T");}
+	function video2_3(){window.open("https://www.bilibili.com/video/BV1bm4y187d8");}
+	function video2_4(){window.open("https://www.bilibili.com/video/BV1SP411q7qC");}
+	function video2_5(){window.open("https://www.bilibili.com/video/BV1S14y1Q7zX");}
+	function video2_6(){window.open("https://www.bilibili.com/video/BV1UG411o7Xy");}
+	function video3_0(){window.open("https://www.bilibili.com/video/BV1g8411i7bn");}
+	function video3_1(){window.open("https://www.bilibili.com/video/BV1mC4y137eC");}
+	function video3_2(){window.open("https://www.bilibili.com/video/BV1mM4m1D7pR");}
+	function video3_3(){window.open("https://www.bilibili.com/video/BV19XLPz4Eij");}
+	function video4_0(){window.open("https://www.bilibili.com/video/BV1CAo4BsEvF");}
+</script>
+
+</body>
+</html>

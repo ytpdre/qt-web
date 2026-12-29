@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>QQ堂2.0播放动画《探险新旅程》</title>
+</head>
+<body style="margin: 0 auto;">
+
+<!-- 全屏铺满+自适应 -->
+<div style="width: 100%;height:100%;position:fixed;top:0;left:0;bottom:0;right:0;z-index:-1;">
+  
+  <!-- 视频标签 -->
+  <video id="video" width="100%" height="100%" controls autoplay="autoplay" style="object-fit:fill;">
+    <!-- <source src="QQT2.ogg" type="video/ogg"> -->
+    <source src="QQT2.mp4" type="video/mp4">
+    <!-- <source src="QQT2.webm" type="video/webm"> -->
+    <!-- <object data="QQT2.mp4" width="320" height="240">
+      <embed width="320" height="240" src="movie.swf">
+    </object> -->
+  </video>
+</div>
+
+<script type="text/javascript">
+	// 视频播放结束返回上一页 
+	var playAnim = document.getElementById("video");
+	// alert(playAnim.ended);
+	playAnim.addEventListener('ended',function(){ 
+		//  视频播放结束的事件
+		window.history.go(-1);
+	},false);
+</script>
+
+
+
+</body>
+</html>

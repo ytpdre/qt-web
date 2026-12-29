@@ -1,0 +1,1432 @@
+﻿<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="shortcut icon" href="ico/Client.png">
+<title>QQ堂3.4《中华赛专用版》</title>
+</head>
+
+<style type="text/css">
+
+body{
+	margin: 0 auto;
+	padding: 0 auto;
+	/*【光标】鼠标指针*/
+	cursor: url(cursor/arror_0.png),url(cursor/arror_0.gif),auto;
+	/*cursor: url(cursor/arror_0.gif),pointer;*/
+	/*cursor: url(cursor/arror_0.gif),auto;*/
+	animation: cursor 0.6s linear infinite;	
+}
+/*【光标】鼠标指针（动画）8帧（100/8=12.5）*/
+@keyframes cursor{
+    0% { 
+        cursor: url(cursor/arror_0_0.png), auto;
+    }
+    12.5% { 
+        cursor: url(cursor/arror_0_1.png), auto;
+    }
+    25% { 
+        cursor: url(cursor/arror_0_2.png), auto;
+    }
+    37.5% { 
+        cursor: url(cursor/arror_0_3.png), auto;
+    }
+    50% { 
+        cursor: url(cursor/arror_0_4.png), auto;
+    }
+    62.5% { 
+        cursor: url(cursor/arror_0_5.png), auto;
+    }
+    75% { 
+        cursor: url(cursor/arror_0_6.png), auto;
+    }
+    87.5% { 
+        cursor: url(cursor/arror_0_7.png), auto;
+    }
+    100% { 
+        cursor: url(cursor/arror_0_8.png), auto;
+    }
+}
+#bg1{
+	position:fixed;
+	top:0;
+	left:0;
+	bottom:0;
+	right:0;
+	z-index:-1;
+}
+
+.bg1 {
+	height:100%;
+	width:100%;
+	border:0;
+}
+
+/*手机弹窗横屏要求*/
+/*动画效果：闪烁*/
+@keyframes fade {
+    from {        
+    opacity: 0.01;    
+    }
+    20% {        
+    opacity: 1.0;    
+    }
+    80% {        
+    opacity: 1.0;    
+    }
+    to {        
+    opacity: 0.01;    
+    }
+}
+@-webkit-keyframes fade {    
+    from {        
+    opacity: 0.01;    
+    }
+    20% {        
+    opacity: 1.0;    
+    }
+    80% {        
+    opacity: 1.0;    
+    }
+    to {        
+    opacity: 0.01;    
+    }
+}
+#hengping{
+	width: 60%;
+	height: 30%;
+	position:absolute; 
+	top:20%;
+	left:20%;
+	display: none;
+	animation: fade 4000ms infinite;    
+    -webkit-animation: fade 4000ms infinite;
+    z-index: 999;
+}
+#hengping_guanbi{
+	width: 16%;
+	height: 9.6%;
+	position:absolute; 
+	bottom: 4.4%;
+	left:40%;
+	animation: fade 4000ms infinite;    
+    -webkit-animation: fade 4000ms infinite;
+}
+
+/*固定窗口*/
+/*【0.3版本新增】——————背景透明蓝色*/
+#window0{
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	/*background: blue;*/
+	/*【2.0版本新增】背景透明黑色*/
+	background: black;
+	opacity: 0.3;
+	display: none;
+}
+#window1{
+	/*位置*/
+	/*background:red;*/
+	position: absolute;
+	top: 18.9%;
+	left: 54.8%;
+	/*长宽*/
+	width: 43.2%;
+	height: 71.2%;
+	display: none;
+}
+/*#danren{
+	position: absolute;
+	top: 17.5%;
+	left: 6%;
+	width: 28%;
+	height: 14%;
+}
+#shuru{
+	position: absolute;
+	top: 37.5%;
+	left: 30%;
+	width: 62.5%;
+	height: 25%;
+}*/
+/*【2.0版本】——————布局：logo*/
+#logo{
+	position: absolute;
+	top: -22.2%;
+	left: 19.9%;
+	width: 58%;
+	height: 41%;
+}
+#queding{
+	position: absolute;
+	top: 60.7%;
+	left: 54%;
+	width: 23.7%;
+	height: 7%;
+	cursor: url(cursor/dianji_0.png),pointer;
+}
+#quxiao{
+	position: absolute;
+	top: 60.7%;
+	left: 78.4%;
+	width: 12.4%;
+	height: 7%;
+	cursor: url(cursor/dianji_0.png),auto;
+}
+#xinshoubangzhu{
+	position: absolute;
+	top: 60.4%;
+	left: 8.3%;
+	width: 23.7%;
+	height: 7%;
+	cursor: url(cursor/dianji_0.png),auto;
+}
+/* 【2.0版本新增】播放动画 */
+#playAnim{
+	position: absolute;
+	top: 48.5%;
+	left: 11%;
+	width: 28.3%;
+	height: 7.4%;
+	cursor: url(cursor/dianji_0.png),auto;
+}
+#haoma{
+	position: absolute;
+	top: 23%;
+	left: 38%;
+	width: 44.4%;
+	height: 9%;
+	padding-left: 3%;
+	border: 0;
+	background-color: transparent;
+	color: #fff;
+	/*font-size: 24px;*/
+}
+#mima{
+	position: absolute;
+	top: 33.3%;
+	left: 38%;
+	width: 44.4%;
+	height: 9%;
+	padding-left: 2.5%;
+	border: 0;
+	background-color: transparent;
+	color: #fff;
+	/*font-size: 24px;*/
+}
+/*【3.2版本新增】复选框-打钩图片：1默认勾选*/
+#checkBox1{
+	position: absolute;
+	top: 43.3%;
+	left: 42.5%;
+	width: 4.5%;
+	height: 3.4%;
+	display: block;
+}
+#checkBox{
+	position: absolute;
+	top: 43.3%;
+	left: 42.5%;
+	width: 4.5%;
+	height: 3.4%;
+	display: none;
+}
+#xieyi{
+	position: absolute;
+	top: 43.4%;
+	left: 48.1%;
+	width: 35%;
+	height: 3.2%;
+}
+/*弹窗*/
+#window2{
+	background:transparent;
+	position: absolute;
+	top: 0%;
+	left: 0%;
+	width: 100%;
+	height: 100%;
+	display: none;
+}
+#tishixinxi{
+	position: absolute;
+	top: 22.8%;
+	left: 27%;
+	width: 46.1%;
+	height: 54.5%;
+	/*opacity: 0.96;*/
+}
+#guanbi{
+	position: absolute;
+	top: 69.8%;
+	left: 46.8%;
+	width: 5.3%;
+	height: 4.8%;
+	cursor: url(cursor/dianji_0.png),auto;
+}
+#tishixinxi_biaoti{
+	position: absolute;
+	top: 48%;
+	left: 48%;
+	width: 5%;
+	height: 5%;
+	font-size: 14px;
+	/*color: #32658E;*/
+	color: #fff;
+	/*text-shadow: 1.5px 1.5px 1.5px #000;*/
+}
+#tishixinxi_text{
+	position: absolute;
+	top: 36%;
+	left: 32%;
+	width: 36%;
+	height: 22%;
+	font-size: 16px;
+	/*color: #32658E;*/
+	color: #fff;
+	/*text-shadow: 1.5px 1.5px 1.5px #000;*/
+}
+/*等待*/
+#window3{
+	background:transparent;
+	position: absolute;
+	top: 0%;
+	left: 0%;
+	width: 100%;
+	height: 100%;
+	display: none;
+}
+#dengdai{
+	position: absolute;
+	top: 53.2%;
+	left: 35.8%;
+	width: 28.5%;
+	height: 16%;
+}
+#dengdai_quxiao{
+	position: absolute;
+	top: 62.8%;
+	left: 47.2%;
+	width: 5.3%;
+	height: 4.8%;
+}
+/*#dengdai_text{
+	position: absolute;
+	top: 50%;
+	left: 46.6%;
+	width: 12%;
+	height: 2.5%;
+}*/
+/*【2.0版本新增】等待-进度条*/
+#dengdai_link{
+	position: absolute;
+	top: 58.4%;
+	left: 38%;
+	width: 23.8%;
+	height: 3.5%;
+}
+/*【2.0版本新增】十位数2和3（30秒开始倒计时）*/
+#waitNum_30{
+	position: absolute;
+	top: 31.4%;
+	left: 36.5%;
+	width: 13%;
+	height: 22%;
+	display: none;
+}
+#waitNum_20{
+	position: absolute;
+	top: 31.4%;
+	left: 36.5%;
+	width: 13%;
+	height: 22%;
+	display: none;
+}
+#waitNum_10{
+	position: absolute;
+	top: 31.2%;
+	left: 36.5%;
+	width: 13%;
+	height: 22%;
+	display: none;
+}
+#waitNum_00{position: absolute;top: 31.4%;left: 36.5%;width: 13.0%;height: 22%;display: none;
+}
+#waitNum_9{
+	position: absolute;
+	top: 31.4%;
+	left: 49.5%;
+	width: 13%;
+	height: 22%;
+	display: none;
+}
+#waitNum_8{position: absolute;top: 31.4%;left: 49.5%;width: 13.0%;height: 22%;display: none;
+}
+#waitNum_7{position: absolute;top: 31.4%;left: 49.3%;width: 13.3%;height: 22%;display: none;
+}
+#waitNum_6{position: absolute;top: 31.4%;left: 49.5%;width: 13.2%;height: 22%;display: none;
+}
+#waitNum_5{position: absolute;top: 31.4%;left: 49.5%;width: 13.0%;height: 22%;display: none;
+}
+#waitNum_4{position: absolute;top: 31.4%;left: 49.5%;width: 13.0%;height: 22%;display: none;
+}
+#waitNum_3{position: absolute;top: 31.4%;left: 49.5%;width: 13.0%;height: 22%;display: none;
+}
+#waitNum_2{position: absolute;top: 31.4%;left: 49.5%;width: 13.0%;height: 22%;display: none;
+}
+#waitNum_1{position: absolute;top: 31.2%;left: 49.3%;width: 13.0%;height: 22%;display: none;
+}
+#waitNum_0{position: absolute;top: 31.4%;left: 49.5%;width: 13.0%;height: 22%;display: none;
+}
+
+/*【0.3版本新增】——————“登陆”文字提示*/
+/*动画效果：渐入*/
+/*@keyframes fade_denglu {
+    from {        
+    opacity: 0;    
+    }
+    to {        
+    opacity: 1.0;    
+    }
+}
+@-webkit-keyframes fade_denglu {    
+    from {        
+    opacity: 0;    
+    }
+    to {        
+    opacity: 1.0;    
+    }
+}*/
+/*#denglu_tishi{
+	position: absolute;
+	top: 108%;
+	left: 54%;
+	width: auto;
+	height: auto;
+	background: #000088;
+	color: #fff;
+	font-size: 14px;
+	padding: 3px;
+	display: none;
+	animation: fade_denglu 3000ms infinite;    
+    -webkit-animation: fade_denglu 3000ms infinite;
+    animation-iteration-count: 1;
+    -webkit-animation-iteration-count: 1;
+    z-index: 99;
+}*/
+
+/*【0.5版本新增】————小提示：每10秒出现3秒*/
+/*动画效果：每16秒出现3秒*/
+/*@keyframes fade_tips1 {
+	 100%分成16秒（每秒6.25%），
+	前10秒：0-62.5%，隐藏。
+	第11-13秒：62.5%-81.25%，显示。
+	后3秒：81.25%-100%，隐藏。
+    from {opacity: 0;}
+    62.5% {opacity: 0;}
+    62.51% {opacity: 1.0;}
+    81.25% {opacity: 1.0;}
+    81.26% {opacity: 0; }
+    to {opacity: 0;}
+}
+@-webkit-keyframes fade_tips1 {    
+    from {opacity: 0;}
+    62.5% {opacity: 0;}
+    62.51% {opacity: 1.0;}
+    81.25% {opacity: 1.0;}
+    81.26% {opacity: 0; }
+    to {opacity: 0;}
+}
+@keyframes fade_tips2 {
+     100%分成16秒（每秒6.25%），
+	前13秒：0-81.25%，隐藏。
+	后3秒：81.25%-100%，显示。
+    from {opacity: 0;}
+    81.25% {opacity: 0;}
+    81.26% {opacity: 1; }
+    to {opacity: 1;}
+}
+@-webkit-keyframes fade_tips2 {    
+    from {opacity: 0;}
+    81.25% {opacity: 0;}
+    81.26% {opacity: 1; }
+    to {opacity: 1;}
+}*/
+/*动画效果：确定按钮疯狂变化*/
+/* 100%分成16秒（每秒6.25%），
+	前13秒：0-81.25%，隐藏。
+	后3秒：81.25%-100%，开始变化。
+	100-81.25=18.75再分成15=1.25（每15变化1和2的确定图片）
+	81.25-82.50：确定1
+	82.50-83.75：确定2
+	83.75-85.00：确定1
+	85.00-86.25：确定2
+	86.25-87.50：确定1
+	87.50-88.75：确实2
+	88.75-90.00：确定1
+	90.00-91.25：确定2
+	91.25-92.50：确定1
+	92.50-93.75：确定2
+	93.75-95.00：确定1
+	95.00-96.25：确定2
+	96.25-97.50：确定1
+	97.50-98.75：确定2
+	98.75-100%：确定1
+*/
+/*@keyframes fade_queding1 {
+    from  {opacity:0;}  81.25%{opacity:0;}
+    81.26%{opacity:1;}  to    {opacity:1;}
+}
+@-webkit-keyframes fade_queding1 {    
+    from  {opacity:0;}  81.25%{opacity:0;}
+    81.26%{opacity:1;}  to    {opacity:1;}
+}
+@keyframes fade_queding2 {
+    from  {opacity:0;}  82.50%{opacity:0;}
+    82.51%{opacity:1;}  83.75%{opacity:1;}
+    83.76%{opacity:0;}  85.00%{opacity:0;}
+    85.01%{opacity:1;}  86.25%{opacity:1;}
+    86.26%{opacity:0;}  87.50%{opacity:0;}
+    87.51%{opacity:1;}  88.75%{opacity:1;}
+    88.76%{opacity:0;}  90.00%{opacity:0;}
+    90.01%{opacity:1;}  91.25%{opacity:1;}
+    91.26%{opacity:0;}  92.50%{opacity:0;}
+    92.51%{opacity:1;}  93.75%{opacity:1;}
+    93.76%{opacity:0;}  95.00%{opacity:0;}
+    95.01%{opacity:1;}  96.25%{opacity:1;}
+    96.26%{opacity:0;}  97.50%{opacity:0;}
+    97.51%{opacity:1;}  98.75%{opacity:1;}
+    98.76%{opacity:0;}  to    {opacity:0;}
+}
+@-webkit-keyframes fade_queding2 {    
+    from  {opacity:0;}  82.50%{opacity:0;}
+    82.51%{opacity:1;}  83.75%{opacity:1;}
+    83.76%{opacity:0;}  85.00%{opacity:0;}
+    85.01%{opacity:1;}  86.25%{opacity:1;}
+    86.26%{opacity:0;}  87.50%{opacity:0;}
+    87.51%{opacity:1;}  88.75%{opacity:1;}
+    88.76%{opacity:0;}  90.00%{opacity:0;}
+    90.01%{opacity:1;}  91.25%{opacity:1;}
+    91.26%{opacity:0;}  92.50%{opacity:0;}
+    92.51%{opacity:1;}  93.75%{opacity:1;}
+    93.76%{opacity:0;}  95.00%{opacity:0;}
+    95.01%{opacity:1;}  96.25%{opacity:1;}
+    96.26%{opacity:0;}  97.50%{opacity:0;}
+    97.51%{opacity:1;}  98.75%{opacity:1;}
+    98.76%{opacity:0;}  to    {opacity:0;}
+}*/
+#window4_tips1{
+	position: absolute;
+	top: 61.8%;
+	left: 38.6%;
+	width: 17.5%;
+	height: 16%;
+	/*animation: fade_tips1 16000ms infinite;    
+    -webkit-animation: fade_tips1 16000ms infinite;*/
+    display: none;
+}
+#tips1-bg1{
+	position: absolute;
+	top: 0%;
+	left: 0%;
+	width: 100%;
+	height: 88%;
+}
+#tips1-title{
+	position: absolute;
+	top: 5%;
+	left: 5%;
+	width: 48%;
+	height: 20%;
+}
+#tips1-bg2{
+	position: absolute;
+	top: 84.2%;
+	left: 28%;
+	width: 8%;
+	height: 15%;
+}
+#tips1-text{
+	position: absolute;
+	top: 26%;
+	left: 6%;
+	width: 90%;
+	height: auto;
+	font-size: 13px;
+	color: #32658E;
+}
+#window5_tips2{
+	position: absolute;
+	bottom: 0;
+	left: 51.6%;
+	width: 17.5%;
+	height: 5.5%;
+	/*底部溢出隐藏*/
+	overflow: hidden;
+	/*animation: fade_tips2 16000ms infinite;    
+    -webkit-animation: fade_tips2 16000ms infinite;*/
+    display: none;
+}
+#tips2-bg1{
+	position: absolute;
+	top: 0%;
+	left: 0%;
+	width: 100%;
+	height: 220%;
+}
+#tips2-title{
+	position: absolute;
+	top: 26.5%;
+	left: 5%;
+	width: 48%;
+	height: 20%;
+}
+#tips2-bg2{
+	position: absolute;
+	top: 10%;
+	left: 28%;
+	width: 8%;
+	height: 15%;
+}
+#tips2-text{
+	position: absolute;
+	top: 56%;
+	left: 20%;
+	width: 75%;
+	height: auto;
+	font-size: 13px;
+	color: #32658E;
+}
+#window6_tips3{
+	position: absolute;
+	top: 83%;
+	left: 44.5%;
+	width: 8.1%;
+	height: 4.8%;
+	cursor: url(cursor/dianji_0.png),pointer;
+	display: none;
+}
+#tips3_queding1{
+	width: 100%;
+	height: 100%;
+	position: absolute;
+	/*animation: fade_queding1 16000ms infinite;    
+    -webkit-animation: fade_queding1 16000ms infinite;*/
+    /*display: none;*/
+}
+#tips3_queding2{
+	width: 100%;
+	height: 100%;
+	position: absolute;
+	/*animation: fade_queding2 16000ms infinite;    
+    -webkit-animation: fade_queding2 16000ms infinite;*/
+    display: none;
+}
+
+
+/*————————————————*/
+/*识别手机横竖屏*/
+@media screen and (orientation: portrait) {
+/*竖屏 css*/
+	#hengping{
+		display: block;
+	}
+	#bg1 {
+		height:100%;
+	}
+	
+}
+@media screen and (orientation: landscape) {
+/*横屏 css*/
+
+}
+/*————————————————*/
+
+
+/* 禁止选中文字 */
+*{
+    moz-user-select: -moz-none;
+    -moz-user-select: none;
+    -o-user-select:none;
+    -khtml-user-select:none;
+    -webkit-user-select:none;
+    -ms-user-select:none;
+    user-select:none;
+}
+
+</style>
+
+
+<body style="overflow-x: hidden;overflow-y: hidden;" oncontextmenu='return false' ondragstart='return false' onselectstart ='return false' onselect='document.selection.empty()' oncopy='document.selection.empty()' onbeforecopy='return false' onmouseup='document.selection.empty()'>
+	<noscript><iframe src="*.htm"></iframe></noscript> 
+	<script type="text/javascript">
+		window.onkeydown = window.onkeyup = window.onkeypress = function (event) {
+		    if (event.keyCode == 123) {
+			    event.preventDefault(); 
+			    window.event.returnValue = false;
+		    }
+		    if (event.keyCode == 17) {
+			    alert("★☆幻影☆★\n哔哩哔哩：怀念QQ堂");
+		    }
+		}
+		var threshold = 160; 
+		var check = setInterval(function() {
+		    if (window.outerWidth - window.innerWidth > threshold || window.outerHeight - window.innerHeight > threshold) {
+		        window.location.reload();
+		    }
+		}, 1000);
+		document.oncontextmenu = function(event) {
+	        if (window.event) {
+	            event = window.event;
+	        }
+	        try {
+	            var the = event.srcElement;
+	            if (!((the.tagName == "INPUT" && the.type.toLowerCase() == "text") || the.tagName == "TEXTAREA")) {
+	                return false;
+	            }
+	            return true;
+	        } catch (e) {
+	            return false;
+	        }
+	    }
+	</script>
+
+<!-- 【游戏】程序 -->
+	<!-- 主图 -->
+	<div id="bg1"></div>
+	<img class="bg1" src="source/bg_login_3.2-3.4.png" />
+
+	<!-- 【0.3版本新增】————背景透明蓝色 -->
+	<!-- 【2.0版本新增】————背景透明黑色（调整位置在window2前） -->
+	<!-- <div id="window0"></div> -->
+
+	<!-- 手机弹窗横屏要求 -->
+	<div id="hengping">
+		<!-- <text style="font-size: 40px;">为了更好的体验<br>请使用横屏观看<br>或电脑全屏操作</text> -->
+		<img src="source/hengping5.png" style="width: 100%;height: 100%">
+		<!-- 弹窗框-按钮关闭 -->
+		<img id="hengping_guanbi" src="source/3.0/common/btn_close_0_3.png">
+	</div>
+
+
+	<!-- 背景音乐bgm -->
+	<!-- 方法1 -->
+	<!-- <audio src="bgm/0.1.mp3" loop="loop" autoplay="autoplay"></audio> -->
+	<!-- 方法2 -->
+	<!-- audio autoplay loop id="bgSound">
+	    <source src="bgm/0.1.mp3">
+	</audio>
+	<script>
+	    bgSwitch.onchange = function(){
+	         bgSound.play();
+	    }
+	</script> -->
+	<!-- 方法3 -->
+	<!-- <bgsound src="bgm/0.1.mp3" loop=10> -->
+	<!-- 方法4 -->
+	<audio preload="true" autoplay="true" loop="true" id="bgm">
+		<source src="bgm/2.0.mp3" type="audio/mp3"></source>
+	</audio>
+	<!-- <script type="text/javascript">
+		window.onload = function(){
+			setInterval("toggleSound()",100);
+		}
+		function toggleSound(){
+			var music = document.getElementById("bgm");
+			//判断是否播放
+			if (music.paused){
+				music.paused=false;
+				//没有就播放
+				music.play();
+			}
+		}
+	</script> -->
+
+
+	<!-- ———————————————————— -->
+	
+	<!-- 【布局】固定窗口 -->
+	<div id="window1">
+	<!-- 布局：输入登陆账号 -->
+		<img src="source/3.2/dlg_login_0.png" style="width: 100%;height: 100%">
+	<!-- 【2.0版本】——————布局：logo -->
+		<img id="logo" src="source/3.3/img_logo_0.png">
+	<!-- 布局：单人玩家-->
+		<!-- <img id="danren" src="source/0.1/biaodan_danren_0.png"> -->
+	<!-- 布局：帐号密码-->
+		<!-- <img id="shuru" src="source/0.1/1pshuru_0.png"> -->
+	<!-- 布局：按钮（确定-取消-新手帮助）（登录-离开新手帮助） -->
+		<img id="queding" onclick="queDing()" src="source/3.0/login/btn_login_0_2.png">
+		<img id="quxiao" onclick="quXiao()" src="source/3.0/login/btn_quit_0_2.png">
+		<img id="xinshoubangzhu" onclick="xinshouBangzhu()" src="source/3.0/login/btn_help_0_3.png">
+		<!-- 【2.0版本新增】播放动画 -->
+		<img id="playAnim" onclick="playAnim()" src="source/3.0/login/btn_playAnim_0_2.png">
+		<!-- 【0.3版本新增】——————“登陆”文字提示 -->
+		<!-- <div id="denglu_tishi">登陆</div> -->
+	<!-- 表单：输入框 -->
+		<!-- QQ号码：最长18位数，只能输入数字 -->
+		<input id="haoma" type="text" size="10" value="0" maxlength="18" oninput="value=value.replace(/[^\d.]/g,'')" />
+		<input id="mima" type="password" size="10" value="">		<!-- <input type="submit"> -->
+	<!-- 【3.2版本新增】布局：复选框-打钩图片 -->
+		<!-- 默认勾选 -->
+		<img id="checkBox1" src="source/3.2/checkBox1.png">
+		<!-- 不勾选 -->
+		<img id="checkBox" src="source/3.2/checkBox.png">
+		<!-- 文字：已阅读并同意游戏协议 -->
+		<img id="xieyi" onclick="xieYi()"  src="source/3.2/text_xieyi.png">
+		
+
+	</div>
+
+	<!-- 【2.0版本新增】————背景透明黑色 -->
+	<div id="window0"></div>
+
+	<!-- 【弹窗】提示信息 -->
+	<div id="window2">
+	<!-- 弹窗框 -->
+		<img id="tishixinxi" src="source/3.0/common/dlg_msgBox_0_0.png">
+	<!-- 弹窗框-按钮关闭 -->
+		<img id="guanbi" src="source/3.0/common/btn_close_0_3.png">
+	<!-- 弹窗：标题文字 -->
+		<div id="tishixinxi_biaoti">QQ堂</div>
+	<!-- 弹窗：提示信息内容文字 -->
+		<div id="tishixinxi_text">提示信息内容文字</div>
+	</div>
+
+	<!-- 【弹窗】等待窗口 -->
+	<div id="window3">
+	<!-- 弹窗框 -->
+		<img id="dengdai" src="source/3.0/login/dlg_wait_0_0.png">
+		<!-- 【1.1版本】——————等待窗口的“取消”按钮 -->
+		<img id="dengdai_quxiao" src="source/3.0/common/btn_cancel_0_3.png">
+		<!-- 【1.1版本】——————等待窗口的“connecting_server”文字 -->
+		<!-- <img id="dengdai_text" src="source/1.1/wait/connecting_server_0.png"> -->
+		<!-- 【2.0版本】——————等待窗口的进度条 -->	
+		<img id="dengdai_link" src="source/3.0/login/img_link.gif">		
+		<!-- 等待数字 -->
+		<!-- 【2.0版本】——————等待数字增加十位数2和3（30秒开始倒计时） -->
+		<img id="waitNum_30" src="source/3.0/common/number1_0_0/3.png">
+		<img id="waitNum_20" src="source/3.0/common/number1_0_0/2.png">
+		<img id="waitNum_10" src="source/3.0/common/number1_0_0/1.png">
+		<img id="waitNum_9" src="source/3.0/common/number1_0_0/9.png">
+		<img id="waitNum_8" src="source/3.0/common/number1_0_0/8.png">
+		<img id="waitNum_7" src="source/3.0/common/number1_0_0/7.png">
+		<img id="waitNum_6" src="source/3.0/common/number1_0_0/6.png">
+		<img id="waitNum_5" src="source/3.0/common/number1_0_0/5.png">
+		<img id="waitNum_4" src="source/3.0/common/number1_0_0/4.png">
+		<img id="waitNum_3" src="source/3.0/common/number1_0_0/3.png">
+		<img id="waitNum_2" src="source/3.0/common/number1_0_0/2.png">
+		<img id="waitNum_1" src="source/3.0/common/number1_0_0/1.png">
+		<img id="waitNum_0" src="source/3.0/common/number1_0_0/0.png">
+		<img id="waitNum_00" src="source/3.0/common/number1_0_0/0.png">
+		<!-- <text id="waitNum_text" style="color: transparent;">15</text> -->
+		<!-- 【2.0版本】——————30秒开始倒计时 -->
+		<text id="waitNum_text" style="color: transparent;">30</text>
+	</div>
+
+	<!-- 【2.0版本新增】2.0版本开始不再出现提示！ -->
+	<!-- 【0.5版本新增】————小提示：每16秒出现3秒 -->
+	<!-- ✔<div id="window4_tips1"> -->
+		<!-- 【1.1版本】——————一张底图 -->
+		<!-- ✔<img id="tips1-bg1" src="source/1.1/tip_lu_0.png"> -->
+		<!-- <img id="tips1-title" src="source/0.5/help_tittle_0.png"> -->
+		<!-- <img id="tips1-bg2" src="source/0.5/arrow_down_left_0.png"> -->
+		<!-- <div id="tips1-text">请输入您的游戏账号和密码</div> -->
+		<!-- ✔<div id="tips1-text">请输入您的QQ账号和密码</div> -->
+	<!-- ✔</div> -->
+	<!-- ✔<div id="window5_tips2"> -->
+		<!-- ✔<img id="tips2-bg1" src="source/1.1/tip_rd_0.png"> -->
+		<!-- <img id="tips2-title" src="source/0.5/help_tittle_0.png"> -->
+		<!-- <img id="tips2-bg2" src="source/0.5/arrow_up_left_0.png"> -->
+		<!-- ✔<div id="tips2-text">点击进入游戏</div> -->
+	<!-- ✔</div> -->
+	<!-- 确定按钮疯狂变化 -->
+	<!-- <div id="window6_tips3" onclick="queDing()">
+		<img id="tips3_queding1" src="source/0.1/anniu_queding_1.png">
+		<img id="tips3_queding2" src="source/0.1/anniu_queding_0.png">
+	</div> -->
+
+
+	<!-- ———————————————————— -->
+	<!-- 【互动】js合集 -->
+	<script type="text/javascript">
+		window.onload = function(){
+			// 背景音乐bgm
+			setInterval("toggleSound()",3000);
+			// 3秒后再弹出-输入登陆账号-登录框
+			// setInterval("dengLu()",3000);
+			// 【2.0版本】——————立即弹出
+			setInterval("dengLu()",0);
+			// 设置变量
+			var window1 = document.getElementById('window1');
+			var queding = document.getElementById('queding');
+			var quxiao = document.getElementById('quxiao');
+			var xinshoubangzhu = document.getElementById('xinshoubangzhu');
+			// 【2.0版本新增】播放动画
+			var playAnim = document.getElementById('playAnim');
+
+			var window2 = document.getElementById('window2');
+			var guanbi = document.getElementById('guanbi');
+			var haoma = document.getElementById('haoma');
+			var tishixinxi_biaoti = document.getElementById('tishixinxi_biaoti');
+			var tishixinxi_text = document.getElementById('tishixinxi_text');
+			var waitNum_text = document.getElementById('waitNum_text');
+			// 【2.0版本】——————等待数字增加十位数2和3（30秒开始倒计时）
+			var waitNum_30 = document.getElementById('waitNum_30');
+			var waitNum_20 = document.getElementById('waitNum_20');
+			var waitNum_10 = document.getElementById('waitNum_10');
+			var waitNum_9 = document.getElementById('waitNum_9');
+			var waitNum_8 = document.getElementById('waitNum_8');
+			var waitNum_7 = document.getElementById('waitNum_7');
+			var waitNum_6 = document.getElementById('waitNum_6');
+			var waitNum_5 = document.getElementById('waitNum_5');
+			var waitNum_4 = document.getElementById('waitNum_4');
+			var waitNum_3 = document.getElementById('waitNum_3');
+			var waitNum_2 = document.getElementById('waitNum_2');
+			var waitNum_1 = document.getElementById('waitNum_1');
+			var waitNum_0 = document.getElementById('waitNum_0');
+			var waitNum_00 = document.getElementById('waitNum_00');
+			// 【0.3版本新增】——————“登陆”文字提示
+			var denglu_tishi = document.getElementById('denglu_tishi');
+			// 点击按钮改变指针与图片
+			// 鼠标经过+移出
+			queding.onmouseover = function(){
+				queding.src = 'source/3.0/login/btn_login_0_1.png';
+				// 【0.3版本新增】——————“登陆”文字提示(鼠标经过-渐入)
+				denglu_tishi.style.display = 'block';
+				denglu_tishi.style.animation = 'fade_denglu 3000ms infinite';
+			}
+			queding.onmouseout = function(){
+				queding.src = 'source/3.0/login/btn_login_0_2.png';
+				// 【0.3版本新增】——————“登陆”文字提示(鼠标移出-渐出)
+				// denglu_tishi.style.display = 'none';
+			}
+			quxiao.onmouseover = function(){
+				quxiao.src = 'source/3.0/login/btn_quit_0_1.png';
+			}
+			quxiao.onmouseout = function(){
+				quxiao.src = 'source/3.0/login/btn_quit_0_2.png';
+			}
+			xinshoubangzhu.onmouseover = function(){
+				xinshoubangzhu.src = 'source/3.0/login/btn_help_0_2.png';
+			}
+			xinshoubangzhu.onmouseout = function(){
+				xinshoubangzhu.src = 'source/3.0/login/btn_help_0_3.png';
+			}
+			// 【2.0版本新增】播放动画
+			playAnim.onmouseover = function(){
+				playAnim.src = 'source/3.0/login/btn_playAnim_0_1.png';
+			}
+			playAnim.onmouseout = function(){
+				playAnim.src = 'source/3.0/login/btn_playAnim_0_2.png';
+			}			
+
+			guanbi.onmouseover = function(){
+				guanbi.src = 'source/3.0/common/btn_close_0_2.png';
+			}
+			guanbi.onmouseout = function(){
+				guanbi.src = 'source/3.0/common/btn_close_0_3.png';
+			}
+			// 鼠标按下+释放
+			queding.onmousedown = function(){
+				queding.style.cursor = 'url(cursor/dianji_1.png),auto';
+				queding.src = 'source/3.0/login/btn_login_0_0.png';
+			}
+			queding.onmouseup = function(){
+				queding.style.cursor = 'url(cursor/dianji_0.png),auto';
+				queding.src = 'source/3.0/login/btn_login_0_1.png';
+			}
+			quxiao.onmousedown = function(){
+				quxiao.style.cursor = 'url(cursor/dianji_1.png),auto';
+				quxiao.src = 'source/3.0/login/btn_quit_0_0.png';
+			}
+			quxiao.onmouseup = function(){
+				quxiao.style.cursor = 'url(cursor/dianji_0.png),auto';
+				quxiao.src = 'source/3.0/login/btn_quit_0_1.png';
+			}
+			xinshoubangzhu.onmousedown = function(){
+				xinshoubangzhu.style.cursor = 'url(cursor/dianji_1.png),auto';
+				xinshoubangzhu.src = 'source/3.0/login/btn_help_0_0.png';
+			}
+			xinshoubangzhu.onmouseup = function(){
+				xinshoubangzhu.style.cursor = 'url(cursor/dianji_0.png),auto';
+				xinshoubangzhu.src = 'source/3.0/login/btn_help_0_2.png';
+			}
+			// 【2.0版本新增】播放动画
+			playAnim.onmousedown = function(){
+				playAnim.style.cursor = 'url(cursor/dianji_1.png),auto';
+				playAnim.src = 'source/3.0/login/btn_playAnim_0_0.png';
+			}
+			playAnim.onmouseup = function(){
+				playAnim.style.cursor = 'url(cursor/dianji_0.png),auto';
+				playAnim.src = 'source/3.0/login/btn_playAnim_0_2.png';
+			}
+
+			guanbi.onmousedown = function(){
+				guanbi.style.cursor = 'url(cursor/dianji_1.png),auto';
+				guanbi.src = 'source/3.0/common/btn_close_0_0.png';
+			}
+			guanbi.onmouseup = function(){
+				// guanbi.style.cursor = 'url(cursor/dianji_0.png),auto';
+				// guanbi.src = 'source/0.1/guanbi_1.png';
+				window2.style.display = 'none'; 
+				// 【1.1版本】——————弹窗背景透明蓝色去除
+				window0.style.display = 'none';
+			}
+
+
+			// 可拖动窗口（提示信息窗口）
+			window2.onmousedown = function (event) {
+		        var ev = event || window.event;
+		        event.stopPropagation();
+		        var disX = ev.clientX - window2.offsetLeft;
+		        var disY = ev.clientY - window2.offsetTop;
+		        document.onmousemove = function (event) {
+		          var ev = event || window.event;
+		          window2.style.left = ev.clientX - disX + "px";
+		          window2.style.top = ev.clientY - disY + "px";
+		          // window2.style.cursor = "move";
+		          // 【光标】移动
+		          window2.style.cursor = "url(cursor/arror_0.png)";
+		        };
+		    };
+	        window2.onmouseup = function () {
+	            document.onmousemove = null;
+	            // this.style.cursor = "default";
+	            // 【光标】经过
+	            this.style.cursor = "url(cursor/arror_0.png)";
+	        };
+
+
+	  		// 【2.0版本新增】2.0版本开始不再出现提示！ 
+	  		// 【0.5版本新增】————小提示：每16秒出现3秒
+	  		// 第一个小提示窗口：每16秒出现一次并显示3秒隐藏
+			// ✔var window4_tips1 = document.getElementById('window4_tips1');
+	  		// ✔setInterval(function window4_tips1_open() {
+	  			// ✔window4_tips1.style.display = 'block'; 
+				// ✔setTimeout(function window4_tips1_close() {
+					// ✔window4_tips1.style.display = 'none'; 
+				// ✔}, 3000);
+			// ✔}, 16000);
+			// 第二个小提示窗口：每16秒出现一次并显示3秒隐藏（间隔3秒后再出现，间隔3秒再隐藏）
+			// ✔var window5_tips2 = document.getElementById('window5_tips2');
+	  		// ✔setInterval(function window5_tips2_open() {
+			// ✔setTimeout(function window5_tips2_open2() {
+			// 		✔window5_tips2.style.display = 'block'; 
+			// 		✔setTimeout(function window5_tips2_close() {
+			// 			✔window5_tips2.style.display = 'none'; 
+			// 		✔}, 3000);
+			// 	✔}, 3000);
+			// ✔}, 16000);
+			// // 第1个确定按钮：每16秒出现一次并显示3秒隐藏（间隔3秒后再出现，间隔3秒再隐藏）与“第二个小提示窗口”保持一致
+			// var window6_tips3 = document.getElementById('window6_tips3');
+	  // 		setInterval(function window6_tips3_queding1_open() {
+			// 	setTimeout(function window6_tips3_queding1_open2() {
+			// 		window6_tips3.style.display = 'block'; 
+			// 		setTimeout(function window6_tips3_queding1_close() {
+			// 			window6_tips3.style.display = 'none'; 
+			// 		}, 3000);
+			// 	}, 3000);
+			// }, 16000);
+			// // 鼠标经过+移出(“登陆”文字提示)
+			// window6_tips3.onmouseover = function(){
+			// 	denglu_tishi.style.display = 'block';
+			// 	denglu_tishi.style.animation = 'fade_denglu 3000ms infinite';
+			// }
+			// window6_tips3.onmouseout = function(){
+			// 	denglu_tishi.style.display = 'none';
+			// }
+			// // 第2个确定按钮：每16秒出现一次并显示3秒隐藏（间隔3秒后再出现，间隔3秒再隐藏。这3秒内每0.2秒闪一次）3秒分成15分=各0.2变化
+			// var tips3_queding2 = document.getElementById('tips3_queding2');
+	  // 		setInterval(function window6_tips3_queding2_open() {
+			// 	setTimeout(function window6_tips3_queding2_o1() {
+			// 		tips3_queding2.style.display = 'block'; 
+			// 		setTimeout(function window6_tips3_queding2_c1() {
+			// 			tips3_queding2.style.display = 'none'; 
+			// 			setTimeout(function window6_tips3_queding2_o2() {
+			// 				tips3_queding2.style.display = 'block'; 
+			// 				setTimeout(function window6_tips3_queding2_c2() {
+			// 					tips3_queding2.style.display = 'none'; 
+			// 					setTimeout(function window6_tips3_queding2_o3() {
+			// 						tips3_queding2.style.display = 'block'; 
+			// 						setTimeout(function window6_tips3_queding2_c3() {
+			// 							tips3_queding2.style.display = 'none'; 
+			// 							setTimeout(function window6_tips3_queding2_o4() {
+			// 								tips3_queding2.style.display = 'block'; 
+			// 								setTimeout(function window6_tips3_queding2_c4() {
+			// 									tips3_queding2.style.display = 'none'; 
+			// 									setTimeout(function window6_tips3_queding2_o5() {
+			// 										tips3_queding2.style.display = 'block'; 
+			// 										setTimeout(function window6_tips3_queding2_c5() {
+			// 											tips3_queding2.style.display = 'none'; 
+			// 											setTimeout(function window6_tips3_queding2_o6() {
+			// 												tips3_queding2.style.display = 'block'; 
+			// 												setTimeout(function window6_tips3_queding2_c6() {
+			// 													tips3_queding2.style.display = 'none'; 
+			// 													setTimeout(function window6_tips3_queding2_o7() {
+			// 														tips3_queding2.style.display = 'block'; 
+			// 														setTimeout(function window6_tips3_queding2_c7() {
+			// 															tips3_queding2.style.display = 'none'; 
+			// 															setTimeout(function window6_tips3_queding2_o8() {
+			// 																tips3_queding2.style.display = 'block'; 
+			// 																setTimeout(function window6_tips3_queding2_c8() {
+			// 																	tips3_queding2.style.display = 'none'; 
+																				
+			// 																}, 200);
+			// 															},200);
+			// 														}, 200);
+			// 													},200);
+			// 												}, 200);
+			// 											},200);
+			// 										}, 200);
+			// 									},200);
+			// 								}, 200);
+			// 							},200);
+			// 						}, 200);
+			// 					},200);
+			// 				}, 200);
+			// 			},200);
+			// 		}, 200);
+			// 	}, 3200);
+			// }, 16000);
+
+			// 【1.1版本】——————等待窗口的“取消”按钮
+			var dengdai_quxiao = document.getElementById('dengdai_quxiao');
+			// 鼠标经过+移出
+			dengdai_quxiao.onmouseover = function(){
+				dengdai_quxiao.style.cursor = 'url(cursor/dianji_0.png),auto';
+				dengdai_quxiao.src = 'source/3.0/common/btn_cancel_0_2.png';
+			}
+			dengdai_quxiao.onmouseout = function(){
+				dengdai_quxiao.style.cursor = 'url(cursor/arror_0.png),auto';
+				dengdai_quxiao.src = 'source/3.0/common/btn_cancel_0_3.png';
+			}
+			// 鼠标按下+释放
+			dengdai_quxiao.onmousedown = function(){
+				dengdai_quxiao.style.cursor = 'url(cursor/dianji_1.png),auto';
+				dengdai_quxiao.src = 'source/3.0/common/btn_cancel_0_0.png';
+			}
+			dengdai_quxiao.onmouseup = function(){
+				dengdai_quxiao.style.cursor = 'url(cursor/arror_0.png),auto';
+				dengdai_quxiao.src = 'source/3.0/common/btn_cancel_0_2.png';
+				// 【1.1版本】——————点击“取消”去除：弹窗背景透明蓝色、等待窗口
+				window0.style.display = 'none';
+				window3.style.display = 'none';
+			}
+			
+			// 【手机横屏-关闭按钮】第4版（3.0-5.0）
+			var hengping = document.getElementById('hengping');
+			var hengping_guanbi = document.getElementById('hengping_guanbi');			
+			// 鼠标经过+移出
+			hengping_guanbi.onmouseover = function(){
+				hengping_guanbi.style.cursor = 'url(cursor/dianji_0.png),auto';
+				hengping_guanbi.src = 'source/3.0/common/btn_close_0_2.png';
+			}
+			hengping_guanbi.onmouseout = function(){
+				hengping_guanbi.style.cursor = 'url(cursor/arror_0.png),auto';
+				hengping_guanbi.src = 'source/3.0/common/btn_close_0_3.png';
+			}
+			// 鼠标按下+释放
+			hengping_guanbi.onmousedown = function(){
+				hengping_guanbi.style.cursor = 'url(cursor/dianji_1.png),auto';
+				hengping_guanbi.src = 'source/3.0/common/btn_close_0_0.png';
+			}
+			hengping_guanbi.onmouseup = function(){
+				hengping_guanbi.style.cursor = 'url(cursor/arror_0.png),auto';
+				hengping_guanbi.src = 'source/3.0/common/btn_close_0_2.png';
+				// 点击“关闭”按钮去除：横屏要求窗口
+				hengping.style.display = 'none';
+			}
+
+			// 【3.2版本新增】复选框-打钩图片
+			var checkBox1 = document.getElementById('checkBox1');
+			var checkBox = document.getElementById('checkBox');			
+			// 鼠标经过+移出
+			checkBox1.onmouseover = function(){
+				checkBox1.style.cursor = 'url(cursor/dianji_0.png),auto';
+			}
+			checkBox1.onmouseout = function(){
+				checkBox1.style.cursor = 'url(cursor/arror_0.png),auto';
+			}
+			// 鼠标按下+释放
+			checkBox1.onmousedown = function(){
+				checkBox1.style.cursor = 'url(cursor/dianji_1.png),auto';
+			}
+			checkBox1.onmouseup = function(){
+				checkBox1.style.cursor = 'url(cursor/arror_0.png),auto';
+				checkBox1.style.display = 'none';
+				checkBox.style.display = 'block';	
+				// 【3.2版本】点击打钩：背景浅黑色、提示信息窗口、弹窗文字
+				window0.style.display = 'block';
+				window2.style.display = 'block';
+				tishixinxi_text.innerHTML = '您去掉了"已阅读并同意游戏协议"选项，将不能再登录游戏!若想继续游戏，请重新勾选';			
+			}
+			// 鼠标经过+移出
+			checkBox.onmouseover = function(){
+				checkBox.style.cursor = 'url(cursor/dianji_0.png),auto';
+			}
+			checkBox.onmouseout = function(){
+				checkBox.style.cursor = 'url(cursor/arror_0.png),auto';
+			}
+			// 鼠标按下+释放
+			checkBox.onmousedown = function(){
+				checkBox.style.cursor = 'url(cursor/dianji_1.png),auto';
+			}
+			checkBox.onmouseup = function(){
+				checkBox.style.cursor = 'url(cursor/arror_0.png),auto';
+				checkBox.style.display = 'none';
+				checkBox1.style.display = 'block';				
+			}
+
+			// 【3.2版本新增】文字：已阅读并同意游戏协议
+			var xieyi = document.getElementById('xieyi');
+			// 鼠标经过+移出
+			xieyi.onmouseover = function(){
+				xieyi.style.cursor = 'url(cursor/dianji_0.png),auto';
+			}
+			xieyi.onmouseout = function(){
+				xieyi.style.cursor = 'url(cursor/arror_0.png),auto';
+			}
+			// 鼠标按下+释放
+			xieyi.onmousedown = function(){
+				xieyi.style.cursor = 'url(cursor/dianji_1.png),auto';
+			}
+			xieyi.onmouseup = function(){
+				xieyi.style.cursor = 'url(cursor/arror_0.png),auto';
+			}
+			
+		}
+
+
+		// 背景音乐bgm
+		function toggleSound(){
+			var music = document.getElementById("bgm");
+			//判断是否播放
+			if (music.paused){
+				music.paused=false;
+				//没有就播放
+				music.play();
+			}
+		}
+		// 输入登陆账号-登录框
+		function dengLu(){
+			// 【0.3版本新增】——————背景透明蓝色
+			// window0.style.display = 'block';
+			window1.style.display = 'block';
+		}
+		// 点击确定按钮
+		function queDing(){
+			// 【1.1版本】——————弹窗背景透明蓝色
+			window0.style.display = 'block';
+
+			// 判断输入框内容
+			// 号码小于5位数
+			if(haoma.value.length < 5){
+				// 弹窗：提示信息
+				window2.style.display = 'block';
+				tishixinxi_biaoti.innerHTML = '';
+				tishixinxi_text.innerHTML = '您输入了无效的QQ号';
+			}
+			// 号码大于等于5位数  并且  密码是空值
+			if(haoma.value.length >= 5 && mima.value==""){
+				window2.style.display = 'block';
+				tishixinxi_biaoti.innerHTML = '';
+				tishixinxi_text.innerHTML = '请输入密码';
+			}
+			// 号码大于等于5位数  并且  密码不是空值
+			if(haoma.value.length >= 5 && mima.value !=""){
+				// 等待-窗口弹出
+				window3.style.display = 'block';
+
+
+				// 等待数字-倒计时
+				// var t=15;
+				// if(t==15){
+				// 	waitNum_10.style.display = 'block';
+				// 	waitNum_5.style.display = 'block';
+				// 	waitNum_00.style.display = 'none';waitNum_6.style.display = 'none';waitNum_7.style.display = 'none';
+				// 	waitNum_8.style.display = 'none';waitNum_9.style.display = 'none';waitNum_0.style.display = 'none';
+				// 	waitNum_1.style.display = 'none';waitNum_2.style.display = 'none';waitNum_3.style.display = 'none';
+				// 	waitNum_4.style.display = 'none';
+				// }
+				// 【2.0版本新增】——————等待数字-倒计时（30秒开始倒计时）
+				var t=30;
+				if(t==30){
+					waitNum_30.style.display = 'block';
+					waitNum_0.style.display = 'block';
+					waitNum_20.style.display = 'none';waitNum_10.style.display = 'none';
+					waitNum_9.style.display = 'none';waitNum_8.style.display = 'none';waitNum_7.style.display = 'none';
+					waitNum_6.style.display = 'none';waitNum_5.style.display = 'none';waitNum_4.style.display = 'none';
+					waitNum_3.style.display = 'none';waitNum_2.style.display = 'none';waitNum_1.style.display = 'none';
+					waitNum_00.style.display = 'none';
+				}
+
+				// 计时器
+				var timer = setInterval( ()=> {
+					t--;
+					waitNum_text.innerHTML = t;
+					
+					// 数字图片
+					// 【2.0版本新增】——————等待数字-倒计时（30秒开始倒计时）
+					if(t==29){
+						waitNum_20.style.display = 'block';waitNum_9.style.display = 'block';
+						waitNum_30.style.display = 'none'; waitNum_0.style.display = 'none';
+					}
+					if(t==28){
+						waitNum_20.style.display = 'block';waitNum_8.style.display = 'block';
+						waitNum_9.style.display = 'none';
+					}
+					if(t==27){
+						waitNum_20.style.display = 'block';waitNum_7.style.display = 'block';
+						waitNum_8.style.display = 'none';
+					}
+					if(t==26){
+						waitNum_20.style.display = 'block';waitNum_6.style.display = 'block';
+						waitNum_7.style.display = 'none';
+					}
+					if(t==25){
+						waitNum_20.style.display = 'block';waitNum_5.style.display = 'block';
+						waitNum_6.style.display = 'none';
+					}
+					if(t==24){
+						waitNum_20.style.display = 'block';waitNum_4.style.display = 'block';
+						waitNum_5.style.display = 'none';
+					}
+					if(t==23){
+						waitNum_20.style.display = 'block';waitNum_3.style.display = 'block';
+						waitNum_4.style.display = 'none';
+					}
+					if(t==22){
+						waitNum_20.style.display = 'block';waitNum_2.style.display = 'block';
+						waitNum_3.style.display = 'none';
+					}
+					if(t==21){
+						waitNum_20.style.display = 'block';waitNum_1.style.display = 'block';
+						waitNum_2.style.display = 'none';
+					}
+					if(t==20){
+						waitNum_20.style.display = 'block';waitNum_0.style.display = 'block';
+						waitNum_1.style.display = 'none';
+					}
+					if(t==19){
+						waitNum_10.style.display = 'block';waitNum_9.style.display = 'block';
+						waitNum_20.style.display = 'none'; waitNum_0.style.display = 'none';
+					}
+					if(t==18){
+						waitNum_10.style.display = 'block';waitNum_8.style.display = 'block';
+						waitNum_9.style.display = 'none';
+					}
+					if(t==17){
+						waitNum_10.style.display = 'block';waitNum_7.style.display = 'block';
+						waitNum_8.style.display = 'none';
+					}
+					if(t==16){
+						waitNum_10.style.display = 'block';waitNum_6.style.display = 'block';
+						waitNum_7.style.display = 'none';
+					}
+					if(t==15){
+						waitNum_10.style.display = 'block';waitNum_5.style.display = 'block';
+						waitNum_6.style.display = 'none';
+					}
+					// 之前版本倒计时（15秒内）
+					if(t==14){waitNum_10.style.display = 'block';waitNum_4.style.display = 'block';
+							waitNum_5.style.display = 'none';
+					}
+					if(t==13){waitNum_10.style.display = 'block';waitNum_3.style.display = 'block';
+							waitNum_4.style.display = 'none';
+					}
+					if(t==12){waitNum_10.style.display = 'block';waitNum_2.style.display = 'block';
+							waitNum_3.style.display = 'none';
+					}
+					if(t==11){waitNum_10.style.display = 'block';waitNum_1.style.display = 'block';
+							waitNum_2.style.display = 'none';
+					}
+					if(t==10){waitNum_10.style.display = 'block';waitNum_0.style.display = 'block';
+							waitNum_1.style.display = 'none';
+					}
+					if(t==9){waitNum_00.style.display = 'block';waitNum_9.style.display = 'block';
+							waitNum_0.style.display = 'none';
+							waitNum_10.style.display = 'none';
+					}
+					if(t==8){waitNum_00.style.display = 'block';waitNum_8.style.display = 'block';
+							waitNum_9.style.display = 'none';
+					}
+					if(t==7){waitNum_00.style.display = 'block';waitNum_7.style.display = 'block';
+							waitNum_8.style.display = 'none';
+					}
+					if(t==6){waitNum_00.style.display = 'block';waitNum_6.style.display = 'block';
+							waitNum_7.style.display = 'none';
+					}
+					if(t==5){waitNum_00.style.display = 'block';waitNum_5.style.display = 'block';
+							waitNum_6.style.display = 'none';
+					}
+					if(t==4){waitNum_00.style.display = 'block';waitNum_4.style.display = 'block';
+							waitNum_5.style.display = 'none';
+					}
+					if(t==3){waitNum_00.style.display = 'block';waitNum_3.style.display = 'block';
+							waitNum_4.style.display = 'none';
+					}
+					if(t==2){waitNum_00.style.display = 'block';waitNum_2.style.display = 'block';
+							waitNum_3.style.display = 'none';
+					}
+					if(t==1){waitNum_00.style.display = 'block';waitNum_1.style.display = 'block';
+							waitNum_2.style.display = 'none';
+					}
+					// 0秒停止倒计时
+					if(t==0){
+						waitNum_00.style.display = 'block';waitNum_0.style.display = 'block';
+						waitNum_1.style.display = 'none';
+						// clearInterval(timer);
+					}
+					// -1秒停止倒计时 并 弹出窗口
+					if(t== -1){
+						clearInterval(timer);
+						window3.style.display = 'none';
+						window2.style.display = 'block';
+						tishixinxi_biaoti.innerHTML = 'QQ堂';
+						tishixinxi_text.innerHTML = '验证密码超时,可能是网络不通,请稍后再试.';
+						// 【1.1版本】——————背景透明蓝色
+						window0.style.display = 'block';						
+					}
+				// (1000=1秒)
+				},1000);
+
+				dengdai_quxiao.onmouseup = function(){
+					dengdai_quxiao.style.cursor = 'url(cursor/arror_0.png),auto';
+					dengdai_quxiao.src = 'source/3.0/common/btn_cancel_0_2.png';
+					// 【1.1版本】——————点击“取消”去除：弹窗背景透明蓝色、等待窗口、取消倒计时
+					// window0.style.display = 'none';
+					window3.style.display = 'none';
+					
+					// 取消倒计时
+					clearInterval(timer);
+
+					// 【2.0版本】——————点击“取消”弹窗：你取消了登录
+					window2.style.display = 'block';
+					tishixinxi_biaoti.innerHTML = 'QQ堂';
+					tishixinxi_text.innerHTML = '你取消了登录';
+				}
+			}
+		}
+		
+		// 点击按钮-取消（返回上一层）
+		function quXiao(){
+			window.history.go(-1);
+		}
+		// 点击按钮-新手帮助（新窗口打开指定页面）
+		function xinshouBangzhu(){
+			window.open("qqtang/new/operation.htm","_blank");
+		}
+		// 【2.0版本新增】点击按钮-播放动画（本窗口打开指定页面）
+		function playAnim(){
+			window.open("playAnim/playAnim.html","_self");
+		}
+		// 【3.2版本新增】点击文字“已阅读并同意游戏协议”（新窗口打开指定页面）
+		function xieYi(){
+			window.open("http://qqtang.qq.com/service/license.html","_blank");
+		}
+	</script>
+</body>
+</html>

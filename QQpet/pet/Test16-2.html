@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<HTML>
+<HEAD>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<!--PC端移动端尺寸相同
+<meta name="viewport" content="width=device-width,initial-scale=0.5, minimum-scale=0.5, maximum-scale=0.5, user-scalable=no"/>-->
+<TITLE>皇玉川canvas逗宠程序</TITLE>
+</HEAD>
+
+
+<BODY onload="inita();curDown();" onmouseover="Mover();" onmouseout="Mout();" ontouchstart="Mover();" onmousedown="curUp();">
+<!--body：页面加载执行inita();curDown();电脑端鼠标移进onmouseover移出onmouseout & 手机端触摸开始ontouchstart结束ontouchend执行Mover();Mout();-->
+<!--鼠标经过出现的菜单栏-->
+<div id="MouseOverOut">
+    <div id="CaiDan">
+        <a id="weishi" onmousedown="Ceat();" class="button" title="喂食">
+            <img src="icon/richang.png"  /></a>
+        <a id="qingjie" onmousedown="Cclean();" class="button" title="清洁">
+            <img src="icon/bath02.png"  /></a>
+        <a id="wanshua" onmousedown="Cplay();" class="button" title="玩耍">
+            <img src="icon/qqgamehall.png"  /></a>
+        <a id="shuijiao" onmousedown="Csleep();" class="button" title="睡觉">
+            <img src="icon/shuijiao.png"  /></a>
+        <a id="ziliao" onmousedown="Cdata();" class="button" title="资料">
+            <img src="icon/ziliao.png"  /></a>
+        <a id="jiayuan" onmousedown="Chome();" class="button" title="家园">
+            <img src="icon/jiayuan00-2.png"  /></a>
+        <a id="yincang" onmousedown="Chide();" class="button" title="隐藏">
+            <img src="icon/yincang.png"  /></a>
+    </div>
+</div>
+<!--canvas动画系列-->
+<canvas id="Canvas01"></canvas>
+<canvas id='Canvas02'></canvas>
+<canvas id='Canvas03'></canvas>
+<canvas id='Canvas04'></canvas>
+<canvas id='Canvas05' onmousedown="inite2();"></canvas><!--正在睡觉点击起床-->
+<canvas id='Canvas06'></canvas>
+<canvas id='Cweishi' class="CaiDan2"></canvas>
+<canvas id='Cqingjie' class="CaiDan2"></canvas>
+<canvas id='Cwanshua' class="CaiDan2"></canvas>
+<canvas id='Cshuijiao' class="CaiDan2"></canvas>
+<canvas id='Cziliao' class="CaiDan2"></canvas>
+<canvas id='Cjiayuan' class="CaiDan2"></canvas>
+<canvas id='Cyincang' class="CaiDan2"></canvas>
+<canvas id='CPlay001' class="CaiDan2"></canvas>
+<canvas id='CPlay002' class="CaiDan2"></canvas>
+<canvas id='CPlay003' class="CaiDan2"></canvas>
+
+<!--css-->
+<style type="text/css">
+body{/*默认状态*/
+    padding: 0 auto;
+    margin: 0 auto;
+    zoom:88%;/*整体比例*/
+    /* background-color: #0060a4; */
+    cursor:url('cursor/normal.cur'),auto ;
+}
+body:active{/*点屏幕更换光标*/
+    cursor:url('cursor/press.cur'),auto ;
+}
+.button{/*使用rem单位适用移动端*/
+    float: left;
+    display: block;
+    cursor: pointer;
+    background-color: #a5795a;
+    /*width: 3rem;
+    height: 3rem;
+    box-shadow: 0.1rem -0.1rem 0.2rem 0.05rem #a58e7e;/*阴影
+    margin-left: 0.3rem;
+    margin-right: 0.3rem;*/
+    width: 30px;
+    height: 30px;
+    box-shadow: 1px -1px 2px 0.5px #a58e7e;/*阴影*/
+    margin-left: 3px;
+    margin-right: 3px;
+}
+.button:hover{/*经过按钮产生的效果：放大+左右距离拉大*/
+    /*width: 3.4rem;
+    height: 3.4rem;
+    margin-left: 0.8rem;
+    margin-right: 0.8rem;*/
+    width: 34px;
+    height: 34px;
+    margin-left: 8px;
+    margin-right: 8px;
+
+}
+a{/*以相同的速度从开始到结束的过渡效果*/
+    -webkit-transition: 0.4s;
+    -webkit-transition: -webkit-transform 0.4s ease-out;
+    transition: transform 0.4s ease-out;
+    -moz-transition: -moz-transform 0.4s ease-out;
+    /*margin: 0.1rem;
+    border-radius:2.2rem;
+    border: 0.1rem solid transparent;*/
+    margin: 1px;
+    border-radius:22px;
+    border: 1px solid transparent;
+}
+a:hover{/*经过超链接产生的效果：向右旋转45度*/
+    transform: rotateZ(-45deg);
+    -webkit-transform: rotateZ(-45deg);
+    -moz-transform: rotateZ(-45deg);
+}
+a img{/*超链接图片默认状态尺寸*/
+    /*width: 3rem;
+    height: 3rem;*/
+    width: 30px;
+    height: 30px;
+}
+a img:hover{/*超链接图片经过时尺寸*/
+    /*width: 3.4rem;
+    height: 3.4rem;*/
+    width: 34px;
+    height: 34px;
+}
+#MouseOverOut{/*鼠标经过显示菜单栏的默认状态*/
+    display: none;
+    position: fixed;
+    /*width: 28rem;
+    top: 20rem;
+    left: 0.2rem;
+    padding-top: 3.4rem;*/
+    width: 290px;
+    top: 200px;
+    left: 2px;
+    padding-top: 34px;
+}
+#CaiDan{
+    
+}
+canvas{/*canvas舞台大小*/
+    /*cursor:url('cursor/normal.cur'),auto ;*/
+    /*padding-left: 2rem;
+    width: 22rem;
+    height: 22rem;*/
+    padding-left: 22px;
+    width: 222px;
+    height: 222px;
+}
+
+.cur{/*默认状态光标*/
+    cursor:url('cursor/normal.cur'),auto ;
+}
+.curD{/*点击状态光标*/
+    cursor:url('cursor/press.cur');
+}
+</style>
+<!--javascript-->
+<script type='text/javascript' src='fanvas3-all.js'></script>
+<!--swfData动画系列-->
+<script type='text/javascript' src='swfData01.js'></script>
+<script type='text/javascript' src='swfData02.js'></script>
+<script type='text/javascript' src='swfData03.js'></script>
+<script type='text/javascript' src='swfData04.js'></script>
+<script type='text/javascript' src='swfData05.js'></script>
+<script type='text/javascript' src='swfData06.js'></script>
+<script type='text/javascript' src='swfDataEat.js'></script>
+<script type='text/javascript' src='swfDataClean.js'></script>
+<script type='text/javascript' src='swfDataPlay.js'></script>
+<script type='text/javascript' src='swfDataSleep.js'></script>
+<script type='text/javascript' src='swfDataData.js'></script>
+<script type='text/javascript' src='swfDataHome.js'></script>
+<script type='text/javascript' src='swfDataHide.js'></script>
+<!-- <script type='text/javascript' src='swfDataPlay001.js'></script>
+<script type='text/javascript' src='swfDataPlay002.js'></script>
+<script type='text/javascript' src='swfDataPlay003.js'></script> -->
+<script type='text/javascript' src='swfDataPlay012.js'></script>
+<script type='text/javascript' src='swfDataPlay013.js'></script>
+<script type='text/javascript' src='swfDataPlay014.js'></script>
+<script>
+/*变量id*/
+var a1 = document.getElementById("Canvas01");
+var a2 = document.getElementById("Canvas02");
+var a3 = document.getElementById("Canvas03");
+var a4 = document.getElementById("Canvas04");
+var a5 = document.getElementById("Canvas05");
+var a6 = document.getElementById("Canvas06");
+var MouseOverOut = document.getElementById("MouseOverOut");
+var Vweishi = document.getElementById("Cweishi");
+var Vqingjie = document.getElementById("Cqingjie");
+var Vwanshua = document.getElementById("Cwanshua");
+var Vshuijiao = document.getElementById("Cshuijiao");
+var Vziliao = document.getElementById("Cziliao");
+var Vjiayuan = document.getElementById("Cjiayuan");
+var Vyincang = document.getElementById("Cyincang");
+var P001 = document.getElementById("CPlay001");
+var P002 = document.getElementById("CPlay002");
+var P003 = document.getElementById("CPlay003");
+
+//光标———————————————————————————————————————————————
+/*
+$(function(){
+    $('body').addClass('cur').siblings().removeClass('curD');
+    $('body').click(function(){
+        $(this).addClass('curD').siblings().removeClass('cur');
+    });
+});*/
+/*
+function curDown() {
+    body.removeClass('curU').addClass('curD');
+}
+function curUp() {
+    body.removeClass('curD').addClass('curU');
+}*/
+//鼠标经过&移出———————————————————————————————————————————————
+function Mover() {
+    //div的display属性设置为block（显示）
+    MouseOverOut.style.display='block';
+}
+function Mout() {
+    //div的display属性设置为none（隐藏）
+    MouseOverOut.style.display='none';
+}
+//关闭所有canvas———————————————————————————————
+function Cclose(){
+    a1.style.display = 'none';
+    a2.style.display = 'none';
+    a3.style.display = 'none';
+    a4.style.display = 'none';
+    a5.style.display = 'none';
+    a6.style.display = 'none';
+    Vweishi.style.display = 'none';
+    Vqingjie.style.display = 'none';
+    Vwanshua.style.display = 'none';
+    Vshuijiao.style.display = 'none';
+    Vziliao.style.display = 'none';
+    Vjiayuan.style.display = 'none';
+    Vyincang.style.display = 'none';
+    P001.style.display = 'none';
+    P002.style.display = 'none';
+    P003.style.display = 'none';
+
+}
+//关闭窗口———————————————————————————————
+function Wclose() {
+    setTimeout(function(){
+        //window.open("about:blank","_self").close();
+        //window.open("about:blank","_top").close();
+        //PC端+移动端
+        window.opener=null;
+        window.open('about:blank','_self');
+        window.close();
+        //window.history.back(-2);
+        //WeixinJSBridge.call('closeWindow');
+    },100);
+}
+//自动动画———————————————————————————————
+//01：入场
+function inita() {
+    //关闭所有Canvas
+    Cclose();
+    //显示本Canvas动画
+    a1.style.display = 'block';
+    //调用swfData文件动画放入canvasID
+    fanvas.play(a1, swfData01);
+    //8.8秒后切换下一动画
+    setTimeout(function(){
+        //本动画canvas停止播放并隐藏
+        fanvas.gotoAndStop(a1, swfData01);
+        a1.style.display = 'none';
+        //下个动画canvas显示
+        a2.style.display = 'block';
+        //切换下个动画function
+        initb();
+    },8916);//8.8秒
+}
+//02：打招呼
+function initb() {//判断如果点击菜单栏动画则不显示本动画
+    if((a3.style.display=='block')||(a4.style.display=='block')||(a5.style.display=='block')||(a6.style.display=='block')||(Vweishi.style.display=='block')||(Vqingjie.style.display=='block')||(Vshuijiao.style.display=='block')||(Vyincang.style.display=='block')||(P001.style.display=='block')||(P002.style.display=='block')||(P003.style.display=='block')){
+        a2.style.display = 'none';
+    }
+    else{
+        Cclose();
+        a2.style.display = 'block';
+        fanvas.play(a2, swfData02);
+        setTimeout(function(){
+            fanvas.gotoAndStop(a2);
+            a2.style.display = 'none';
+            initc();
+        },2000);
+    }
+}
+//03：呼吸,正常状态
+function initc() {//判断如果有播放菜单栏动画则不显示本动画
+    if((a2.style.display=='block')||(a4.style.display=='block')||(a5.style.display=='block')||(a6.style.display=='block')||(Vweishi.style.display=='block')||(Vqingjie.style.display=='block')||(Vshuijiao.style.display=='block')||(Vyincang.style.display=='block')||(P001.style.display=='block')||(P002.style.display=='block')||(P003.style.display=='block')){
+        a3.style.display = 'none';
+    }
+    else{//显重播停隐下
+        Cclose();
+        //显示
+        a3.style.display = 'block';
+        //重播
+        fanvas.replay(a3, swfData03);
+        //播放
+        fanvas.play(a3, swfData03);
+        //4.916秒后：停止+隐藏+下个动画
+        setTimeout(function(){
+            fanvas.gotoAndStop(a3);
+            a3.style.display = 'none';
+
+            // Cplay();
+            initd();
+        },4916);      
+    }
+}
+//04：开始睡觉
+function initd() {
+    if((a2.style.display=='block')||(a5.style.display=='block')||(a6.style.display=='block')||(Vweishi.style.display=='block')||(Vqingjie.style.display=='block')||(Vshuijiao.style.display=='block')||(Vyincang.style.display=='block')||(P001.style.display=='block')||(P002.style.display=='block')||(P003.style.display=='block')){
+        a4.style.display = 'none';
+    }
+    else{
+        Cclose();
+        a4.style.display = 'block';
+        fanvas.replay(a4, swfData04);
+        fanvas.play(a4, swfData04);
+        setTimeout(function(){
+            fanvas.gotoAndStop(a4);
+            a4.style.display = 'none';
+
+            inite();
+        },3000);
+    }
+}
+//05：正在睡觉
+function inite() {
+    if((a2.style.display=='block')||(a4.style.display=='block')||(a6.style.display=='block')||(Vweishi.style.display=='block')||(Vqingjie.style.display=='block')||(Vshuijiao.style.display=='block')||(Vyincang.style.display=='block')||(P001.style.display=='block')||(P002.style.display=='block')||(P003.style.display=='block')){
+        a5.style.display = 'none';
+    }
+    else{
+        Cclose();
+        a5.style.display = 'block';
+        fanvas.replay(a5, swfData05);
+        fanvas.play(a5, swfData05);
+    }
+}
+//05_2：睡觉点醒（onmousedown="inite2();"）
+function inite2() {
+    fanvas.gotoAndStop(a5);
+    a5.style.display = 'none';
+
+    initf();
+}
+//06：结束睡觉
+function initf() {  
+    Cclose();
+    a6.style.display = 'block';
+    fanvas.replay(a6, swfData06);    
+    fanvas.play(a6, swfData06);
+    setTimeout(function(){
+        fanvas.gotoAndStop(a6);
+        a6.style.display = 'none';
+        //返回正常状态
+        initc();
+    },4750);
+}
+//菜单栏———————————————————————————————
+//1_喂食eat
+function Ceat() {   
+    Cclose();  
+    Vweishi.style.display = 'block';
+    fanvas.replay(Vweishi, swfDataEat); 
+    fanvas.play(Vweishi, swfDataEat);
+    setTimeout(function(){
+        fanvas.gotoAndStop(Vweishi);
+        Vweishi.style.display = 'none';
+        initc();
+    },9916);
+}
+//2_清洁clean
+function Cclean() {
+    Cclose();
+    Vqingjie.style.display = 'block';
+    fanvas.replay(Vqingjie, swfDataClean);    
+    fanvas.play(Vqingjie, swfDataClean);
+    setTimeout(function(){
+        fanvas.gotoAndStop(Vqingjie);
+        Vqingjie.style.display = 'none';
+        initc();
+    },16333);
+}
+//4_睡觉sleep
+function Csleep() {//initd();开始睡觉
+    Cclose();
+    initd();
+}
+//5_资料data
+function Cdata() {
+    // window.open("/web2018/ceshi/64721394795991082/ceshi1/宝贝信息 - QQ宠物.htm");
+    window.open("babyinfo.htm");
+}
+//6_家园home
+function Chome() {
+    // window.open("http://ossweb-img.qq.com/images/MF/qqpet/index.html");
+    // window.open("QQpet/pet/Test16-2.html");
+   window.open("/qqpet/pet/home/20220311_bgm.html");
+}
+//7_隐藏hide
+function Chide() {
+    Cclose();
+    fanvas.replay(Vyincang, swfDataHide);    
+    Vyincang.style.display = 'block';
+    fanvas.play(Vyincang, swfDataHide);
+    setTimeout(function(){
+        fanvas.gotoAndStop(Vyincang);
+        Vyincang.style.display = 'none';
+        Wclose();
+    },1083);
+}
+//3_玩耍play
+function Cplay(){
+    if((Vweishi.style.display=='block')||(Vqingjie.style.display=='block')||(Vshuijiao.style.display=='block')||(Vyincang.style.display=='block')){
+        P001.style.display = 'none';
+        P002.style.display = 'none';
+        P003.style.display = 'none';
+    }
+    else{
+        Cclose();
+        var arr = [P001,P002,P003];    
+        var PlayChange = Math.floor(Math.random()*arr.length);    
+        console.log(PlayChange);    
+        if(PlayChange==0){        
+        Cplay001();   
+        }    
+        if(PlayChange==1){        
+        Cplay002();    
+        }    
+        if(PlayChange==2){        
+        Cplay003();    
+        }
+    }
+}
+//玩耍play001
+function Cplay001(){
+    Cclose();
+    P001.style.display = 'block';
+    // fanvas.replay(P001, swfDataPlay001);
+    // fanvas.play(P001, swfDataPlay001);
+	fanvas.replay(P001, swfDataPlay012);
+	fanvas.play(P001, swfDataPlay012);
+    setTimeout(function(){
+        fanvas.gotoAndStop(P001);
+        P001.style.display = 'none';
+        initc();
+    },66250);
+}
+//玩耍play002
+function Cplay002(){
+    Cclose();
+    P002.style.display = 'block';
+    // fanvas.replay(P002, swfDataPlay002); 
+    // fanvas.play(P002, swfDataPlay002);
+	fanvas.replay(P002, swfDataPlay013);
+	fanvas.play(P002, swfDataPlay013);
+    setTimeout(function(){
+        fanvas.gotoAndStop(P002);
+        P002.style.display = 'none';
+        initc();
+    },51833);
+}
+//玩耍play003
+function Cplay003(){
+    Cclose();
+    P003.style.display = 'block';
+    // fanvas.replay(P003, swfDataPlay003); 
+    // fanvas.play(P003, swfDataPlay003);
+	fanvas.replay(P003, swfDataPlay014);
+	fanvas.play(P003, swfDataPlay014);
+    setTimeout(function(){
+        fanvas.gotoAndStop(P003);
+        P003.style.display = 'none';
+        initc();
+    },47583);
+}
+</script>
+</BODY>
+</HTML>

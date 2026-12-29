@@ -1,0 +1,166 @@
+﻿
+<style type="text/css">
+html{
+	/*
+ SCROLLBAR-FACE-COLOR: #e8e7e7; 
+ SCROLLBAR-HIGHLIGHT-COLOR: #0060a4; 
+ SCROLLBAR-SHADOW-COLOR: #ffffff; 
+ SCROLLBAR-3DLIGHT-COLOR: #cccccc; 
+ SCROLLBAR-ARROW-COLOR: #03B7EC; 
+ SCROLLBAR-TRACK-COLOR: #EFEFEF; 
+ SCROLLBAR-DARKSHADOW-COLOR: #b2b2b2; 
+ SCROLLBAR-BASE-COLOR: #000000;*/
+ /*-webkit-overflow-scrolling: touch; /* 当手指从触摸屏上移开，会保持一段时间的滚动 
+-webkit-overflow-scrolling: auto; /* 当手指从触摸屏上移开，滚动会立即停止 */
+}
+    *{
+        margin: 0 3px 0 0;
+        padding: 0;
+    }
+    #container{
+        width: 100%;
+        height: 100%;
+        /*overflow: scroll;*/
+        zoom:150%;
+    }
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-button,
+::-webkit-scrollbar-button:vertical {
+  display: none;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-track:vertical {
+  background-color: black;
+}
+::-webkit-scrollbar-track-piece {
+  background-color: #f5f5f5;
+}
+::-webkit-scrollbar-thumb,
+::-webkit-scrollbar-thumb:vertical {
+  margin-right: 10px;
+  background-color: #ffcd45;/*#a6a6a6*/
+}
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:vertical:hover {
+  background-color: #ffcd45;/*#aaa*/
+}
+::-webkit-scrollbar-corner,
+::-webkit-scrollbar-corner:vertical {
+  background-color: #535353;
+}
+::-webkit-scrollbar-resizer,
+::-webkit-scrollbar-resizer:vertical {
+  background-color: #ff6e00;
+}
+/*
+*{margin: 0;padding: 0;}*/
+.nr{font-size: 12px;line-height: 22px;}
+.bt{color:green;font-size:14px;}
+.nrR{float: right;margin-right: 6px;margin-top:-2px;}
+hr{border-top:1px dotted orange;margin-right: 10px;}
+</style>
+
+
+<body id="container">
+
+<script type="text/javascript">
+  /*
+$(function(){ 
+$(":checkbox").click(function(){ 
+if($(this).attr("checked")!=undefined) 
+{ 
+$(this).siblings().attr("checked",false); 
+$(this).attr("checked",true); 
+} 
+}); 
+}); */
+$(":checkbox").click(function(){
+$(this).attr("checked",true);//设置当前选中checkbox的状态为checked
+$(this).siblings().attr("checked",false); //设置当前选中的checkbox同级(兄弟级)其他checkbox状态为未选中
+});
+</script>
+
+
+<div class="nr">
+<p class="bt"><b>拦路虎</b></p>
+<p>
+山野里突然跳出来打劫的小蟊贼！
+<br>获得时间：2018-09-16
+</p>
+<div class="nrR">
+<input type="checkbox" value="" /> 显示该称号
+</div>
+</div>
+<br><hr>
+<div class="nr">
+<p class="bt"><b>分享达人</b></p>
+<p>
+乐于分享，快乐随行！QQ宠物企鹅分享系统的先行者。
+<br>获得时间：2018-07-17
+</p>
+<div class="nrR">
+<input type="checkbox" value="" /> 显示该称号
+</div>
+</div>
+<br><hr>
+<div class="nr">
+<p class="bt"><b>捕鱼新手</b></p>
+<p>
+初窥门径的菜鸟水手，捕鱼收获刚好能够温饱！
+<br>获得时间：2013-05-01
+</p>
+<div class="nrR">
+<input type="checkbox" value="" /> 显示该称号
+</div>
+</div>
+<br><hr>
+<div class="nr">
+<p class="bt"><b>小閗士</b></p>
+<p>
+初入江湖的小侠客，略有薄名。获悉武林传闻，百年一遇的武神塔再度开启，前往试炼，战至第40层，获此殊荣。
+<br>获得时间：2011-09-24
+</p>
+<div class="nrR">
+<input type="checkbox" value="" /> 显示该称号
+</div>
+</div>
+<br><hr>
+<div class="nr">
+<p class="bt"><b>探险英雄</b></p>
+<p>
+极富传奇的宠物宝宝，在密室的尽头寻找到了爱情石。“密室探险”活动中获得10个爱情石兑换所得。
+<br>获得时间：2010-09-20
+</p>
+<div class="nrR">
+<input type="checkbox" value="" /> 显示该称号
+</div>
+</div>
+<br><hr>
+<div class="nr">
+<p class="bt"><b>智慧王</b></p>
+<p>
+凭借自己非凡的智慧在神秘湖中通过层层考验，在众多参与者中脱颖而出。
+<br>获得时间：2010-07-31
+</p>
+<div class="nrR">
+<input type="checkbox" value="" /> 显示该称号
+</div>
+</div>
+<br><hr>
+<div class="nr">
+<p class="bt"><b>快乐小邮差</b></p>
+<p>
+帮布袋长老送信的Q宠宝贝们，送信积分满600分(包含抽奖消耗的积分)时，布袋长老会赋予“快乐小邮差”的称号。
+<br>获得时间：2010-07-31
+</p>
+<div class="nrR">
+<input type="checkbox" value="" /> 显示该称号
+</div>
+</div>
+
+
+</body>
