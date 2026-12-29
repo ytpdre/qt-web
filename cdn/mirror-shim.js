@@ -15,6 +15,7 @@
       id: 'jsdelivr',
       name: 'jsDelivr 国内加速',
       tag: '国内推荐',
+      mime: true,
       prefix: 'https://gcore.jsdelivr.net/gh/' + PROJ + '@' + BRANCH + '/'
     },
     {
@@ -61,6 +62,10 @@
 
   var RES_RE = /\.(?:png|jpe?g|gif|webp|bmp|ico|cur|svg|js|css|mp3|ogg|wav|m4a|json|swf|ttf|woff2?|eot|txt|xml|dat|bin)(?:[?#]|$)/i;
 
+  /* 需要正确 MIME 才能执行/生效的资源：gh-proxy 系列对 js/css 返回 text/plain + nosniff，
+     浏览器会以 ORB 阻断，故这两类强制改走 jsDelivr */
+  var SCRIPT_RE = /\.(?:js|css)(?:[?#]|$)/i;
+
   function absURL(href) {
     try {
       return new URL(href, document.baseURI || location.href);
@@ -90,7 +95,10 @@
     if (!RES_RE.test(rel)) return href; /* 无扩展名导航保持直连 */
 
     if (cur === 'direct') return hasPrefix ? href : BASE_PATH + rel + u.search + u.hash;
-    return MAP[cur].prefix + rel + u.search + u.hash;
+
+    var line = cur;
+    if (SCRIPT_RE.test(rel) && MAP[line] && !MAP[line].mime) line = 'jsdelivr';
+    return MAP[line].prefix + rel + u.search + u.hash;
   }
 
   function setAttr(el, name, value) {

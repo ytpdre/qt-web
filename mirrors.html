@@ -38,7 +38,7 @@
 <body>
 <div class="wrap">
   <h1>QQ堂怀念版 · 离线镜像</h1>
-  <div class="sub">先选一条线路再进入游戏。国内推荐 jsDelivr，海外推荐 gh-proxy；选择会记在本机浏览器里。</div>
+  <div class="sub">先选一条线路再进入游戏。国内推荐 jsDelivr，海外推荐 gh-proxy；gh-proxy 只加速图片与音频，JS/CSS 会强制走 jsDelivr 以保证正确加载；选择会记在本机浏览器里。</div>
 
   <div class="grid" id="grid"></div>
 
@@ -67,9 +67,9 @@
   var PROBE = 'ui/3.0/selRoom/btn_createRoom_0_2.png';
 
   var LINES = [
-    { id: 'jsdelivr', name: 'jsDelivr 国内加速', tag: '国内推荐', prefix: 'https://gcore.jsdelivr.net/gh/' + PROJ + '@' + BRANCH + '/', desc: '实测最快，国内直连可用' },
-    { id: 'ghproxy', name: 'gh-proxy 海外加速', tag: '海外推荐', prefix: 'https://gh-proxy.com/https://raw.githubusercontent.com/' + PROJ + '/' + BRANCH + '/', desc: '海外访问稳定，带 CORS' },
-    { id: 'v6proxy', name: 'gh-proxy v6 备用', tag: '备用', prefix: 'https://v6.gh-proxy.com/https://raw.githubusercontent.com/' + PROJ + '/' + BRANCH + '/', desc: '主线路异常时切换' },
+    { id: 'jsdelivr', name: 'jsDelivr 国内加速', tag: '国内推荐', mime: true, prefix: 'https://gcore.jsdelivr.net/gh/' + PROJ + '@' + BRANCH + '/', desc: '实测最快，国内直连可用' },
+    { id: 'ghproxy', name: 'gh-proxy 海外加速', tag: '海外推荐', prefix: 'https://gh-proxy.com/https://raw.githubusercontent.com/' + PROJ + '/' + BRANCH + '/', desc: '图片/音频走此线路，脚本仍走 jsDelivr' },
+    { id: 'v6proxy', name: 'gh-proxy v6 备用', tag: '备用', prefix: 'https://v6.gh-proxy.com/https://raw.githubusercontent.com/' + PROJ + '/' + BRANCH + '/', desc: '主线路异常时切换，脚本仍走 jsDelivr' },
     { id: 'direct', name: '直连 GitHub Pages', tag: '无需代理', prefix: '', desc: '国内可能较慢，海外可用' }
   ];
   var MAP = {};
