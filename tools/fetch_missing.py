@@ -3,11 +3,13 @@
 """QQ堂怀念版离线镜像补漏脚本（在 GitHub Actions 中运行）
 
 用途：
-1. 按 tools/missing.txt 清单从源站 qqt.95hyc.cn 抓取镜像缺失的资源；
+1. 合并 tools/missing*.txt 清单（含 tools/discover_assets.py 动态发现的房间页资源），
+   从源站 qqt.95hyc.cn 抓取镜像缺失的资源；
 2. 对新增 HTML 做离线化：绝对站内链接改为相对路径、移除 51.la 统计脚本；
 3. 修正深层目录 HTML 中丢失层级的根相对引用（如 subpage/ 下引用 bgm/xxx.mp3）；
-4. 输出抓取统计与失败清单，供 workflow 汇总。
+4. 输出抓取统计与失败清单 tools/fetch_fail.txt，供 workflow 汇总。
 """
+import glob
 import os
 import re
 import ssl
@@ -20,12 +22,31 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 BASE = "https://qqt.95hyc.cn/"
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-LIST_FILE = os.path.join(os.path.dirname(__file__), "missing.txt")
+TOOLS = os.path.dirname(os.path.abspath(__file__))
+WORKERS = int(os.environ.get("QTW_WORKERS", "16"))
 UA = {"User-Agent": "Mozilla/5.0 (compatible; qt-web-mirror/1.0)"}
 CTX = ssl.create_default_context()
 CTX.check_hostname = False
 CTX.verify_mode = ssl.CERT_NONE
 TEXT_EXT = (".html", ".htm", ".shtml", ".css", ".js", ".json", ".txt", ".xml")
+
+
+def load_list():
+    """合并 tools/missing*.txt，去重保序"""
+    seen = set()
+    out = []
+    for fn in sorted(glob.glob(os.path.join(TOOLS, "missing*.txt"))):
+        if os.path.basename(fn) == "fetch_fail.txt":
+            continue
+        with open(fn, encoding="utf-8-sig", errors="ignore") as f:
+            for ln in f:
+                p = ln.strip().lstrip("/")
+                if not p or p.startswith("#") or p in seen:
+                    continue
+                seen.add(p)
+                out.append(p)
+        print("清单 %s: %d 行" % (os.path.basename(fn), len(seen) if not out else len(out)))
+    return out
 
 
 def fetch(url, retry=3):
@@ -38,7 +59,7 @@ def fetch(url, retry=3):
         except urllib.error.HTTPError as e:
             if e.code in (403, 404, 410):
                 return e.code, b"", ""
-            last = f"HTTP {e.code}"
+            last = "HTTP %s" % e.code
         except Exception as e:  # noqa: BLE001
             last = str(e)[:80]
         time.sleep(1.5 * (i + 1))
@@ -65,7 +86,6 @@ def fix_relative(path, text):
     depth = path.count("/")
     if depth == 0:
         return text
-    # 历史版本曾把 subpage/ 内同目录链接写成 ../selSect/、../subpage/，此处幂等纠正
     if path.startswith("subpage/"):
         text = text.replace('"../selSect/', '"selSect/').replace('"../subpage/', '"')
         text = text.replace('"subpage/', '"')
@@ -79,7 +99,7 @@ def fix_relative(path, text):
         while n < len(parts) and parts[n] == "..":
             n += 1
         if n > depth:
-            return f'{m.group(1)}="{"../" * depth}{"/".join(parts[n:])}"'
+            return '%s="%s%s"' % (m.group(1), "../" * depth, "/".join(parts[n:]))
         return m.group(0)
 
     text = re.sub(r'(src|href)="((?:\.\./)+[^"]+)"', trim, text)
@@ -91,22 +111,17 @@ def fix_relative(path, text):
             n += 1
         return "../" * depth + "/".join(parts[n:]) if n > depth else ref
 
-    def repl_single(m):
-        return "'" + fold_js(m.group(1)) + "'"
-
-    text = re.sub(r"'((?:\.\./)+[^']+)'", repl_single, text)
+    text = re.sub(r"'((?:\.\./)+[^']+)'", lambda m: "'" + fold_js(m.group(1)) + "'", text)
 
     def repl(m):
         attr, ref = m.group(1), m.group(2)
         if ref.startswith(("http", "//", "data:", "#", "javascript:", "mailto:", "../", "./")):
             return m.group(0)
         head = ref.split("/")[0]
-        # subpage/ 下页面误带 subpage/ 前缀（源站为站点根绝对链接被降级后所致）
         if path.startswith("subpage/") and ref.startswith("subpage/"):
-            fixed = ref[len("subpage/"):]
-            return f'{attr}="{fixed}"'
+            return '%s="%s"' % (attr, ref[len("subpage/"):])
         if head in roots and "/" in ref:
-            return f'{attr}="{"../" * depth}{ref}"'
+            return '%s="%s%s"' % (attr, "../" * depth, ref)
         return m.group(0)
 
     return re.sub(r'(src|href)="([^"]+)"', repl, text)
@@ -115,7 +130,10 @@ def fix_relative(path, text):
 def normalize_existing(subdir="subpage"):
     """对仓库中已存在的子目录 HTML 重做离线化与层级修正（幂等）。"""
     fixed = 0
-    for dirpath, _, files in os.walk(os.path.join(REPO, subdir)):
+    base = os.path.join(REPO, subdir)
+    if not os.path.isdir(base):
+        return
+    for dirpath, _, files in os.walk(base):
         for fn in files:
             if not fn.lower().endswith((".html", ".htm")):
                 continue
@@ -128,11 +146,11 @@ def normalize_existing(subdir="subpage"):
                 with open(full, "w", encoding="utf-8", newline="") as f:
                     f.write(out)
                 fixed += 1
-                print(f"已修正路径/离线化: {rel}")
-    print(f"存量 HTML 修正 {fixed} 个")
+                print("已修正路径/离线化: %s" % rel)
+    print("存量 HTML 修正 %d 个" % fixed)
 
 
-def process(path, status, body, ctype):
+def process(path, body):
     dest = os.path.join(REPO, path)
     os.makedirs(os.path.dirname(dest) or REPO, exist_ok=True)
     if path.lower().endswith(TEXT_EXT):
@@ -141,8 +159,7 @@ def process(path, status, body, ctype):
         except UnicodeDecodeError:
             text = body.decode("gb18030", "ignore")
         if path.lower().endswith((".html", ".htm", ".shtml")):
-            text = offline_html(path, text)
-            text = fix_relative(path, text)
+            text = fix_relative(path, offline_html(path, text))
         with open(dest, "w", encoding="utf-8", newline="") as f:
             f.write(text)
     else:
@@ -152,42 +169,47 @@ def process(path, status, body, ctype):
 
 
 def main():
-    with open(LIST_FILE, encoding="utf-8") as f:
-        paths = [ln.strip() for ln in f if ln.strip()]
+    paths = load_list()
     todo = [p for p in paths if not os.path.exists(os.path.join(REPO, p))]
-    print(f"清单 {len(paths)} 项，本地已存在 {len(paths) - len(todo)} 项，待抓取 {len(todo)} 项")
+    print("清单合计 %d 项，本地已存在 %d 项，待抓取 %d 项" % (len(paths), len(paths) - len(todo), len(todo)))
     normalize_existing("subpage")
     if not todo:
         print("nothing to fetch")
         return 0
 
     ok, fail = [], []
-    with ThreadPoolExecutor(max_workers=8) as ex:
+    with ThreadPoolExecutor(max_workers=WORKERS) as ex:
         futs = {
             ex.submit(fetch, BASE + urllib.parse.quote(p, safe="/?=&%:+")): p for p in todo
         }
         for i, fut in enumerate(as_completed(futs), 1):
             p = futs[fut]
-            st, body, ct = fut.result()
+            try:
+                st, body, ct = fut.result()
+            except Exception as e:  # noqa: BLE001
+                fail.append((p, "future: %s" % e))
+                continue
             if st == 200 and body:
                 try:
-                    process(p, st, body, ct)
+                    process(p, body)
                     ok.append((p, len(body)))
                 except Exception as e:  # noqa: BLE001
-                    fail.append((p, f"write: {e}"))
+                    fail.append((p, "write: %s" % e))
             else:
-                fail.append((p, f"status={st} {ct}"))
-            if i % 50 == 0:
-                print(f"进度 {i}/{len(todo)} 成功 {len(ok)} 失败 {len(fail)}")
+                fail.append((p, "status=%s %s" % (st, ct)))
+            if i % 100 == 0:
+                print("进度 %d/%d 成功 %d 失败 %d" % (i, len(todo), len(ok), len(fail)))
 
     total = sum(n for _, n in ok)
-    print(f"\n完成：成功 {len(ok)} 个 / {total} 字节，失败 {len(fail)} 个")
+    print("\n完成：成功 %d 个 / %d 字节，失败 %d 个" % (len(ok), total, len(fail)))
     if fail:
-        report = os.path.join(os.path.dirname(__file__), "fetch_fail.txt")
+        report = os.path.join(TOOLS, "fetch_fail.txt")
         with open(report, "w", encoding="utf-8") as f:
             for p, why in sorted(fail):
-                f.write(f"{p}\t{why}\n")
-        print(f"失败清单已写入 {report}")
+                f.write("%s\t%s\n" % (p, why))
+        print("失败清单已写入 %s" % report)
+        for p, why in sorted(fail)[:20]:
+            print("  x %s (%s)" % (p, why))
     return 0
 
 

@@ -3,75 +3,152 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>QQ堂怀念版 · 镜像分流入口</title>
+<title>QQ堂怀念版 · 线路选择</title>
+<script>window.__QTW_NO_PANEL = true;</script>
 <style>
-  :root{color-scheme:dark}
-  body{margin:0;padding:0;background:#101317;color:#e6edf3;font:16px/1.7 "Segoe UI","Microsoft YaHei",sans-serif}
-  .wrap{max-width:760px;margin:0 auto;padding:48px 20px 64px}
-  h1{font-size:26px;margin:0 0 6px}
-  p.sub{color:#8b949e;margin:0 0 32px;font-size:14px}
-  .card{display:block;text-decoration:none;color:inherit;background:#161b22;border:1px solid #21262d;border-radius:10px;padding:16px 18px;margin-bottom:12px;transition:.15s}
-  .card:hover{border-color:#2f81f7;transform:translateY(-1px)}
-  .card b{display:block;font-size:16px;margin-bottom:4px}
-  .card span{color:#8b949e;font-size:13px;word-break:break-all}
-  .tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:4px;margin-left:8px;vertical-align:2px}
-  .t-main{background:#1f6feb33;border:1px solid #2f81f7;color:#79c0ff}
-  .t-cn{background:#23863633;border:1px solid #2ea043;color:#7ee787}
-  .t-off{background:#6e768133;border:1px solid #6e7681;color:#adbac7}
-  h2{font-size:14px;color:#8b949e;font-weight:600;margin:30px 0 12px;letter-spacing:.5px}
-  footer{margin-top:36px;color:#6e7681;font-size:12px;line-height:1.8}
-  a.inline{color:#58a6ff}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:radial-gradient(1200px 600px at 50% -10%,#1b3f75 0%,#0b1727 55%,#070d16 100%);
+       color:#e8f1ff;font:14px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+  .wrap{max-width:920px;margin:0 auto;padding:44px 20px 64px}
+  h1{margin:0 0 6px;font-size:26px;letter-spacing:1px}
+  .sub{color:#8fb8ee;margin-bottom:26px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:22px}
+  .card{position:relative;background:rgba(255,255,255,.045);border:1px solid rgba(90,150,240,.35);border-radius:12px;
+        padding:16px 16px 14px;cursor:pointer;transition:.18s;overflow:hidden}
+  .card:hover{background:rgba(47,111,208,.22);transform:translateY(-2px)}
+  .card.on{border-color:#4c9bff;box-shadow:0 0 0 1px #4c9bff inset,0 8px 26px rgba(38,110,220,.35)}
+  .card .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:10px;background:rgba(76,155,255,.18);
+             color:#9ec8ff;margin-bottom:8px}
+  .card h3{margin:0 0 6px;font-size:16px}
+  .card .ms{position:absolute;right:14px;top:14px;font-size:12px;color:#59d18f}
+  .card .ms.bad{color:#ff8b8b}
+  .card .desc{font-size:12px;color:#93a9c4}
+  .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 26px}
+  button,.btn{appearance:none;border:1px solid #2f6fd0;background:rgba(47,111,208,.25);color:#e8f1ff;
+              padding:9px 18px;border-radius:8px;cursor:pointer;font-size:14px;text-decoration:none;display:inline-block}
+  button:hover,.btn:hover{background:rgba(47,111,208,.45)}
+  .btn.primary{background:#2f6fd0;border-color:#5aa0ff}
+  .links{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;border-top:1px solid rgba(120,160,220,.18);padding-top:18px}
+  .links a{color:#8fb8ee;text-decoration:none}
+  .links a:hover{text-decoration:underline}
+  .note{font-size:12px;color:#7d94b2;margin-top:14px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>QQ堂怀念版 · 镜像分流入口</h1>
-  <p class="sub">2004-2022 历史版本客户端网页版全站离线镜像 · 抓取时间 2026-12-29 · 315 文件 / 48.1 MB</p>
+  <h1>QQ堂怀念版 · 离线镜像</h1>
+  <div class="sub">先选一条线路再进入游戏。国内推荐 jsDelivr，海外推荐 gh-proxy；选择会记在本机浏览器里。</div>
 
-  <h2>在线浏览</h2>
-  <a class="card" href="./index.html">
-    <b>进入镜像首页<span class="tag t-main">主站</span></b>
-    <span>当前站点 · 选择历史版本客户端</span>
-  </a>
-  <a class="card" href="https://ytpdre.github.io/qt-web/" target="_blank" rel="noopener">
-    <b>GitHub Pages 线路<span class="tag t-main">稳定</span></b>
-    <span>https://ytpdre.github.io/qt-web/</span>
-  </a>
+  <div class="grid" id="grid"></div>
 
-  <h2>离线整站包</h2>
-  <a class="card" href="https://github.com/ytpdre/qt-web/releases/latest" target="_blank" rel="noopener">
-    <b>GitHub Release 下载<span class="tag t-off">zip 42 MB</span></b>
-    <span>下载解压后用浏览器打开 index.html，无网络也可运行</span>
-  </a>
-  <a class="card" href="https://atomgit.com/aztcd/qt-web/releases" target="_blank" rel="noopener">
-    <b>AtomGit Release 下载<span class="tag t-cn">国内源</span></b>
-    <span>https://atomgit.com/aztcd/qt-web</span>
-  </a>
+  <div class="bar">
+    <button id="test">测速</button>
+    <a class="btn primary" id="enter" href="./index.html">进入游戏首页</a>
+    <a class="btn" id="enterLobby" href="./subpage/selSect_to_selRoom.html?QQ=20220420&amp;VER=5.2">直接进大厅</a>
+  </div>
 
-  <h2>仓库与镜像源</h2>
-  <a class="card" href="https://atomgit.com/aztcd/qt-web" target="_blank" rel="noopener">
-    <b>AtomGit 仓库<span class="tag t-cn">国内主镜像</span></b>
-    <span>aztcd/qt-web · 与 GitHub 主站内容一致</span>
-  </a>
-  <a class="card" href="https://github.com/ytpdre/qt-web" target="_blank" rel="noopener">
-    <b>GitHub 仓库<span class="tag t-off">源仓库</span></b>
-    <span>ytpdre/qt-web</span>
-  </a>
-  <a class="card" href="https://v6.gh-proxy.com/https://raw.githubusercontent.com/ytpdre/qt-web/main/index.html" target="_blank" rel="noopener">
-    <b>gh-proxy 资源加速<span class="tag t-off">单文件</span></b>
-    <span>v6.gh-proxy.com 代理 raw 资源，适合单文件下载，不支持整站渲染</span>
-  </a>
+  <div class="links">
+    <a href="https://github.com/ytpdre/qt-web" target="_blank" rel="noopener">GitHub 仓库</a>
+    <a href="https://atomgit.com/aztcd/qt-web" target="_blank" rel="noopener">AtomGit 国内仓库</a>
+    <a href="https://github.com/ytpdre/qt-web/releases" target="_blank" rel="noopener">GitHub Release 离线包</a>
+    <a href="https://atomgit.com/aztcd/qt-web/releases" target="_blank" rel="noopener">AtomGit 离线包</a>
+    <a href="http://qqt.95hyc.cn/" target="_blank" rel="noopener">原站</a>
+  </div>
 
-  <h2>原始站点</h2>
-  <a class="card" href="http://qqt.95hyc.cn/" target="_blank" rel="noopener">
-    <b>qqt.95hyc.cn 原站<span class="tag t-off">存档来源</span></b>
-    <span>http://qqt.95hyc.cn/</span>
-  </a>
-
-  <footer>
-    本页仅为存档分流入口，所有游戏版权归腾讯及相关权利人所有。<br>
-    镜像已移除原站统计脚本，站内绝对链接已本地化，可在断网环境下直接打开。
-  </footer>
+  <div class="note">线路只影响静态资源（图片、音效、脚本、样式）的下载域名，页面本身仍由本站提供，原页面地址与操作方式不变。</div>
 </div>
+
+<script>
+(function () {
+  var PROJ = 'ytpdre/qt-web';
+  var BRANCH = 'main';
+  var KEY = 'qtw_line';
+  var PROBE = 'ui/3.0/selRoom/btn_createRoom_0_2.png';
+
+  var LINES = [
+    { id: 'jsdelivr', name: 'jsDelivr 国内加速', tag: '国内推荐', prefix: 'https://gcore.jsdelivr.net/gh/' + PROJ + '@' + BRANCH + '/', desc: '实测最快，国内直连可用' },
+    { id: 'ghproxy', name: 'gh-proxy 海外加速', tag: '海外推荐', prefix: 'https://gh-proxy.com/https://raw.githubusercontent.com/' + PROJ + '/' + BRANCH + '/', desc: '海外访问稳定，带 CORS' },
+    { id: 'v6proxy', name: 'gh-proxy v6 备用', tag: '备用', prefix: 'https://v6.gh-proxy.com/https://raw.githubusercontent.com/' + PROJ + '/' + BRANCH + '/', desc: '主线路异常时切换' },
+    { id: 'direct', name: '直连 GitHub Pages', tag: '无需代理', prefix: '', desc: '国内可能较慢，海外可用' }
+  ];
+  var MAP = {};
+  LINES.forEach(function (l) { MAP[l.id] = l; });
+
+  var cur = 'jsdelivr';
+  try {
+    var s = localStorage.getItem(KEY);
+    if (s && MAP[s]) cur = s;
+  } catch (e) {}
+
+  var grid = document.getElementById('grid');
+
+  LINES.forEach(function (l) {
+    var d = document.createElement('div');
+    d.className = 'card' + (l.id === cur ? ' on' : '');
+    d.setAttribute('data-line', l.id);
+    d.innerHTML = '<div class="ms">—</div><span class="tag">' + l.tag + '</span>' +
+      '<h3>' + l.name + '</h3><div class="desc">' + l.desc + '</div>';
+    d.onclick = function () {
+      cur = l.id;
+      try { localStorage.setItem(KEY, cur); } catch (e) {}
+      [].forEach.call(grid.children, function (c) {
+        c.classList.toggle('on', c.getAttribute('data-line') === cur);
+      });
+    };
+    grid.appendChild(d);
+  });
+
+  function probe(line) {
+    return new Promise(function (resolve) {
+      var url = MAP[line].prefix + PROBE + '?t=' + Date.now();
+      var t0 = performance.now();
+      var done = false;
+      var timer = setTimeout(function () { if (!done) { done = true; resolve(null); } }, 9000);
+      fetch(url, { cache: 'no-store' })
+        .then(function (r) { return r.arrayBuffer().then(function (b) { return { ok: r.ok, n: b.byteLength }; }); })
+        .then(function (i) {
+          if (done) return; done = true; clearTimeout(timer);
+          resolve(i.ok && i.n > 0 ? Math.round(performance.now() - t0) : null);
+        })
+        .catch(function () { if (done) return; done = true; clearTimeout(timer); resolve(null); });
+    });
+  }
+
+  var testBtn = document.getElementById('test');
+  testBtn.onclick = function () {
+    testBtn.textContent = '测速中…';
+    Promise.all(LINES.map(function (l) {
+      var el = grid.querySelector('[data-line="' + l.id + '"] .ms');
+      el.textContent = '…';
+      el.className = 'ms';
+      return probe(l.id).then(function (ms) {
+        el.textContent = ms === null ? '失败' : ms + 'ms';
+        el.className = 'ms' + (ms === null ? ' bad' : '');
+        return ms;
+      });
+    })).then(function (all) {
+      testBtn.textContent = '重新测速';
+      var best = null, bestMs = Infinity;
+      all.forEach(function (ms, i) { if (ms !== null && ms < bestMs) { bestMs = ms; best = LINES[i].id; } });
+      if (best) {
+        var el = grid.querySelector('[data-line="' + best + '"]');
+        if (el && !el.classList.contains('on')) el.style.borderColor = '#59d18f';
+      }
+    });
+  };
+
+  function go(href) {
+    try { localStorage.setItem(KEY, cur); } catch (e) {}
+    location.href = href;
+  }
+  document.getElementById('enter').onclick = function (e) { e.preventDefault(); go('./index.html'); };
+  document.getElementById('enterLobby').onclick = function (e) {
+    e.preventDefault();
+    go('./subpage/selSect_to_selRoom.html?QQ=20220420&VER=5.2');
+  };
+
+  setTimeout(function () { testBtn.click(); }, 300);
+})();
+</script>
 </body>
 </html>

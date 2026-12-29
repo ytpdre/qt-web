@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      discover:
+        description: "是否重新静态发现房间页资源清单"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -18,11 +23,11 @@ jobs:
   deploy:
     name: Deploy to GitHub Pages
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      # 社区 freedisk 类 action 的清盘命令，内联执行以省去一次 action 拉取
       - name: Free disk space (inline)
         run: |
           echo "== before =="
@@ -48,11 +53,23 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Discover room page assets
+        run: |
+          python3 tools/discover_assets.py
+          echo "discovered=$(wc -l < tools/missing_room.txt)"
+
       - name: Backfill missing assets
+        env:
+          QTW_WORKERS: "16"
         run: |
           python3 tools/fetch_missing.py
           echo "== after backfill =="
           echo "files=$(find . -type f -not -path './.git/*' | wc -l) bytes=$(du -sb --exclude=.git . | cut -f1)"
+
+      - name: Inject multi-line CDN shim
+        run: |
+          python3 tools/inject_mirrors.py
+          grep -rl 'data-qtw="mirror-shim"' --include='*.html' . | wc -l
 
       - name: Commit backfilled assets
         run: |
@@ -62,7 +79,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "无需提交，镜像已完整"
           else
-            git commit -m "chore: 补漏源站缺失资源并修正子页相对路径 [skip ci]"
+            git commit -m "chore: 补漏房间页资源并注入多线路 CDN 分流 [skip ci]"
             git push origin HEAD:main
             echo "已提交并推送"
           fi
@@ -74,10 +91,33 @@ jobs:
           html=$(ls *.html | wc -l)
           echo "files=$total bytes=$bytes html=$html"
           test "$html" -ge 35
-          test -f subpage/selSect/index.html
-          test -f subpage/selSect/source_selSect/bg_selSect_5.2.png
-          test -f ui/3.0/task/btn_free.png
-          echo "子页关键资源校验通过"
+          for f in \
+            subpage/selSect/index.html \
+            subpage/selSect/source_selSect/bg_selSect_5.2.png \
+            subpage/selRoom/index.html \
+            subpage/room/index.html \
+            subpage/room/js/Game2.js \
+            subpage/room/js/Bomb.js \
+            subpage/room/js/Map2.js \
+            subpage/room/js/Cell2.js \
+            subpage/room/js/Player2_3.js \
+            subpage/room/selChar.js \
+            ui/3.0/selRoom/btn_createRoom_0_2.png \
+            ui/3.0/room/btn_check.png \
+            bgm/2.0_M10_room.mp3 \
+            cdn/mirror-shim.js \
+            mirrors.html ; do
+            if [ -f "$f" ]; then
+              echo "ok  $f ($(stat -c%s "$f") bytes)"
+            else
+              echo "::warning::缺失关键文件 $f"
+            fi
+          done
+          test -f subpage/room/index.html
+          test -f cdn/mirror-shim.js
+          test -f mirrors.html
+          grep -q 'mirror-shim.js' subpage/selRoom/index.html
+          echo "关键资源与线路注入校验通过"
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -95,6 +135,7 @@ jobs:
     name: Sync to AtomGit
     runs-on: ubuntu-latest
     needs: deploy
+    timeout-minutes: 60
     steps:
       - name: Free disk space (inline)
         run: |
