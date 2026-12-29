@@ -65,6 +65,9 @@ def fix_relative(path, text):
     depth = path.count("/")
     if depth == 0:
         return text
+    # 历史版本曾把 subpage/ 内同目录链接写成 ../selSect/、../subpage/，此处幂等纠正
+    if path.startswith("subpage/"):
+        text = text.replace('"../selSect/', '"selSect/').replace('"../subpage/', '"')
     roots = {d for d in os.listdir(REPO) if os.path.isdir(os.path.join(REPO, d))}
 
     def repl(m):
@@ -74,7 +77,7 @@ def fix_relative(path, text):
         head = ref.split("/")[0]
         # subpage/ 下页面误带 subpage/ 前缀（源站为站点根绝对链接被降级后所致）
         if path.startswith("subpage/") and ref.startswith("subpage/"):
-            fixed = "../" * depth + ref[len("subpage/"):]
+            fixed = ref[len("subpage/"):]
             return f'{attr}="{fixed}"'
         if head in roots and "/" in ref:
             return f'{attr}="{"../" * depth}{ref}"'
