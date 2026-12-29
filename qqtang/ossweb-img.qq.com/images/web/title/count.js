@@ -1,0 +1,2 @@
+document.writeln("<iframe width='0' height='0' src='http://ossweb-img.qq.com/images/web/title/ping.htm'></iframe>");
+document.writeln("<script language=\"javascript\" src=\"http://csa.qq.com:8000/js/embedded_js.js\"></script>");
