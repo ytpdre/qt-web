@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script src="../../cdn/mirror-shim.js" data-qtw="mirror-shim"></script>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="shortcut icon" href="../../ico/Client.png">
+	<title>游戏</title>
+	<link rel="stylesheet" type="text/css" href="../selRoom/topBar.css">
+</head>
+
+<style type="text/css">
+body{
+	margin: 0 auto;
+	padding: 0 auto;
+	/*【光标】鼠标指针*/
+	cursor: url(../../cursor/arror_0.png),url(../../cursor/arror_0.gif),auto;
+	/*cursor: url(cursor/arror_0.gif),pointer;*/
+	/*cursor: url(cursor/arror_0.gif),auto;*/
+	animation: cursor 0.6s linear infinite;	
+}
+/*【光标】鼠标指针（动画）8帧（100/8=12.5）*/
+@keyframes cursor{
+    0% { 
+        cursor: url(../../cursor/arror_0_0.png), auto;
+    }
+    12.5% { 
+        cursor: url(../../cursor/arror_0_1.png), auto;
+    }
+    25% { 
+        cursor: url(../../cursor/arror_0_2.png), auto;
+    }
+    37.5% { 
+        cursor: url(../../cursor/arror_0_3.png), auto;
+    }
+    50% { 
+        cursor: url(../../cursor/arror_0_4.png), auto;
+    }
+    62.5% { 
+        cursor: url(../../cursor/arror_0_5.png), auto;
+    }
+    75% { 
+        cursor: url(../../cursor/arror_0_6.png), auto;
+    }
+    87.5% { 
+        cursor: url(../../cursor/arror_0_7.png), auto;
+    }
+    100% { 
+        cursor: url(../../cursor/arror_0_8.png), auto;
+    }
+}
+#bg{
+	position:absolute; 
+	top:0%;
+	right:0%;
+	width: 25%;
+	height: 100%;	
+}
+#gameTop{position:absolute; top:0%;left:0%;width: 77.875%;height: 4.5%;}
+#gameLeft{position:absolute; top:0%;left:0%;width: 1.25%;height: 90.66%;}
+#gameLeft2{position:absolute; top:4.5%;left:1.25%;width: 73.8%;height: 87%;}
+#dlg_statusBar{position:absolute; bottom:0%;left:0%;width: 69.5%;height: 9.833%;z-index:999;}
+#dlg_statusBar2{position:absolute; bottom:0%;left:69.5%;width: 8.8%;height: 9.8%;z-index:999;}
+
+/*手机弹窗横屏要求*/
+/*动画效果：闪烁*/
+@keyframes fade {
+    from {        
+    opacity: 0.01;    
+    }
+    20% {        
+    opacity: 1.0;    
+    }
+    80% {        
+    opacity: 1.0;    
+    }
+    to {        
+    opacity: 0.01;    
+    }
+}
+@-webkit-keyframes fade {    
+    from {        
+    opacity: 0.01;    
+    }
+    20% {        
+    opacity: 1.0;    
+    }
+    80% {        
+    opacity: 1.0;    
+    }
+    to {        
+    opacity: 0.01;    
+    }
+}
+#hengping{
+	width: 60%;
+	height: 30%;
+	position:absolute; 
+	top:20%;
+	left:20%;
+	display: none;
+	animation: fade 4000ms infinite;    
+    -webkit-animation: fade 4000ms infinite;
+    z-index: 999;
+}
+#hengping_guanbi{
+	width: 16%;
+	height: 9.6%;
+	position:absolute; 
+	bottom: 4.4%;
+	left:40%;
+	animation: fade 4000ms infinite;    
+    -webkit-animation: fade 4000ms infinite;
+}
+/*————————————————*/
+/*识别手机横竖屏*/
+@media screen and (orientation: portrait) {
+/*竖屏 css*/
+	#hengping{
+		display: block;
+	}
+}
+@media screen and (orientation: landscape) {
+/*横屏 css*/
+}
+/*————————————————*/
+/* 禁止选中文字 */
+*{
+    moz-user-select: -moz-none;
+    -moz-user-select: none;
+    -o-user-select:none;
+    -khtml-user-select:none;
+    -webkit-user-select:none;
+    -ms-user-select:none;
+    user-select:none;
+}
+
+/*【布局】固定窗口*/
+/*【按钮】返回*/
+#btn_leavegame{
+	position: absolute;
+	top: 88.8%;
+	left: 92.2%;
+	width: 6.5%;
+	height: 8%;
+	cursor: url(../../cursor/dianji_0.png), auto;
+}
+#btn_saveReplay{position: absolute;top: 88.8%;left: 80%;width: 11.25%;height: 7.5%;cursor: url(../../cursor/dianji_0.png), auto;}
+#btn_cancelSaveReplay{position: absolute;top: 88.8%;left: 80%;width: 11.25%;height: 7.5%;cursor: url(../../cursor/dianji_0.png), auto;display:none;}
+#btn_saveReplay_pve{position: absolute;top: 91%;left: 80%;width: 11.25%;height: 7.5%;cursor: url(../../cursor/dianji_0.png), auto;display:none;z-index:999;}
+#btn_cancelSaveReplay_pve{position: absolute;top: 91%;left: 80%;width: 11.25%;height: 7.5%;cursor: url(../../cursor/dianji_0.png), auto;display:none;z-index:999;}
+#map_game{position: absolute;top: -0.6%;left: 1.2%;width: 75.2%;height: 90.7%;}
+#map_icon{position: absolute;top: 2.7%;left: 86.5%;width: 1.75%;height: 3%;}
+#map_name{position: absolute;top: 3%;left: 88.5%;width: 12%;height: 2%;filter:brightness(10%) drop-shadow(0.8px 0.8px #fff) invert(1);}
+/*【右侧界面】人物信息*/
+#game_iName_text{position:fixed;top: 19%;left: 93%;width:1.3%;height:1.8%;filter:brightness(0%) drop-shadow(1px 1px #fff) invert(1);}
+#game_iLevel_text{position:fixed;top: 22.5%;left: 93%;width:1.3%;height:1.8%;filter:brightness(0%) drop-shadow(1px 1px #fff) invert(1);}
+#player1_levelUp{position: fixed;top: 21.8%;left: 89%;width: 1.6%;height: 1%;}
+#player1_levelDown{position: fixed;top: 23%;left: 89%;width: 1.6%;height: 1.5%;}
+#role_overflow{position: absolute;top: 18%;left: 83.8%;width: 4.6%;height: 7.4%;overflow:hidden;}
+#role{position: relative;top: -15%;left: 0%;width: 100%;height: 132%;}
+#openInfo1{position: absolute;top: 17.8%;left: 83%;width: 16.5%;height: 8%;color:transparent;}
+#openInfo2{position: absolute;top: 26.3%;left: 83%;width: 16.5%;height: 8%;color:transparent;}
+#openInfo3{position: absolute;top: 34.8%;left: 83%;width: 16.5%;height: 8%;color:transparent;}
+#openInfo4{position: absolute;top: 43.3%;left: 83%;width: 16.5%;height: 8%;color:transparent;}
+#openInfo5{position: absolute;top: 51.8%;left: 83%;width: 16.5%;height: 8%;color:transparent;}
+#openInfo6{position: absolute;top: 60.3%;left: 83%;width: 16.5%;height: 8%;color:transparent;}
+#openInfo7{position: absolute;top: 68.8%;left: 83%;width: 16.5%;height: 8%;color:transparent;}
+#openInfo8{position: absolute;top: 77.3%;left: 83%;width: 16.5%;height: 8%;color:transparent;}
+/*【时间】计时器*/
+#fen{position:absolute;top:0%;left:0%;width:2%;height:1%;color:transparent;}
+#miao{position:absolute;top:0%;left:2%;width:2%;height:1%;color:transparent;}
+#T1{position:absolute;top:9.5%;left:82.28%;width:3.38%;height:6%;}
+#T2{position:absolute;top:9.5%;left:85.66%;width:3.38%;height:6%;}
+#Time{position:absolute;top:9.3%;left:89.04%;width:3.38%;height:6%;}
+#T3{position:absolute;top:9.5%;left:92.42%;width:3.38%;height:6%;}
+#T4{position:absolute;top:9.5%;left:95.80%;width:3.38%;height:6%;}
+/*透明黑背景*/
+#bg_opacity{
+	position: absolute;
+	top: 0%;
+	left: 0%;
+	width: 100%;
+	height: 100%;
+	background: #000;
+	opacity: 0.3;
+	display: none;
+	z-index: 999;
+}
+#bg_black{position:absolute;top:0;left:0;width:100%;height:100%;background:#000;display: none;}
+/*【探险模式】*/
+#role_pve{position: absolute;top: 15%;left: 0.3%;width: 6.6%;height: 8.8%;}
+#pve_blood_dlg{position: absolute;top: 21.8%;left: 0%;width: 12.6%;height: 6.6%;}
+#pve_blood_num{position: absolute;top: 22.5%;left: 1.1%;width: 2.2%;height: 1.6%;}
+#pve_blood_bar{position: absolute;top: 24.3%;left: 0%;width: 11.4%;height: 1%;background:#82e701;}
+#pve_func{position: absolute;bottom: 0%;right: 0%;width: 22%;height: 10.6%;}
+#game_iName_text_pve{position:fixed;top: 26.8%;left: 2.8%;width:1.3%;height:1.8%;filter:brightness(0%) drop-shadow(1px 1px #fff) invert(1);z-index:999;}
+#map_game_PVE_overflow{position: absolute;top: 0%;left: 0%;width: 100%;height: 98.2%;display:none;
+    overflow-x:scroll;overflow-y:scroll;overflow-x:hidden;overflow-y:hidden;}
+#map_game_PVE_overflow::-webkit-scrollbar {
+    width: 0px;height: 0px;margin-right: -5%;}
+#map_game_PVE{position: relative;top: -1.8%;left: 0%;width: 202.5%;height: 126.66%;}/*宽除以8；高除以6*/
+/* 【点击进入下一关】 */
+/*动画效果：渐入+移动*/
+@keyframes fade_pass {from{opacity:0;}75%{opacity:1;}to{opacity:0.8;}}
+@-webkit-keyframes fade_pass {from{opacity:0;}75%{opacity:1;}to{opacity:0.8;}}
+#pass_tip{position: absolute;top: 28.5%;width: 15%;height: 10%;animation:fade_pass 4000ms infinite;-webkit-animation:fade_pass 4000ms infinite;cursor:url(../../cursor/dianji_0.png), auto;}
+#pass_btn{position: absolute;top: 31.5%;left: 196.2%;width: 5%;height: 6.9%;cursor:url(../../cursor/dianji_0.png), auto;}
+</style>
+
+<body style="overflow-x: hidden;overflow-y: hidden;" oncontextmenu='return false' ondragstart='return false' onselectstart ='return false' onselect='document.selection.empty()' oncopy='document.selection.empty()' onbeforecopy='return false' onmouseup='document.selection.empty()'>
+	<noscript><iframe src=*></iframe></noscript> 
+	<script type="text/javascript">
+		window.onkeydown = window.onkeyup = window.onkeypress = function (event) {
+		    // 禁用F12
+		    if (event.keyCode == 123) {
+			     event.preventDefault(); 
+			     window.event.returnValue = false;
+		    }
+		    var threshold = 160; 
+		    var check = setInterval(function() {
+		       if (window.outerWidth - window.innerWidth > threshold || window.outerHeight - window.innerHeight > threshold) {
+ 		           alert("禁用F12功能！请关闭F12模式！\n推荐使用电脑谷歌浏览器F11全屏观看");
+ 		           window.location.reload();
+ 		       }
+ 		    }, 1000);
+		    if (event.keyCode == 116) {
+			     event.preventDefault(); 
+			     window.event.returnValue = false;
+		    }
+		    if (event.keyCode == 17) {
+			    alert("★☆幻影☆★\n哔哩哔哩：怀念QQ堂");
+		    }
+		    // 快捷键：F6——个人资料
+		    if (event.keyCode == 117){
+		    	// alert("F2");
+		    	event.preventDefault(); 
+			    window.event.returnValue = false;
+			    sound2.play();
+        		info.style.display = "block";
+        		bg_opacity.style.display = "block";
+		    }
+		    // 	当个人资料打开时，按下回车键（键值13）关闭窗口
+    		if (info.style.display == "block" && event.keyCode == 13){
+		    	event.preventDefault(); 
+			    window.event.returnValue = false;
+			    sound3.play();
+        		info.style.display="none";
+        		bg_opacity.style.display="none";
+    		}
+    		// 【键盘移动】左=37；上=38；右=39；下=40
+    // 		if (map_game_PVE.style.left!=6.7 && event.keyCode == 37){
+    //             event.preventDefault(); 
+			 //   window.event.returnValue = false;
+    //             // map_game_PVE.style = "position: relative;top: -3.3%;left: 0%;width: 210%;height: 280%;";
+                
+    //             // var left2 ="3.3%";
+    //             // var left2+=5;
+    //             // map_game_PVE.style.left = ;
+    //             // alert(left2);
+    //             // alert(map_game_PVE.style.left);
+    //         }
+		}
+		document.oncontextmenu = function(event) {
+	        if (window.event) {
+	            event = window.event;
+	        }
+	        try {
+	            var the = event.srcElement;
+	            if (!((the.tagName == "INPUT" && the.type.toLowerCase() == "text") || the.tagName == "TEXTAREA")) {
+	                return false;
+	            }
+	            return true;
+	        } catch (e) {
+	            return false;
+	        }
+	    }
+	</script>
+
+<!-- 【游戏】程序 -->
+	<!-- 主图：右侧+上+左+下+中 -->
+	<img id="bg" src="../../ui/3.0/bg/bg_game.png"/>
+	<img id="gameTop" src="../../ui/3.0/game/gameTop.png"/>
+	<img id="gameLeft" src="../../ui/3.0/game/gameLeft.png"/>
+	<img id="gameLeft2" src="../../ui/3.0/game/bg_game.png"/>
+	<img id="dlg_statusBar" src="../../ui/3.0/game/dlg_statusBar.png"/>
+	<img id="dlg_statusBar2" src="../../ui/3.0/game/dlg_statusBar2.png"/>
+	<!-- 【音效】 -->
+	<audio id="sound1">
+		<source src="../../bgm/sound/X01.mp3" type="audio/mp3">
+	</audio>
+	<audio id="sound2">
+		<source src="../../bgm/sound/X02.mp3" type="audio/mp3">
+	</audio>
+	<audio id="sound3">
+		<source src="../../bgm/sound/X03.mp3" type="audio/mp3">
+	</audio>
+	<!-- 背景音乐bgm（不同地图不同曲） -->
+	<!--<audio preload="true" autoplay="true" loop="true" id="bgm">-->
+	<!--	<source id="music" src="../../bgm/game/snow.mp3" type="audio/mp3"></source>-->
+	<!--</audio>-->
+	<!--<audio preload="true" autoplay="true" loop="true" id="bgm" src="../../bgm/game/snow.mp3" ></audio>-->
+	<audio preload="true" autoplay="true" loop="true" id="bgm" src="" ></audio>
+
+	<!-- 手机弹窗横屏要求 -->
+	<div id="hengping">
+		<!-- <text style="font-size: 40px;">为了更好的体验<br>请使用横屏观看<br>或电脑全屏操作</text> -->
+		<img id="hengping_img" src="../../source/hengping5.png" style="width: 100%;height: 100%">
+		<!-- 弹窗框-按钮关闭 -->
+		<img id="hengping_guanbi" src="../../source/3.0/common/btn_close_0_3.png">
+	</div>
+	<!-- 【开场特效】readyGo！ -->
+	<audio id="sound_readyGo">
+		<source src="../../bgm/sound/readyGo.mp3" type="audio/mp3">
+	</audio>
+	<div id="readyGo">
+		<img id="ready" src="../../ui/3.0/game/readyGo/magic0135_0.png">
+		<img id="go" src="../../ui/3.0/game/readyGo/magic0136_0.png">
+		<img id="magic_readyGo1" src="../../ui/3.0/game/readyGo/magic0137_0.png">
+		<img id="magic_readyGo2" src="../../ui/3.0/game/readyGo/magic0137_0.png">
+	</div>
+<style type="text/css">
+/* readyGo(fade动画效果) */
+@keyframes fade_ready {from{display:block;opacity:1;left:-48.25%;}25%{left:21.5%;}30%{opacity:1;left:16.5%;}to{opacity:0;display:none;}}
+@-webkit-keyframes fade_ready {from{display:block;opacity:1;left:0%;}25%{left:21.5%;}30%{opacity:1;left:16.5%;}to{opacity:0;display:none;}}
+@keyframes fade_go {from{display:block;opacity:1;left:-31%;}50%{opacity:1;left:-31%;}75%{left:32.5%;}80%{opacity:1;left:27.5%;}99%{opacity:1;}to{opacity:0;display:none;}}
+@-webkit-keyframes fade_go {from{display:block;opacity:1;left:0%;}50%{opacity:1;left:0%;}75%{left:32.5%;}80%{opacity:1;left:27.5%;}99%{opacity:1;}to{opacity:0;display:none;}}
+@keyframes fade_magic_readyGo1 {from{display:block;opacity:0.8;left:-33%;}25%{opacity:0.8;}50%{opacity:0;left:100%;}to{opacity:0;left:100%;display:none;}}
+@-webkit-keyframes fade_magic_readyGo1 {from{display:block;opacity:0.8;left:-33%;}25%{opacity:0.8;}50%{opacity:0;left:100%;}to{opacity:0;left:100%;display:none;}}
+@keyframes fade_magic_readyGo2 {from{display:block;opacity:0.8;left:-33%;}50%{opacity:0.8;left:-33%;}75%{opacity:0.8;}to{opacity:0;left:100%;display:none;}}
+@-webkit-keyframes fade_magic_readyGo2 {from{display:block;opacity:0.8;left:-33%;}50%{opacity:0.8;left:-33%;}75%{opacity:0.8;}to{opacity:0;left:100%;display:none;}}
+/*#readyGo{z-index: 999;background: red;}*/
+#ready{position: absolute;top: 37.5%;left: 16.5%;width: 48.25%;height: 17.166%;z-index: 999;display: none;}
+#go{position: absolute;top: 36.5%;left: 27.5%;width: 31%;height: 18.166%;z-index: 999;display: none;}
+#magic_readyGo1{position: absolute;top:37%;left:62%;opacity:0.6;width: 33%;height: 20.166%;z-index: 999;display: none;}
+#magic_readyGo2{position: absolute;top:37%;left:62%;opacity:0.6;width: 33%;height: 20.166%;z-index: 999;display: none;}
+</style>
+
+
+<!-- 【布局】固定窗口 -->
+    <!--【探险模式】黑底屏幕-->
+    <div id="bg_black"></div>
+    <!-- 【按钮】返回 -->
+	<img id="btn_leavegame" src="../../ui/3.0/common/btn_leavegame_0_3.png">
+    <!-- 【按钮】保存录像+取消保存 -->
+	<img id="btn_saveReplay" src="../../ui/3.0/game/btn_saveReplay_0_3.png">
+	<img id="btn_cancelSaveReplay" src="../../ui/3.0/game/btn_cancelSaveReplay_0_3.png">
+	<img id="btn_saveReplay_pve" src="../../ui/3.0/game/btn_saveReplay_0_3.png">
+	<img id="btn_cancelSaveReplay_pve" src="../../ui/3.0/game/btn_cancelSaveReplay_0_3.png">
+	<!--【游戏地图】主界面-->
+	<!--<img id="map_game" src="../../ui/3.0/map/map_game/snow24_6_0.png">-->
+	<img id="map_game" src="../../ui/3.0/TEXT/null.png">
+	<img id="map_icon" src="../../ui/3.0/TEXT/null.png">
+	<img id="map_name" src="../../ui/3.0/TEXT/null.png">
+	<div id="map_game_PVE_overflow">
+	   <img id="map_game_PVE" src="">
+	   <img id="pass_tip" src="../../ui/3.0/game/pass_tip_R.png">
+	   <img id="pass_btn" src="../../ui/3.0/TEXT/null.png">
+	</div>
+
+
+<!-- 【时间】计时器 -->
+    <div id="fen">3</div>
+    <div id="miao">00</div>
+    <img id="T1" src="../../ui/3.0/common/number3/0.png">
+    <img id="T2" src="../../ui/3.0/common/number3/3.png">
+    <img id="Time" src="../../ui/3.0/common/number3/：.png">
+    <img id="T3" src="../../ui/3.0/common/number3/0.png">
+    <img id="T4" src="../../ui/3.0/common/number3/0.png">
+
+<!-- 【右侧界面】人物信息 -->
+    <!--【竞技模式】-->
+    <div id="game_iName"></div>
+	<div id="game_iName_info" style="color:transparent">怀念QQ堂</div>
+	<div id="game_iLevel"></div>
+	<div id="game_iLevel_info" style="color:transparent">QQ堂平民</div>
+	<div id="player1_level"> 
+        <!--图标上叶--><img id="player1_levelUp" src="../../ui/3.0/level/tie/t01_0_0.png"> 
+        <!--图标下叶--><img id="player1_levelDown" src="../../ui/3.0/level/medal/001_0_0.png"> 
+    </div>
+    <div id="role_overflow">
+        <img id="role" src="../../ui/player/n02_c1_down1.png">
+    </div>
+    <!--点击右键打开个人资料区域-->
+    <div id="openInfo1">O</div>
+    <div id="openInfo2">X</div>
+    <div id="openInfo3">X</div>
+    <div id="openInfo4">X</div>
+    <div id="openInfo5">X</div>
+    <div id="openInfo6">X</div>
+    <div id="openInfo7">X</div>
+    <div id="openInfo8">X</div>
+    
+    <!--【探险模式】-->
+    <img id="role_pve" src="../../ui/3.0/room/char/icon_boy_0_0.png">    
+    <img id="pve_blood_dlg" src="../../ui/3.0/game/mask_player.png">    
+    <img id="pve_blood_num" src="../../ui/3.0/game/pve/blood_num_400.png">    
+    <div id="pve_blood_bar"></div>   
+    <img id="pve_func" src="../../ui/3.0/game/dlg_pveFunc.png">    
+    
+    <!-- 个人资料 -->
+    <!-- 透明黑背景 -->
+	<div id="bg_opacity"></div>
+	<div id="info">
+		<img id="info_bg" src="../../ui/3.0/guideBar/player/dlg_playerInfo.png">
+		<img id="info_cross" src="../../ui/3.0/common/btn_cross_0_3.png">
+		<!-- 【按钮】查看、加为好友、密聊、追踪 -->
+		<!--<img id="btn_lookup" src="../../ui/3.0/guideBar/player/btn_lookup_0_3.png">-->
+		<!--<img id="btn_lookup2" src="../../ui/3.0/guideBar/player/btn_lookup_0_3.png">-->
+		<!-- 空白则按钮不可点击 -->
+		<img id="btn_lookup" src="../../ui/3.0/guideBar/player/btn_lookup_0_1.png">
+		<img id="btn_lookup2" src="../../ui/3.0/guideBar/player/btn_lookup_0_1.png">
+		<img id="btn_addFriend" src="../../ui/3.0/guideBar/player/btn_addFriend_0_1.png">
+		<img id="btn_privateChat" src="../../ui/3.0/guideBar/player/btn_privateChat_0_1.png">
+		<img id="btn_trace" src="../../ui/3.0/guideBar/player/btn_trace_0_1.png">
+		<!-- 【面板】探险资历、模式等级 -->
+		<img id="dlg_pveInfo" src="../../ui/3.0/guideBar/player/dlg_pveInfo_0_0.png">
+		<img id="dlg_modeInfo" src="../../ui/3.0/guideBar/player/dlg_modeInfo_0_0.png">
+		<!-- 【tab选项卡】竞技资历、探险资历、模式等级 -->
+		<img id="tab_pvpInfo" src="../../ui/3.0/guideBar/player/tab_pvpInfo_0_1.png">
+		<img id="tab_pveInfo" src="../../ui/3.0/guideBar/player/tab_pveInfo_0_0.png">
+		<img id="tab_modeInfo" src="../../ui/3.0/guideBar/player/tab_modeInfo_0_0.png">	
+		<!-- QQ秀 -->
+		<img id="avt_boy" src="../../ui/avt_boy.gif">
+		<!-- 装备秀：人物下方小黑点+角色 -->
+		<div id="avt_player">
+		    <img id="avt_dot" src="../Room/img/misc131_stand_0.png">
+		    <img id="avt_char" src="../../ui/player/n02_c1_down1.png">
+		</div>
+		
+		<!-- 文字排列：个人资料i：iQQ/iName/iSexIcon/iSex/iState/ -->
+		<div id="iQQ"></div>
+		<div id="iName"></div>
+		<div id="iSexIcon"></div>
+		<div id="iSex"></div>
+		<div id="iState"></div>
+		<div id="iQQ_info">20220420</div>
+		<div id="iName_info">怀念QQ堂</div>
+		<img id="iSexIcon_info" src="../../ui/3.0/guideBar/sex/boy.png" style="top: 24.5%;left: 35%;position:fixed;width: 1.8%;height:2.8%">
+		<div id="iSex_info">男生</div>
+		<div id="iState_info">在线</div>
+		<div id="iStateSER_info">【频道】自由（东部电信）</div>
+		<div id="iStatePD_info">【小区】</div>
+		<div id="iStatePD_name_info"></div>
+	</div>
+
+    
+    
+<!-- 地址栏参数传递给前端div -->
+<div class="request">
+	<div id="request_QQ"></div>
+	<div id="request_VER"></div>
+	<div id="request_SER"></div>
+	<div id="request_PD"></div>
+	<div id="request_ROOM"></div>
+	<!--<div id="ROOM_random"></div>-->
+	<div id="request_MODE"></div>
+	<div id="role_info_char"></div>
+	<div id="role_info_color"></div>
+	<div id="map_info_img"></div>
+	<!--<div id="map_info_icon"></div>-->
+	<!--<div id="map_info_name"></div>-->
+</div>
+<style>
+/* 地址栏参数传递给前端div */
+.request{position:absolute;top:0;left:0;width:20%;
+/*background:red;opacity:0.6;*/
+display: none;
+}
+</style>
+
+
+<!-- 【交互效果】 -->
+<script type="text/javascript">
+	window.onload = function(){	
+	//  传参
+		var request={
+			QueryString : function(val){
+				var uri = window.location.search;
+				var re = new RegExp("" +val+ "=([^\&\?]*)", "ig");
+				return ((uri.match(re))?(uri.match(re)[0].substr(val.length+1)):null); 
+			}
+		}
+		//  地址栏参数传递给前端div
+		// 中文防乱码
+		// alert(decodeURIComponent(VER));
+		var QQ = request.QueryString("QQ");
+		var request_QQ = document.getElementById('request_QQ');
+		request_QQ.innerHTML = request.QueryString("QQ");
+		var VER = request.QueryString("VER");
+		var request_VER = document.getElementById('request_VER');
+		request_VER.innerHTML = request.QueryString("VER");
+		var SER = request.QueryString("SER");
+		var request_SER = document.getElementById('request_SER');
+		request_SER.innerHTML = request.QueryString("SER");
+		var PD = request.QueryString("PD");
+		var request_PD = document.getElementById('request_PD');
+		request_PD.innerHTML = request.QueryString("PD");
+		var ROOM = request.QueryString("ROOM");
+		var request_ROOM = document.getElementById('request_ROOM');
+		request_ROOM.innerHTML = request.QueryString("ROOM");
+		var MODE = request.QueryString("MODE");
+		var request_MODE = document.getElementById('request_MODE');
+		request_MODE.innerHTML = request.QueryString("MODE");
+		var char = request.QueryString("char");
+		var role_info_char = document.getElementById('role_info_char');
+		role_info_char.innerHTML = request.QueryString("char");
+		var color = request.QueryString("color");
+		var role_info_color = document.getElementById('role_info_color');
+		role_info_color.innerHTML = request.QueryString("color");
+        //  角色+颜色+个人资料装备秀
+		role.src = "../../ui/player/"+role_info_char.innerHTML+"_"+role_info_color.innerHTML+"_down1.png";
+		avt_char.src = "../../ui/player/"+role_info_char.innerHTML+"_c1_down1.png";
+		
+		var mapImg = request.QueryString("mapImg");
+		var map_info_img = document.getElementById('map_info_img');
+		map_info_img.innerHTML = request.QueryString("mapImg");
+// 		var mapIcon = request.QueryString("mapIcon");
+// 		var map_info_icon = document.getElementById('map_info_icon');
+// 		map_info_icon.innerHTML = request.QueryString("mapIcon");
+// 		var mapName = request.QueryString("mapName");
+// 		var map_info_name = document.getElementById('map_info_name');
+// 		map_info_name.innerHTML = request.QueryString("mapName");
+		
+		
+
+// 【判断执行】显示布局
+		// 背景图
+		var bg = document.getElementById('bg');
+		// 背景音乐bgm
+		setInterval("toggleSound()",1000);
+		// 手机横屏：图片、关闭
+		var hengping = document.getElementById('hengping');
+		var hengping_img = document.getElementById('hengping_img');
+		var hengping_guanbi = document.getElementById('hengping_guanbi');
+
+// 【手机横屏-关闭按钮】第4版（3.0-5.0）		
+		// 鼠标经过+移出
+		hengping_guanbi.onmouseover = function(){
+			hengping_guanbi.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+			// if (VER=="1.6") {
+			// 	hengping_guanbi.src = '../../source/1.1/msgBox/btn_close_1.png';
+			// }
+			// if (VER=="5.2") {
+				hengping_guanbi.src = '../../source/3.0/common/btn_close_0_2.png';
+			// }
+		}
+		hengping_guanbi.onmouseout = function(){
+			hengping_guanbi.style.cursor = 'url(../../cursor/arror_0.png),auto';		
+			hengping_guanbi.src = '../../source/3.0/common/btn_close_0_3.png';		
+		}
+		// 鼠标按下+释放
+		hengping_guanbi.onmousedown = function(){
+			hengping_guanbi.style.cursor = 'url(../../cursor/dianji_1.png),auto';
+			hengping_guanbi.src = '../../source/3.0/common/btn_close_0_0.png';
+		}
+		hengping_guanbi.onmouseup = function(){
+			hengping_guanbi.style.cursor = 'url(../../cursor/arror_0.png),auto';	
+			hengping_guanbi.src = '../../source/3.0/common/btn_close_0_2.png';
+			// 点击“关闭”按钮去除：横屏要求窗口
+			hengping.style.display = 'none';
+		}
+		
+// 【布局】固定窗口
+		// 【按钮】返回
+		btn_leavegame.onmouseover = function(){
+			btn_leavegame.src = '../../ui/3.0/common/btn_leavegame_0_2.png';}
+		btn_leavegame.onmouseout = function() {
+			btn_leavegame.src = '../../ui/3.0/common/btn_leavegame_0_3.png';}
+		btn_leavegame.onmousedown = function(){
+			btn_leavegame.style.cursor = 'url(../../cursor/dianji_1.png),auto';
+			btn_leavegame.src = '../../ui/3.0/common/btn_leavegame_0_0.png';}
+		btn_leavegame.onmouseup = function(){
+		          sound3.play();
+			btn_leavegame.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+			btn_leavegame.src = '../../ui/3.0/common/btn_leavegame_0_2.png';
+			// 返回上一层
+			setInterval("window.history.go(-2)",500);
+			// 返回子窗口打开音乐
+	        setInterval("openIFrameBgm()",500);
+		}
+		// 【按钮】保存录像+取消保存
+        btn_saveReplay.onmouseover = function(){
+			btn_saveReplay.src = '../../ui/3.0/game/btn_saveReplay_0_2.png';}
+		btn_saveReplay.onmouseout = function() {
+			btn_saveReplay.src = '../../ui/3.0/game/btn_saveReplay_0_3.png';}
+		btn_saveReplay.onmousedown = function(){
+			btn_saveReplay.style.cursor = 'url(../../cursor/dianji_1.png),auto';
+			btn_saveReplay.src = '../../ui/3.0/game/btn_saveReplay_0_0.png';}
+		btn_saveReplay.onmouseup = function(){
+		    sound2.play();
+			btn_saveReplay.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+			btn_saveReplay.style = 'display:none';
+			btn_cancelSaveReplay.style = 'display:block';
+		}
+        btn_cancelSaveReplay.onmouseover = function(){
+			btn_cancelSaveReplay.src = '../../ui/3.0/game/btn_cancelSaveReplay_0_2.png';}
+		btn_cancelSaveReplay.onmouseout = function() {
+			btn_cancelSaveReplay.src = '../../ui/3.0/game/btn_cancelSaveReplay_0_3.png';}
+		btn_cancelSaveReplay.onmousedown = function(){
+			btn_cancelSaveReplay.style.cursor = 'url(../../cursor/dianji_1.png),auto';
+			btn_cancelSaveReplay.src = '../../ui/3.0/game/btn_cancelSaveReplay_0_0.png';}
+		btn_cancelSaveReplay.onmouseup = function(){
+		    sound2.play();
+			btn_cancelSaveReplay.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+			btn_cancelSaveReplay.style = 'display:none';
+			btn_saveReplay.style = 'display:block';
+		}
+        btn_saveReplay_pve.onmouseover = function(){
+			btn_saveReplay_pve.src = '../../ui/3.0/game/btn_saveReplay_0_2.png';}
+		btn_saveReplay_pve.onmouseout = function() {
+			btn_saveReplay_pve.src = '../../ui/3.0/game/btn_saveReplay_0_3.png';}
+		btn_saveReplay_pve.onmousedown = function(){
+			btn_saveReplay_pve.style.cursor = 'url(../../cursor/dianji_1.png),auto';
+			btn_saveReplay_pve.src = '../../ui/3.0/game/btn_saveReplay_0_0.png';}
+		btn_saveReplay_pve.onmouseup = function(){
+		    sound2.play();
+			btn_saveReplay_pve.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+			btn_saveReplay_pve.style = 'display:none';
+			btn_cancelSaveReplay_pve.style = 'display:block';
+		}
+        btn_cancelSaveReplay_pve.onmouseover = function(){
+			btn_cancelSaveReplay_pve.src = '../../ui/3.0/game/btn_cancelSaveReplay_0_2.png';}
+		btn_cancelSaveReplay_pve.onmouseout = function() {
+			btn_cancelSaveReplay_pve.src = '../../ui/3.0/game/btn_cancelSaveReplay_0_3.png';}
+		btn_cancelSaveReplay_pve.onmousedown = function(){
+			btn_cancelSaveReplay_pve.style.cursor = 'url(../../cursor/dianji_1.png),auto';
+			btn_cancelSaveReplay_pve.src = '../../ui/3.0/game/btn_cancelSaveReplay_0_0.png';}
+		btn_cancelSaveReplay_pve.onmouseup = function(){
+		    sound2.play();
+			btn_cancelSaveReplay_pve.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+			btn_cancelSaveReplay_pve.style = 'display:none';
+			btn_saveReplay_pve.style = 'display:block';
+		}
+	
+// 【时间】计时器
+        var fen = document.getElementById("fen");
+        var miao = document.getElementById("miao");
+        var time = setInterval ( function(){
+            miao.innerHTML --;
+            // 当分秒都为0停止计时
+            if( fen.innerHTML == 0 && miao.innerHTML == 0){
+                clearInterval(time);
+            }
+            // 当秒钟小于0则分钟-1
+            if( miao.innerHTML < 0){
+                fen.innerHTML --;
+                miao.innerHTML = 59;
+            }
+            // 当秒钟小于10则补十位数
+            if( miao.innerHTML >= 0 && miao.innerHTML < 10){
+                miao.innerHTML = "0"+miao.innerHTML;
+            }
+            // 数字图片
+            // T1.src = "../../ui/3.0/common/number3/0.png";
+            // T2.src = "../../ui/3.0/common/number3/"+fen.innerHTML[0]+".png";
+            T3.src = "../../ui/3.0/common/number3/"+miao.innerHTML[0]+".png";
+            T4.src = "../../ui/3.0/common/number3/"+miao.innerHTML[1]+".png";
+            // 当分钟小于10则剩下一位数在第二位
+            if( fen.innerHTML >= 0 && fen.innerHTML < 10){
+                T1.src = "../../ui/3.0/common/number3/0.png";
+                T2.src = "../../ui/3.0/common/number3/"+fen.innerHTML[0]+".png";
+            }else if( fen.innerHTML >= 10){
+                T1.src = "../../ui/3.0/common/number3/"+fen.innerHTML[0]+".png";
+                T2.src = "../../ui/3.0/common/number3/"+fen.innerHTML[1]+".png";
+            }
+        },1000)
+
+
+// 	【游戏地图】主界面（根据房间界面传参的map信息动态调取）
+    	var map_game = document.getElementById('map_game');
+    	var map_icon = document.getElementById('map_icon');
+    	var map_name = document.getElementById('map_name');
+        // var map_game_src = map_game.getAttribute('src');
+    	map_game.src = "../../ui/3.0/map/map_game/"+map_info_img.innerHTML+".png";
+    	map_name.src = "../../ui/3.0/map/"+map_info_img.innerHTML+"_0_name.png";
+        // 【竞技模式】	
+    	if(request_MODE.innerHTML == "pvp"){
+    	    map_game.src = "../../ui/3.0/map/map_game/"+map_info_img.innerHTML+".png";
+    	    map_name.src = "../../ui/3.0/map/"+map_info_img.innerHTML+"_0_name.png";
+    	    // 加载竞技模式的昵称+等级名称
+            appendiName_game();appendiLevel_game();
+            btn_saveReplay.style.display = "block";
+            // btn_cancelSaveReplay.style.display = "block";
+            // 隐藏探险模式的角色图标
+            role_pve.style.display = "none";
+            pve_blood_dlg.style.display = "none";
+            pve_blood_num.style.display = "none";
+            pve_blood_bar.style.display = "none";
+            pve_func.style.display = "none";
+            btn_saveReplay_pve.style.display = "none";
+            btn_cancelSaveReplay_pve.style.display = "none";
+            
+    	}
+    	// 【特殊处理】特殊地图（比武+沙漠=无变身）
+        if(map_info_img.innerHTML=="match01_2X"){
+            map_game.src = "../../ui/3.0/map/map_game/match01_2.png";
+            map_name.src = "../../ui/3.0/map/match01_2_0_name2.png"}
+        if(map_info_img.innerHTML=="match09_8X"){
+            map_game.src = "../../ui/3.0/map/map_game/match09_8.png";
+            map_name.src = "../../ui/3.0/map/match09_8_0_name2.png"}
+        if(map_info_img.innerHTML=="desert11_8X"){
+            map_game.src = "../../ui/3.0/map/map_game/desert11_8.png";
+            map_name.src = "../../ui/3.0/map/desert11_8_0_name2.png"}
+        if(map_info_img.innerHTML=="desert09_8X"){
+            map_game.src = "../../ui/3.0/map/map_game/desert09_8.png";
+            map_name.src = "../../ui/3.0/map/desert09_8_0_name2.png"}
+        // 【竞技模式-道具场】
+        if(request_MODE.innerHTML == "pvp_DJ"){
+            map_game.src = "../../ui/3.0/map/map_game/"+map_info_img.innerHTML+".png";
+            map_name.src = "../../ui/3.0/map/"+map_info_img.innerHTML+"_DJ_name.png";
+            // 加载竞技模式的昵称+等级名称
+            appendiName_game();appendiLevel_game();
+            btn_saveReplay.style.display = "block";
+            // btn_cancelSaveReplay.style.display = "block";
+            // 隐藏探险模式的角色图标
+            role_pve.style.display = "none";
+            pve_blood_dlg.style.display = "none";
+            pve_blood_num.style.display = "none";
+            pve_blood_bar.style.display = "none";
+            pve_func.style.display = "none";
+            btn_saveReplay_pve.style.display = "none";
+            btn_cancelSaveReplay_pve.style.display = "none";
+        }
+        if(request_MODE.innerHTML == "pvp_DJ" && map_info_img.innerHTML=="bun20_8"){
+            map_name.src = "../../ui/3.0/map/bun06_8_0_name.png"}
+        if(request_MODE.innerHTML == "pvp_DJ" && map_info_img.innerHTML=="town11_8"){
+            map_name.src = "../../ui/3.0/map/town11_8_0_name.png"}
+        // 【探险模式】
+        if(request_MODE.innerHTML == "pve"){
+            // 隐藏竞技模式的背景（右+上+左+中）+地图名称+地图图标+角色图标+右键区域
+            bg.style.display = "none";
+            gameTop.style.display = "none";
+            gameLeft.style.display = "none";
+            gameLeft2.style.display = "none";
+            map_icon.style.display = "none";
+            map_name.style.display = "none";
+            role_overflow.style.display = "none";
+            openInfo1.style.display = "none";
+            openInfo2.style.display = "none";
+            openInfo3.style.display = "none";
+            openInfo4.style.display = "none";
+            openInfo5.style.display = "none";
+            openInfo6.style.display = "none";
+            openInfo7.style.display = "none";
+            openInfo8.style.display = "none";
+            btn_saveReplay.style.display = "none";
+            btn_cancelSaveReplay.style.display = "none";
+            map_game.style.display = "none";
+            // 加载探险模式的角色图标+昵称
+            role_pve.style.display = "block";
+            pve_blood_dlg.style.display = "block";
+            pve_blood_num.style.display = "block";
+            pve_blood_bar.style.display = "block";
+            pve_func.style.display = "block";
+            appendiName_game_pve();
+            btn_saveReplay_pve.style.display = "block";
+            map_game_PVE_overflow.style.display = "block";
+            // btn_cancelSaveReplay_pve.style.display = "block";
+            // 修改探险模式的等级图标、时间数字的位置；时间分钟的数值
+            player1_levelUp.style = "left:0%;top:26.4%;z-index:999";
+            player1_levelDown.style = "left:0%;top:27.4%;z-index:999";
+            T1.style = "top:4.5%;left:81.28%;z-index:999";
+            T2.style = "top:4.5%;left:84.66%;z-index:999";
+            Time.style = "top:4.3%;left:88.04%;z-index:999";
+            T3.style = "top:4.5%;left:91.42%;z-index:999";
+            T4.style = "top:4.5%;left:94.80%;z-index:999";
+            fen.innerHTML = 25;
+            T1.src = "../../ui/3.0/common/number3/2.png";
+            T2.src = "../../ui/3.0/common/number3/5.png";
+            bg_black.style.display = "block";
+            btn_leavegame.style = "top:91%;left:92.2%;z-index:999";
+        }
+
+        
+        
+        // 	自动调取img前面字符判断地图类型
+    	var map_img_3 = map_info_img.innerHTML.substring(0,3);
+    	var map_img_4 = map_info_img.innerHTML.substring(0,4);
+    	var map_img_5 = map_info_img.innerHTML.substring(0,5);
+    	var map_img_6 = map_info_img.innerHTML.substring(0,6);
+    	var map_img_7 = map_info_img.innerHTML.substring(0,7);
+    	var map_img_8 = map_info_img.innerHTML.substring(0,8);
+    	var map_img_9 = map_info_img.innerHTML.substring(0,9);
+    	var bgm = document.getElementById('bgm');
+        // 	console.log(map_img_4);
+        // 一般处理（图曲同名）
+    	if( map_img_3 == "bun"){
+    	    bgm.src = "../../bgm/game/"+map_img_3+".mp3";
+    	    map_icon.src = "../../ui/3.0/map/icon/"+map_img_3+"_0.png";}
+    	if( map_img_4 == "tank" || map_img_4 == "bomb" || map_img_4 == "town" || map_img_4 == "mine" || map_img_4 == "snow"){
+    	    bgm.src = "../../bgm/game/"+map_img_4+".mp3";
+    	    map_icon.src = "../../ui/3.0/map/icon/"+map_img_4+"_0.png";}
+    	if( map_img_5 == "water" || map_img_5 == "field"){
+    	    bgm.src = "../../bgm/game/"+map_img_5+".mp3";
+    	    map_icon.src = "../../ui/3.0/map/icon/"+map_img_5+"_0.png";}
+    	if( map_img_6 == "desert"){bgm.src = "../../bgm/game/"+map_img_6+".mp3";map_icon.src = "../../ui/3.0/map/icon/"+map_img_6+"_0.png";}
+    	if( map_img_7 == "machine"){bgm.src = "../../bgm/game/"+map_img_7+".mp3";map_icon.src = "../../ui/3.0/map/icon/"+map_img_7+"_0.png";}
+    	if( map_img_9 == "sculpture"){bgm.src = "../../bgm/game/"+map_img_9+".mp3";map_icon.src = "../../ui/3.0/map/icon/"+map_img_9+"_0.png";}
+        // 	特殊处理（图曲不同名）
+    	if( map_img_8 == "treasure"){bgm.src = "../../bgm/game/sculpture.mp3";map_icon.src = "../../ui/3.0/map/icon/"+map_img_8+"_0.png";}
+    	if( map_img_5 == "match"){bgm.src = "../../bgm/game/M15.mp3";map_icon.src = "../../ui/3.0/map/icon/"+map_img_5+"_0.png";}
+    	if( map_img_3 == "pig"){bgm.src = "../../bgm/game/match.mp3";map_icon.src = "../../ui/3.0/map/icon/"+map_img_3+"_0.png";}
+        // 	特殊处理（推箱子模式不同地图三首曲）
+    	if( map_img_5 == "box01" || map_img_5 == "box04" || map_img_5 == "box05"){
+    	    bgm.src = "../../bgm/game/T1.mp3";map_icon.src = "../../ui/3.0/map/icon/box_0.png";}
+    	if( map_img_5 == "box02" || map_img_5 == "box08" || map_img_5 == "box03"){
+    	    bgm.src = "../../bgm/game/T2.mp3";map_icon.src = "../../ui/3.0/map/icon/box_0.png";}
+    	if( map_img_5 == "box07" || map_img_5 == "box09" || map_img_5 == "box06"){
+    	    bgm.src = "../../bgm/game/T3.mp3";map_icon.src = "../../ui/3.0/map/icon/box_0.png";}
+        // console.log(bgm.src);
+        // 【探险模式】音乐（首关）
+        if( map_img_5 == "pve01" || map_img_5 == "pve07" || map_img_5 == "pve12" || map_img_5 == "pve28"){
+            bgm.src = "../../bgm/game/scene1.mp3";}
+        if( map_img_5 == "pve16"){
+            bgm.src = "../../bgm/game/field.mp3";}
+        if( map_img_5 == "pve23"){
+            bgm.src = "../../bgm/game/T2.mp3";}
+        if( map_img_5 == "pve33"){
+            bgm.src = "../../bgm/game/T3.mp3";}
+        if( map_img_5 == "pve37" || map_img_5 == "pve40" || map_img_5 == "pve43" || map_img_5 == "pve46"){
+            bgm.src = "../../bgm/game/ewn01.mp3";}
+        if( map_img_5 == "pve49"){
+            bgm.src = "../../bgm/game/ewn02.mp3";}
+        // 【探险模式】场景
+        if( map_img_5 != "pve01"){pve00();}
+        // pve01——魔法王国1
+        if( map_img_5 == "pve01"){pve01();}
+        if(map_img_5=="pve02"){pve02();}if(map_img_5=="pve03"){pve03();}if(map_img_5=="pve04"){pve04();}if(map_img_5=="pve05"){pve05();}if(map_img_5=="pve06"){pve06();}
+        // pve07——魔法王国2
+        if( map_img_5 == "pve07"){pve07();}
+        if(map_img_5=="pve08"){pve08();}if(map_img_5=="pve09"){pve09();}if(map_img_5=="pve10"){pve10();}if(map_img_5=="pve11"){pve11();}
+        // pve12——机械王国
+        if( map_img_5 == "pve12"){pve12();}
+        if(map_img_5=="pve13"){pve13();}if(map_img_5=="pve14"){pve14();}if(map_img_5=="pve15"){pve15();}
+        // pve16——黑龙王国
+        if( map_img_5 == "pve16"){pve16();}
+        if(map_img_5=="pve17"){pve17();}if(map_img_5=="pve18"){pve18();}if(map_img_5=="pve19"){pve19();}if(map_img_5=="pve20"){pve20();}if(map_img_5=="pve21"){pve21();}if(map_img_5=="pve22"){pve22();}
+        // pve23——迷之森林
+        if( map_img_5 == "pve23"){pve23();}
+        if(map_img_5=="pve24"){pve24();}if(map_img_5=="pve25"){pve25();}if(map_img_5=="pve26"){pve26();}if(map_img_5=="pve27"){pve27();}
+        // pve28——迷之沙漠
+        if( map_img_5 == "pve28"){pve28();}
+        if(map_img_5=="pve29"){pve29();}if(map_img_5=="pve30"){pve30();}if(map_img_5=="pve31"){pve31();}if(map_img_5=="pve32"){pve32();}
+        // pve33——迷之底
+        if( map_img_5 == "pve33"){pve33();}
+        if(map_img_5=="pve34"){pve34();}if(map_img_5=="pve35"){pve35();}if(map_img_5=="pve36"){pve36();}
+        // pve37——风暴海湾
+        if( map_img_5 == "pve37"){pve37();}
+        if(map_img_5=="pve38"){pve38();}if(map_img_5=="pve39"){pve39();}
+        // pve40——极昼平原
+        if( map_img_5 == "pve40"){pve40();}
+        if(map_img_5=="pve41"){pve41();}if(map_img_5=="pve42"){pve42();}
+        // pve43——怒风峡谷
+        if( map_img_5 == "pve43"){pve43();}
+        if(map_img_5=="pve44"){pve44();}if(map_img_5=="pve45"){pve45();}
+        // pve46——守望山麓
+        if( map_img_5 == "pve46"){pve46();}
+        if(map_img_5=="pve47"){pve47();}if(map_img_5=="pve48"){pve48();}
+        // pve49——永东之颠
+        if( map_img_5 == "pve49"){pve49();}if(map_img_5=="pve50"){pve50();}
+       
+        
+    //     // 【键盘移动】左=37；上=38；右=39；下=40
+    //     window.onkeydown = window.onkeyup = window.onkeypress = function (event) {
+    //         // var step = 20;
+    //         if (event.keyCode == 37){
+    // //             event.preventDefault(); 
+			 ////   window.event.returnValue = false;
+    //             // map_game_PVE.style = "position: relative;top: -3.3%;left: 0%;width: 210%;height: 280%;";
+    //             var left2 =3.3;
+    //             left2 -= 2;
+    //             map_game_PVE.style.left = left2+"%";
+    //         }
+    //     }
+
+// 【探险地图】通关
+        function pve00() {
+        	map_game_PVE.src = "../../ui/3.0/TEXT/null.png";
+        	pass_tip.style.display = "none";pass_btn.style.display = "none";
+        }
+        // pve01——魔法王国1（第1关）
+        function pve01() {
+        	map_game_PVE.src = "../../ui/3.0/map/map_game/pve01_8.png";
+            map_game_PVE.style = "width:202.5%;height:126.66%;";
+            map_game_PVE_overflow.scrollTop = 0;map_game_PVE_overflow.scrollLeft = 0;
+            pass_tip.style.display = "block";pass_btn.style.display = "block";
+        	pass_tip.src = "../../ui/3.0/game/pass_tip_R.png";
+        	pass_tip.style = "top:28.5%;left:182%;";
+        	pass_btn.style = "top:31.5%;left:196.2%;";
+        	// 【点击进入下一关】
+			pass_tip.onclick = function(){sound1.play();map_game_PVE.src="";pve02();}
+			pass_btn.onclick = function(){sound1.play();map_game_PVE.src="";pve02();}
+        }
+        // pve02——魔法王国1（第2关）
+        function pve02() {
+        	map_game_PVE.src = "../../ui/3.0/map/map_game/pve02_8.png";
+        	map_game_PVE.style = "width:202.5%;height:280%;";
+            map_game_PVE_overflow.scrollTop = map_game_PVE_overflow.scrollHeight;
+            map_game_PVE_overflow.scrollLeft = 0;
+            pass_tip.style.display = "block";pass_btn.style.display = "block";
+        	pass_tip.src = "../../ui/3.0/game/pass_tip_R.png";
+        	pass_tip.style = "top:123%;left:182%;";
+        	pass_btn.style = "top:125%;left:196.2%;";
+        	// 【点击进入下一关】
+			pass_tip.onclick = function(){sound1.play();map_game_PVE.src="";pve03();}
+			pass_btn.onclick = function(){sound1.play();map_game_PVE.src="";pve03();}
+        }
+        function pve03() {
+        	map_game_PVE.src = "../../ui/3.0/map/map_game/pve03_8.png";
+        	map_game_PVE.style = "width:202.5%;height:280%;";
+			// map_game_PVE_overflow.scrollTop = 840;
+			// scrollHeight页面总高度（*0.5=50%高度）
+			map_game_PVE_overflow.scrollTop = (map_game_PVE_overflow.scrollHeight-map_game_PVE_overflow.clientHeight)*0.43;
+			// console.log(map_game_PVE_overflow.scrollTop);
+            map_game_PVE_overflow.scrollLeft = 0;
+            pass_tip.style.display = "block";pass_btn.style.display = "block";
+        	pass_tip.src = "../../ui/3.0/game/pass_tip_R.png";
+        	pass_tip.style = "top:16%;left:182%;";
+        	pass_btn.style = "top:18%;left:196.2%;";
+			pass_tip.onclick = function(){sound1.play();map_game_PVE.src="";pve04();}
+			pass_btn.onclick = function(){sound1.play();map_game_PVE.src="";pve04();}
+        }
+        function pve04() {
+        	map_game_PVE.src = "../../ui/3.0/map/map_game/pve04_8.png";
+        	map_game_PVE.style = "width:202.5%;height:280%;";
+            map_game_PVE_overflow.scrollTop = map_game_PVE_overflow.scrollHeight;
+            map_game_PVE_overflow.scrollLeft = 0;
+            pass_tip.style.display = "block";pass_btn.style.display = "block";
+        	pass_tip.src = "../../ui/3.0/game/pass_tip_U.png";
+        	pass_tip.style = "top:10%;left:176%;";
+        	pass_btn.style = "top:4.8%;left:181.2%;";
+			pass_tip.onclick = function(){sound1.play();map_game_PVE.src="";pve05();}
+			pass_btn.onclick = function(){sound1.play();map_game_PVE.src="";pve05();}
+        }
+        function pve05() {
+        	// 变换bgm音乐
+        	bgm.pause();bgm.src = "../../bgm/game/scene2.mp3";bgm.play();
+        	map_game_PVE.src = "../../ui/3.0/map/map_game/pve05_8.png";
+        	map_game_PVE.style = "width:202.5%;height:280%;";
+            map_game_PVE_overflow.scrollTop = map_game_PVE_overflow.scrollHeight;
+            map_game_PVE_overflow.scrollLeft = map_game_PVE_overflow.scrollWidth;
+            pass_tip.style.display = "block";pass_btn.style.display = "block";
+        	pass_tip.src = "../../ui/3.0/game/pass_tip_D.png";
+        	pass_tip.style = "top:256%;left:56%;";
+        	pass_btn.style = "top:265%;left:61.3%;";
+			pass_tip.onclick = function(){sound1.play();map_game_PVE.src="";pve06();}
+			pass_btn.onclick = function(){sound1.play();map_game_PVE.src="";pve06();}
+        }
+        function pve06() {
+        	map_game_PVE.src = "../../ui/3.0/map/map_game/pve06_8.png";
+        	map_game_PVE.style = "width:202.5%;height:280%;";
+            map_game_PVE_overflow.scrollTop = map_game_PVE_overflow.scrollHeight;
+            map_game_PVE_overflow.scrollLeft = (map_game_PVE_overflow.scrollWidth-map_game_PVE_overflow.clientWidth)*0.7;
+        	pass_tip.style.display = "none";pass_btn.style.display = "none";
+        }
+        // pve07——魔法王国2（第1关）
+        function pve07() {
+        	map_game_PVE.src = "../../ui/3.0/map/map_game/pve07_8.png";
+            map_game_PVE.style = "width:210%;height:280%;";
+            map_game_PVE_overflow.scrollTop = map_game_PVE_overflow.scrollHeight;
+            map_game_PVE_overflow.scrollLeft = (map_game_PVE_overflow.scrollWidth-map_game_PVE_overflow.clientWidth)*0.5;
+            pass_tip.style.display = "block";pass_btn.style.display = "block";
+        	pass_tip.src = "../../ui/3.0/game/pass_tip_U.png";
+        	pass_tip.style = "top:10%;left:95%;";
+        	pass_btn.style = "top:4.7%;left:100%;";
+			pass_tip.onclick = function(){sound1.play();map_game_PVE.src="";pve08();}
+			pass_btn.onclick = function(){sound1.play();map_game_PVE.src="";pve08();}
+        }
+        function pve08() {
+        	map_game_PVE.src = "../../ui/3.0/map/map_game/pve08_8.png";
+            map_game_PVE.style = "width:202.5%;height:280%;";
+            map_game_PVE_overflow.scrollTop = map_game_PVE_overflow.scrollHeight;
+            map_game_PVE_overflow.scrollLeft = 0;
+            pass_tip.style.display = "block";pass_btn.style.display = "block";
+        	pass_tip.src = "../../ui/3.0/game/pass_tip_R.png";
+        	pass_tip.style = "top:42%;left:182%;";
+        	pass_btn.style = "top:44.8%;left:196.3%;";
+			pass_tip.onclick = function(){sound1.play();map_game_PVE.src="";pve09();}
+			pass_btn.onclick = function(){sound1.play();map_game_PVE.src="";pve09();}
+        }
+        function pve09() {
+        	map_game_PVE.src = "../../ui/3.0/map/map_game/pve09_8.png";
+            map_game_PVE.style = "width:202.5%;height:280%;";
+            map_game_PVE_overflow.scrollTop = (map_game_PVE_overflow.scrollHeight-map_game_PVE_overflow.clientHeight)*0.36;
+            map_game_PVE_overflow.scrollLeft = 0;
+            pass_tip.style.display = "block";pass_btn.style.display = "block";
+        	pass_tip.src = "../../ui/3.0/game/pass_tip_U.png";
+        	pass_tip.style = "top:8%;left:61%;";
+        	pass_btn.style = "top:4.6%;left:66.3%;";
+			pass_tip.onclick = function(){sound1.play();map_game_PVE.src="";pve10();}
+			pass_btn.onclick = function(){sound1.play();map_game_PVE.src="";pve10();}
+        }
+        function pve10() {
+        	map_game_PVE.src = "../../ui/3.0/map/map_game/pve10_8.png";
+            map_game_PVE.style = "width:202.5%;height:280%;";
+            map_game_PVE_overflow.scrollTop = map_game_PVE_overflow.scrollHeight;
+            map_game_PVE_overflow.scrollLeft = map_game_PVE_overflow.scrollWidth;
+            pass_tip.style.display = "block";pass_btn.style.display = "block";
+        	pass_tip.src = "../../ui/3.0/game/pass_tip_L.png";
+        	pass_tip.style = "top:62%;left:5%;";
+        	pass_btn.style = "top:65%;left:1.2%;";
+			pass_tip.onclick = function(){sound1.play();map_game_PVE.src="";pve11();}
+			pass_btn.onclick = function(){sound1.play();map_game_PVE.src="";pve11();}
+        }
+        function pve11() {
+        	map_game_PVE.src = "../../ui/3.0/map/map_game/pve11_8.png";
+            map_game_PVE.style = "width:210%;height:280%;";
+            map_game_PVE_overflow.scrollTop = map_game_PVE_overflow.scrollHeight;
+            map_game_PVE_overflow.scrollLeft = (map_game_PVE_overflow.scrollWidth-map_game_PVE_overflow.clientWidth)*0.5;
+            pass_tip.style.display = "none";pass_btn.style.display = "none";
+        }
+        // pve12——机械王国
+        function pve12() {
+            map_game_PVE.src = "../../ui/3.0/map/map_game/pve12_8.png";
+            map_game_PVE.style = "width:202.5%;height:99%;";
+            map_game_PVE_overflow.scrollTop = 0;map_game_PVE_overflow.scrollLeft = 0;
+            pass_tip.style.display = "block";pass_btn.style.display = "block";
+        	pass_tip.src = "../../ui/3.0/game/pass_tip_R.png";
+        	pass_tip.style = "top:48%;left:182%;";
+        	pass_btn.style = "top:51%;left:196.5%;";
+			pass_tip.onclick = function(){sound1.play();map_game_PVE.src="";pve13();}
+			pass_btn.onclick = function(){sound1.play();map_game_PVE.src="";pve13();}  }
+		function pve13() {
+            map_game_PVE.src = "../../ui/3.0/map/map_game/pve13_8.png";
+            map_game_PVE.style = "width:202.5%;height:99%;";
+            map_game_PVE_overflow.scrollTop = 0;map_game_PVE_overflow.scrollLeft = 0;
+            pass_tip.style.display = "block";pass_btn.style.display = "block";
+        	pass_tip.src = "../../ui/3.0/game/pass_tip_R.png";
+        	pass_tip.style = "top:48%;left:182%;";
+        	pass_btn.style = "top:51%;left:196.5%;";
+			pass_tip.onclick = function(){sound1.play();map_game_PVE.src="";pve14();}
+			pass_btn.onclick = function(){sound1.play();map_game_PVE.src="";pve14();}  }
+		function pve14() {
+            map_game_PVE.src = "../../ui/3.0/map/map_game/pve14_8.png";
+            map_game_PVE.style = "width:202.5%;height:99%;";
+            map_game_PVE_overflow.scrollTop = 0;map_game_PVE_overflow.scrollLeft = 0;
+            pass_tip.style.display = "block";pass_btn.style.display = "block";
+        	pass_tip.src = "../../ui/3.0/game/pass_tip_R.png";
+        	pass_tip.style = "top:48%;left:182%;";
+        	pass_btn.style = "top:51%;left:196.5%;";
+			pass_tip.onclick = function(){sound1.play();map_game_PVE.src="";pve15();}
+			pass_btn.onclick = function(){sound1.play();map_game_PVE.src="";pve15();}  }
+		function pve15() {
+            map_game_PVE.src = "../../ui/3.0/map/map_game/pve15_8.png";
+            map_game_PVE.style = "width:202.5%;height:99%;";
+            map_game_PVE_overflow.scrollTop = 0;map_game_PVE_overflow.scrollLeft = 0;
+            pass_tip.style.display = "none";pass_btn.style.display = "none";  }
+        // pve16——黑龙王国
+        function pve16() {
+            map_game_PVE.src = "../../ui/3.0/map/map_game/pve16_4.png";
+            map_game_PVE.style = "width:202.5%;height:280%;";
+            map_game_PVE_overflow.scrollTop = (map_game_PVE_overflow.scrollHeight-map_game_PVE_overflow.clientHeight)*0.84;
+            map_game_PVE_overflow.scrollLeft = (map_game_PVE_overflow.scrollWidth-map_game_PVE_overflow.clientWidth)*0.19;
+            pass_tip.style.display = "block";pass_btn.style.display = "block";
+        	pass_tip.src = "../../ui/3.0/game/pass_tip_R.png";
+        	pass_tip.style = "top:182.2%;left:182%;";
+        	pass_btn.style = "top:185%;left:196.3%;";
+			pass_tip.onclick = function(){sound1.play();map_game_PVE.src="";pve17();}
+			pass_btn.onclick = function(){sound1.play();map_game_PVE.src="";pve17();}  }
+		function pve17() {
+            map_game_PVE.src = "../../ui/3.0/map/map_game/pve17_4.png";
+            map_game_PVE.style = "width:202.5%;height:280%;";
+            map_game_PVE_overflow.scrollTop = (map_game_PVE_overflow.scrollHeight-map_game_PVE_overflow.clientHeight)*0.8;
+            map_game_PVE_overflow.scrollLeft = 0;
+            pass_tip.style.display = "block";pass_btn.style.display = "block";
+        	pass_tip.src = "../../ui/3.0/game/pass_tip_R.png";
+        	pass_tip.style = "top:216.2%;left:182%;";
+        	pass_btn.style = "top:218%;left:196.3%;";
+			pass_tip.onclick = function(){sound1.play();map_game_PVE.src="";pve18();}
+			pass_btn.onclick = function(){sound1.play();map_game_PVE.src="";pve18();}  }
+		function pve18() {
+            map_game_PVE.src = "../../ui/3.0/map/map_game/pve18_4.png";
+            map_game_PVE.style = "width:202.5%;height:280%;";
+            map_game_PVE_overflow.scrollTop = (map_game_PVE_overflow.scrollHeight-map_game_PVE_overflow.clientHeight)*0.23;
+            map_game_PVE_overflow.scrollLeft = 0;
+            pass_tip.style.display = "block";pass_btn.style.display = "block";
+        	pass_tip.src = "../../ui/3.0/game/pass_tip_R.png";
+        	pass_tip.style = "top:222.2%;left:182%;";
+        	pass_btn.style = "top:225%;left:196.3%;";
+			pass_tip.onclick = function(){sound1.play();map_game_PVE.src="";pve19();}
+			pass_btn.onclick = function(){sound1.play();map_game_PVE.src="";pve19();}  }
+		function pve19() {
+            map_game_PVE.src = "../../ui/3.0/map/map_game/pve19_4.png";
+            map_game_PVE.style = "width:202.5%;height:280%;";
+            map_game_PVE_overflow.scrollTop = (map_game_PVE_overflow.scrollHeight-map_game_PVE_overflow.clientHeight)*0.88;
+            map_game_PVE_overflow.scrollLeft = 0;
+            pass_tip.style.display = "block";pass_btn.style.display = "block";
+        	pass_tip.src = "../../ui/3.0/game/pass_tip_U.png";
+        	pass_tip.style = "top:9.8%;left:96%;";
+        	pass_btn.style = "top:4.8%;left:101.3%;";
+			pass_tip.onclick = function(){sound1.play();map_game_PVE.src="";pve20();}
+			pass_btn.onclick = function(){sound1.play();map_game_PVE.src="";pve20();}  }
+		function pve20() {
+			bgm.pause();bgm.src = "../../bgm/game/mine.mp3";bgm.play();
+            map_game_PVE.src = "../../ui/3.0/map/map_game/pve20_4.png";
+            map_game_PVE.style = "width:102.5%;height:213.33%;";
+            map_game_PVE_overflow.scrollTop = map_game_PVE_overflow.scrollHeight;
+            map_game_PVE_overflow.scrollLeft = (map_game_PVE_overflow.scrollWidth-map_game_PVE_overflow.clientWidth)*0.5;
+            pass_tip.style.display = "block";pass_btn.style.display = "block";
+        	pass_tip.src = "../../ui/3.0/game/pass_tip_U.png";
+        	pass_tip.style = "top:9.8%;left:41%;";
+        	pass_btn.style = "top:4.8%;left:46.3%;";
+			pass_tip.onclick = function(){sound1.play();map_game_PVE.src="";pve21();}
+			pass_btn.onclick = function(){sound1.play();map_game_PVE.src="";pve21();}  }
+		function pve21() {
+            map_game_PVE.src = "../../ui/3.0/map/map_game/pve21_4.png";
+            map_game_PVE.style = "width:152.5%;height:213.33%;";
+            map_game_PVE_overflow.scrollTop = 0;
+            map_game_PVE_overflow.scrollLeft = 0;
+            pass_tip.style.display = "block";pass_btn.style.display = "block";
+        	pass_tip.src = "../../ui/3.0/game/pass_tip_U.png";
+        	pass_tip.style = "top:9.8%;left:46%;";
+        	pass_btn.style = "top:4.8%;left:51.3%;";
+			pass_tip.onclick = function(){sound1.play();map_game_PVE.src="";pve22();}
+			pass_btn.onclick = function(){sound1.play();map_game_PVE.src="";pve22();}  }
+		function pve22() {
+            map_game_PVE.src = "../../ui/3.0/map/map_game/pve22_4.png";
+            map_game_PVE.style = "width:210%;height:280%;";
+            map_game_PVE_overflow.scrollTop = map_game_PVE_overflow.scrollHeight;
+            map_game_PVE_overflow.scrollLeft = (map_game_PVE_overflow.scrollWidth-map_game_PVE_overflow.clientWidth)*0.28;
+            pass_tip.style.display = "none";pass_btn.style.display = "none";  }
+        // pve23——迷之森林
+        function pve23() {
+            map_game_PVE.src = "../../ui/3.0/map/map_game/pve23_4.png";
+            map_game_PVE.style = "width:202.5%;height:213.33%;";
+            map_game_PVE_overflow.scrollTop = 0;
+            map_game_PVE_overflow.scrollLeft = 0;
+            pass_tip.style.display = "block";pass_btn.style.display = "block";
+        	pass_tip.src = "../../ui/3.0/game/pass_tip_R.png";
+        	pass_tip.style = "top:174%;left:183.5%;";
+        	pass_btn.style = "top:178%;left:196.5%;";
+			pass_tip.onclick = function(){sound1.play();map_game_PVE.src="";pve24();}
+			pass_btn.onclick = function(){sound1.play();map_game_PVE.src="";pve24();}  }
+        function pve24() {
+            map_game_PVE.src = "../../ui/3.0/map/map_game/pve24_4.png";
+            map_game_PVE.style = "width:152.5%;height:146.66%;";
+            map_game_PVE_overflow.scrollTop = 0;
+            map_game_PVE_overflow.scrollLeft = 0;
+            pass_tip.style.display = "block";pass_btn.style.display = "block";
+        	pass_tip.src = "../../ui/3.0/game/pass_tip_R.png";
+        	pass_tip.style = "top:27%;left:133.6%;";
+        	pass_btn.style = "top:31%;left:146.6%;";
+			pass_tip.onclick = function(){sound1.play();map_game_PVE.src="";pve25();}
+			pass_btn.onclick = function(){sound1.play();map_game_PVE.src="";pve25();}  }
+        function pve25() {
+            map_game_PVE.src = "../../ui/3.0/map/map_game/pve25_4.png";
+            map_game_PVE.style = "width:152.5%;height:213.33%;";
+            map_game_PVE_overflow.scrollTop = 0;
+            map_game_PVE_overflow.scrollLeft = 0;
+            pass_tip.style.display = "block";pass_btn.style.display = "block";
+        	pass_tip.src = "../../ui/3.0/game/pass_tip_U.png";
+        	pass_tip.style = "top:9.6%;left:121.5%;";
+        	pass_btn.style = "top:4.6%;left:126.5%;";
+			pass_tip.onclick = function(){sound1.play();map_game_PVE.src="";pve26();}
+			pass_btn.onclick = function(){sound1.play();map_game_PVE.src="";pve26();}  }
+        function pve26() {
+            map_game_PVE.src = "../../ui/3.0/map/map_game/pve26_4.png";
+            map_game_PVE.style = "width:152.5%;height:213.33%;";
+            map_game_PVE_overflow.scrollTop = (map_game_PVE_overflow.scrollHeight-map_game_PVE_overflow.clientHeight)*0.86;
+            map_game_PVE_overflow.scrollLeft = 0;
+            pass_tip.style.display = "block";pass_btn.style.display = "block";
+        	pass_tip.src = "../../ui/3.0/game/pass_tip_U.png";
+        	pass_tip.style = "top:9.6%;left:111.5%;";
+        	pass_btn.style = "top:4.6%;left:116.5%;";
+			pass_tip.onclick = function(){sound1.play();map_game_PVE.src="";pve27();}
+			pass_btn.onclick = function(){sound1.play();map_game_PVE.src="";pve27();}  }
+        function pve27() {
+            map_game_PVE.src = "../../ui/3.0/map/map_game/pve27_4.png";
+            map_game_PVE.style = "width:152.5%;height:213.33%;";
+            map_game_PVE_overflow.scrollTop = map_game_PVE_overflow.scrollHeight;
+            map_game_PVE_overflow.scrollLeft = (map_game_PVE_overflow.scrollWidth-map_game_PVE_overflow.clientWidth)*0.84;
+            pass_tip.style.display = "none";pass_btn.style.display = "none";  }
+        // pve28——迷之沙漠
+        function pve28() {
+            map_game_PVE.src = "../../ui/3.0/map/map_game/pve28_4.png";
+            map_game_PVE.style = "width:152.5%;height:213.33%;";
+            map_game_PVE_overflow.scrollTop = 0;
+            map_game_PVE_overflow.scrollLeft = 0;
+            pass_tip.style.display = "block";pass_btn.style.display = "block";
+        	pass_tip.src = "../../ui/3.0/game/pass_tip_R.png";
+        	pass_tip.style = "top:47%;left:133.5%;";
+        	pass_btn.style = "top:51%;left:146.5%;";
+			pass_tip.onclick = function(){sound1.play();map_game_PVE.src="";pve29();}
+			pass_btn.onclick = function(){sound1.play();map_game_PVE.src="";pve29();}  }
+        function pve29() {
+            map_game_PVE.src = "../../ui/3.0/map/map_game/pve29_4.png";
+            map_game_PVE.style = "width:152.5%;height:213.33%;";
+            map_game_PVE_overflow.scrollTop = 0;
+            map_game_PVE_overflow.scrollLeft = 0;
+            pass_tip.style.display = "block";pass_btn.style.display = "block";
+        	pass_tip.src = "../../ui/3.0/game/pass_tip_U.png";
+        	pass_tip.style = "top:9.4%;left:65.5%;";
+        	pass_btn.style = "top:4.4%;left:71.5%;";
+			pass_tip.onclick = function(){sound1.play();map_game_PVE.src="";pve30();}
+			pass_btn.onclick = function(){sound1.play();map_game_PVE.src="";pve30();}  }
+        function pve30() {
+            map_game_PVE.src = "../../ui/3.0/map/map_game/pve30_4.png";
+            map_game_PVE.style = "width:152.5%;height:146.66%;";
+            map_game_PVE_overflow.scrollTop = map_game_PVE_overflow.scrollHeight;
+            map_game_PVE_overflow.scrollLeft = 0;
+            pass_tip.style.display = "block";pass_btn.style.display = "block";
+        	pass_tip.src = "../../ui/3.0/game/pass_tip_D.png";
+        	pass_tip.style = "top:123.5%;left:65.5%;";
+        	pass_btn.style = "top:131.5%;left:71.5%;";
+			pass_tip.onclick = function(){sound1.play();map_game_PVE.src="";pve31();}
+			pass_btn.onclick = function(){sound1.play();map_game_PVE.src="";pve31();}  }
+        function pve31() {
+            bgm.pause();bgm.src = "../../bgm/game/desert.mp3";bgm.play();
+            map_game_PVE.src = "../../ui/3.0/map/map_game/pve31_4.png";
+            map_game_PVE.style = "width:127.5%;height:180%;";
+            map_game_PVE_overflow.scrollTop = 0;
+            map_game_PVE_overflow.scrollLeft = map_game_PVE_overflow.scrollWidth;
+            pass_tip.style.display = "block";pass_btn.style.display = "block";
+        	pass_tip.src = "../../ui/3.0/game/pass_tip_R.png";
+        	pass_tip.style = "top:73%;left:108.5%;";
+        	pass_btn.style = "top:77%;left:121.5%;";
+			pass_tip.onclick = function(){sound1.play();map_game_PVE.src="";pve32();}
+			pass_btn.onclick = function(){sound1.play();map_game_PVE.src="";pve32();}  }
+        function pve32() {
+            map_game_PVE.src = "../../ui/3.0/map/map_game/pve32_4.png";
+            map_game_PVE.style = "width:127.5%;height:180%;";
+            map_game_PVE_overflow.scrollTop = (map_game_PVE_overflow.scrollHeight-map_game_PVE_overflow.clientHeight)*0.12;
+            map_game_PVE_overflow.scrollLeft = 0;
+            pass_tip.style.display = "none";pass_btn.style.display = "none";  }
+        // pve33——迷之底
+        function pve33() {
+            map_game_PVE.src = "../../ui/3.0/map/map_game/pve33_4.png";
+            map_game_PVE.style = "width:152.5%;height:213.33%;";
+            map_game_PVE_overflow.scrollTop = 0;
+            map_game_PVE_overflow.scrollLeft = 0;
+            pass_tip.style.display = "block";pass_btn.style.display = "block";
+        	pass_tip.src = "../../ui/3.0/game/pass_tip_R.png";
+        	pass_tip.style = "top:146.5%;left:133.5%;";
+        	pass_btn.style = "top:150.5%;left:146.5%;";
+			pass_tip.onclick = function(){sound1.play();map_game_PVE.src="";pve34();}
+			pass_btn.onclick = function(){sound1.play();map_game_PVE.src="";pve34();}  }
+        function pve34() {
+            map_game_PVE.src = "../../ui/3.0/map/map_game/pve34_4.png";
+            map_game_PVE.style = "width:202.5%;height:280%;";
+            map_game_PVE_overflow.scrollTop = (map_game_PVE_overflow.scrollHeight-map_game_PVE_overflow.clientHeight)*0.95;
+            map_game_PVE_overflow.scrollLeft = 0;
+            pass_tip.style.display = "block";pass_btn.style.display = "block";
+        	pass_tip.src = "../../ui/3.0/game/pass_tip_R.png";
+        	pass_tip.style = "top:233.5%;left:183.5%;";
+        	pass_btn.style = "top:237.5%;left:196.5%;";
+			pass_tip.onclick = function(){sound1.play();map_game_PVE.src="";pve35();}
+			pass_btn.onclick = function(){sound1.play();map_game_PVE.src="";pve35();}  }
+        function pve35() {
+            map_game_PVE.src = "../../ui/3.0/map/map_game/pve35_4.png";
+            map_game_PVE.style = "width:152.5%;height:133.33%;";
+            // map_game_PVE_overflow.scrollTop = (map_game_PVE_overflow.scrollHeight-map_game_PVE_overflow.clientHeight)*0.5;
+            // map_game_PVE_overflow.scrollTop = 0;
+            map_game_PVE_overflow.scrollLeft = 0;
+            pass_tip.style.display = "block";pass_btn.style.display = "block";
+        	pass_tip.src = "../../ui/3.0/game/pass_tip_R.png";
+        	pass_tip.style = "top:34%;left:133.3%;";
+        	pass_btn.style = "top:38%;left:146.3%;";
+            map_game_PVE_overflow.scrollTop = (map_game_PVE_overflow.scrollHeight-map_game_PVE_overflow.clientHeight)*0.5;
+			pass_tip.onclick = function(){sound1.play();map_game_PVE.src="";pve36();}
+			pass_btn.onclick = function(){sound1.play();map_game_PVE.src="";pve36();}  }
+        function pve36() {
+        	bgm.pause();bgm.src = "../../bgm/game/scene2.mp3";bgm.play();
+            map_game_PVE.src = "../../ui/3.0/map/map_game/pve36_4.png";
+            map_game_PVE.style = "width:127.5%;height:133.33%;";
+            map_game_PVE_overflow.scrollTop = 0;
+            map_game_PVE_overflow.scrollLeft = 0;
+            pass_tip.style.display = "none";pass_btn.style.display = "none";  }
+        // pve37——风暴海湾
+        function pve37(){
+        	map_game_PVE.src = "../../ui/3.0/map/map_game/pve37.png";
+            map_game_PVE.style = "width:102.5%;height:213.33%;";
+            map_game_PVE_overflow.scrollTop = map_game_PVE_overflow.scrollHeight;
+            map_game_PVE_overflow.scrollLeft = 0;
+            pass_tip.style.display = "block";pass_btn.style.display = "block";
+        	pass_tip.src = "../../ui/3.0/game/pass_tip_R.png";
+        	pass_tip.style = "top:27.3%;left:83.3%;";
+        	pass_btn.style = "top:31.3%;left:96.3%;";
+			pass_tip.onclick = function(){sound1.play();map_game_PVE.src="";pve38();}
+			pass_btn.onclick = function(){sound1.play();map_game_PVE.src="";pve38();}  }
+		function pve38(){
+        	map_game_PVE.src = "../../ui/3.0/map/map_game/pve38.png";
+            map_game_PVE.style = "width:152.5%;height:146.66%;";
+            map_game_PVE_overflow.scrollTop = (map_game_PVE_overflow.scrollHeight-map_game_PVE_overflow.clientHeight)*0.2;
+            map_game_PVE_overflow.scrollLeft = 0;
+            pass_tip.style.display = "block";pass_btn.style.display = "block";
+        	pass_tip.src = "../../ui/3.0/game/pass_tip_D.png";
+        	pass_tip.style = "top:123.3%;left:11.0%;";
+        	pass_btn.style = "top:131.3%;left:16.3%;";
+			pass_tip.onclick = function(){sound1.play();map_game_PVE.src="";pve39();}
+			pass_btn.onclick = function(){sound1.play();map_game_PVE.src="";pve39();}  }
+		function pve39() {
+            map_game_PVE.src = "../../ui/3.0/map/map_game/pve39.png";
+            map_game_PVE.style = "width:152.5%;height:146.66%;";
+            map_game_PVE_overflow.scrollTop = 0;
+            map_game_PVE_overflow.scrollLeft = 0;
+            pass_tip.style.display = "none";pass_btn.style.display = "none";  }
+        // pve40——极昼平原
+        function pve40(){
+        	map_game_PVE.src = "../../ui/3.0/map/map_game/pve40.png";
+            map_game_PVE.style = "width:152.5%;height:146.66%;";
+            map_game_PVE_overflow.scrollTop = map_game_PVE_overflow.scrollHeight;
+            map_game_PVE_overflow.scrollLeft = 0;
+            pass_tip.style.display = "block";pass_btn.style.display = "block";
+        	pass_tip.src = "../../ui/3.0/game/pass_tip_D.png";
+        	pass_tip.style = "top:123.3%;left:111.0%;";
+        	pass_btn.style = "top:131.3%;left:116.3%;";
+			pass_tip.onclick = function(){sound1.play();map_game_PVE.src="";pve41();}
+			pass_btn.onclick = function(){sound1.play();map_game_PVE.src="";pve41();}  }
+		function pve41(){
+        	map_game_PVE.src = "../../ui/3.0/map/map_game/pve41.png";
+            map_game_PVE.style = "width:152.5%;height:146.66%;";
+            map_game_PVE_overflow.scrollTop = 0;
+            map_game_PVE_overflow.scrollLeft = map_game_PVE_overflow.scrollWidth;
+            pass_tip.style.display = "block";pass_btn.style.display = "block";
+        	pass_tip.src = "../../ui/3.0/game/pass_tip_R.png";
+        	pass_tip.style = "top:94.3%;left:133.0%;";
+        	pass_btn.style = "top:98.3%;left:146.3%;";
+			pass_tip.onclick = function(){sound1.play();map_game_PVE.src="";pve42();}
+			pass_btn.onclick = function(){sound1.play();map_game_PVE.src="";pve42();}  }
+		function pve42() {
+            map_game_PVE.src = "../../ui/3.0/map/map_game/pve42.png";
+            map_game_PVE.style = "width:102.5%;height:180%;";
+            map_game_PVE_overflow.scrollTop = (map_game_PVE_overflow.scrollHeight-map_game_PVE_overflow.clientHeight)*0.7;
+            map_game_PVE_overflow.scrollLeft = 0;
+            pass_tip.style.display = "none";pass_btn.style.display = "none";  }
+        // pve43——怒风峡谷
+        function pve43(){
+        	map_game_PVE.src = "../../ui/3.0/map/map_game/pve43.png";
+            map_game_PVE.style = "width:127.5%;height:146.66%;";
+            map_game_PVE_overflow.scrollTop = map_game_PVE_overflow.scrollHeight;
+            map_game_PVE_overflow.scrollLeft = 0;
+            pass_tip.style.display = "block";pass_btn.style.display = "block";
+        	pass_tip.src = "../../ui/3.0/game/pass_tip_R.png";
+        	pass_tip.style = "top:60.8%;left:108.3%;";
+        	pass_btn.style = "top:64.8%;left:121.3%;";
+			pass_tip.onclick = function(){sound1.play();map_game_PVE.src="";pve44();}
+			pass_btn.onclick = function(){sound1.play();map_game_PVE.src="";pve44();}  }
+		function pve44(){
+        	map_game_PVE.src = "../../ui/3.0/map/map_game/pve44.png";
+            map_game_PVE.style = "width:192.5%;height:133.33%;";
+            map_game_PVE_overflow.scrollTop = (map_game_PVE_overflow.scrollHeight-map_game_PVE_overflow.clientHeight)*0.5;
+            map_game_PVE_overflow.scrollLeft = 0;
+            pass_tip.style.display = "block";pass_btn.style.display = "block";
+        	pass_tip.src = "../../ui/3.0/game/pass_tip_R.png";
+        	pass_tip.style = "top:47.5%;left:173.3%;";
+        	pass_btn.style = "top:51.5%;left:186.3%;";
+			pass_tip.onclick = function(){sound1.play();map_game_PVE.src="";pve45();}
+			pass_btn.onclick = function(){sound1.play();map_game_PVE.src="";pve45();}  }
+		function pve45() {
+            map_game_PVE.src = "../../ui/3.0/map/map_game/pve45.png";
+            map_game_PVE.style = "width:127.5%;height:146.66%;";
+            map_game_PVE_overflow.scrollTop = (map_game_PVE_overflow.scrollHeight-map_game_PVE_overflow.clientHeight)*0.5;
+            map_game_PVE_overflow.scrollLeft = 0;
+            pass_tip.style.display = "none";pass_btn.style.display = "none";  }
+        // pve46——守望山麓
+        function pve46(){
+        	map_game_PVE.src = "../../ui/3.0/map/map_game/pve46.png";
+            map_game_PVE.style = "width:102.5%;height:146.66%;";
+            map_game_PVE_overflow.scrollTop = map_game_PVE_overflow.scrollHeight;
+            map_game_PVE_overflow.scrollLeft = 0;
+            pass_tip.style.display = "block";pass_btn.style.display = "block";
+        	pass_tip.src = "../../ui/3.0/game/pass_tip_R.png";
+        	pass_tip.style = "top:20.8%;left:83.3%;";
+        	pass_btn.style = "top:24.8%;left:96.3%;";
+			pass_tip.onclick = function(){sound1.play();map_game_PVE.src="";pve47();}
+			pass_btn.onclick = function(){sound1.play();map_game_PVE.src="";pve47();}  }
+		function pve47(){
+        	map_game_PVE.src = "../../ui/3.0/map/map_game/pve47.png";
+            map_game_PVE.style = "width:110%;height:133.33%;";
+            map_game_PVE_overflow.scrollTop = (map_game_PVE_overflow.scrollHeight-map_game_PVE_overflow.clientHeight)*0.8;
+            map_game_PVE_overflow.scrollLeft = (map_game_PVE_overflow.scrollWidth-map_game_PVE_overflow.clientWidth)*0.5;
+            pass_tip.style.display = "block";pass_btn.style.display = "block";
+        	pass_tip.src = "../../ui/3.0/game/pass_tip_L.png";
+        	pass_tip.style = "top:27.0%;left:9.8%;";
+        	pass_btn.style = "top:31.5%;left:5%;";
+			pass_tip.onclick = function(){sound1.play();map_game_PVE.src="";pve48();}
+			pass_btn.onclick = function(){sound1.play();map_game_PVE.src="";pve48();}  }
+		function pve48() {
+            map_game_PVE.src = "../../ui/3.0/map/map_game/pve48.png";
+            map_game_PVE.style = "width:102.5%;height:146.66%;";
+            map_game_PVE_overflow.scrollTop = map_game_PVE_overflow.scrollHeight;
+            map_game_PVE_overflow.scrollLeft = map_game_PVE_overflow.scrollWidth;
+            pass_tip.style.display = "none";pass_btn.style.display = "none";  }
+        // pve49——永东之颠
+        function pve49(){
+        	map_game_PVE.src = "../../ui/3.0/map/map_game/pve49.png";
+            map_game_PVE.style = "width:127.5%;height:100%;";
+            map_game_PVE_overflow.scrollTop = map_game_PVE_overflow.scrollHeight;
+            map_game_PVE_overflow.scrollLeft = map_game_PVE_overflow.scrollWidth;
+            pass_tip.style.display = "block";pass_btn.style.display = "block";
+        	pass_tip.src = "../../ui/3.0/game/pass_tip_U.png";
+        	pass_tip.style = "top:9.8%;left:31%;";
+        	pass_btn.style = "top:4.8%;left:36.25%;";
+			pass_tip.onclick = function(){sound1.play();map_game_PVE.src="";pve50();}
+			pass_btn.onclick = function(){sound1.play();map_game_PVE.src="";pve50();}  }
+		function pve50() {
+            map_game_PVE.src = "../../ui/3.0/map/map_game/pve50.png";
+            map_game_PVE.style = "width:107.5%;height:133.33%;";
+            map_game_PVE_overflow.scrollTop = map_game_PVE_overflow.scrollHeight;
+            map_game_PVE_overflow.scrollLeft = (map_game_PVE_overflow.scrollWidth-map_game_PVE_overflow.clientWidth)*0.5;
+            pass_tip.style.display = "none";pass_btn.style.display = "none";  }
+
+
+
+
+// 【右侧界面】人物信息
+        function appendiName_game(){
+        // 个人资料-昵称：game_iName
+            // 【参考值】首个文字top: 19%;left: 93%;width:1.3%;height:1.8%;
+            // 设定div前端标签
+            var game_iName_div = document.createElement('div');
+            game_iName_div.id = "game_iName";
+            document.body.appendChild(game_iName_div);
+            let game_iName_text = game_iName_info.innerHTML;
+            // 文字首字left、每个字间隔add、非汉字（数字符号）width变小
+            let game_iName_text_left;
+            let game_iName_text_add;
+            // let game_iName_number_width;
+            // 文字长度：8个汉字：第一个字93%，间隔1.5%。
+            game_iName_text_left = 93;game_iName_text_add = 1.5;
+            
+            for (var j=0; j < game_iName_text.length; j++) {
+                // 设定img前端标签
+                var game_iName_text_img = document.createElement('img');
+                game_iName_text_img.id = "game_iName_text";
+                game_iName_text_img.src = "../../ui/font/"+game_iName_text[j]+".png";
+                // img标签嵌入div标签
+                document.getElementById('game_iName').appendChild(game_iName_text_img);
+                // 判断是否为汉字：true是汉字则间隔1.5%，false非汉字（数字符号）则间隔0.8%，且每个数字宽度0.7%……
+                var cn=(/[\u4e80-\u9fa5]/g).test(game_iName_text[j]); //这是判断是否为汉字的正则表达式。
+                // console.log(cn);
+                if(cn==true){game_iName_text_add = 1.5}
+                else if(cn==false){game_iName_text_add = 0.8;game_iName_text_img.style.width = 0.7+"%";
+                    // ……top往下+0.2%（原top:19%）、height往上-0.1%（原height:1.8%）。
+                    game_iName_text_img.style.top = 19.2+"%";game_iName_text_img.style.height = 1.7+"%";}
+                    game_iName_text_img.style.left = game_iName_text_left+"%";
+                    game_iName_text_left += game_iName_text_add;
+            }
+        }
+        function appendiLevel_game(){
+        // 个人资料-登记称号：game_iLevel
+            // 【参考值】首个文字top: 22.5%;left: 93%;width:1.3%;height:1.8%;
+            // 设定div前端标签
+            var game_iLevel_div = document.createElement('div');
+            game_iLevel_div.id = "game_iLevel";
+            document.body.appendChild(game_iLevel_div);
+            let game_iLevel_text = game_iLevel_info.innerHTML;
+            // 文字首字left、每个字间隔add、非汉字（数字符号）width变小
+            let game_iLevel_text_left;
+            let game_iLevel_text_add;
+            // 文字长度：8个汉字：第一个字93%，间隔1.5%。
+            game_iLevel_text_left = 93;game_iLevel_text_add = 1.5;
+            
+            for (var j=0; j < game_iLevel_text.length; j++) {
+                // 设定img前端标签
+                var game_iLevel_text_img = document.createElement('img');
+                game_iLevel_text_img.id = "game_iLevel_text";
+                game_iLevel_text_img.src = "../../ui/font/"+game_iLevel_text[j]+".png";
+                // img标签嵌入div标签
+                document.getElementById('game_iLevel').appendChild(game_iLevel_text_img);
+                // 判断是否为汉字：true是汉字则间隔1.5%，false非汉字（数字符号）则间隔0.8%，且每个数字宽度0.7%……
+                var cn=(/[\u4e80-\u9fa5]/g).test(game_iLevel_text[j]); //这是判断是否为汉字的正则表达式。
+                // console.log(cn);
+                if(cn==true){game_iLevel_text_add = 1.5}
+                else if(cn==false){game_iLevel_text_add = 0.8;game_iLevel_text_img.style.width = 0.7+"%";
+                    // ……top往下+0.2%（原top:22.5%）、height往上-0.1%（原height:1.8%）。
+                    game_iLevel_text_img.style.top = 22.7+"%";game_iLevel_text_img.style.height = 1.7+"%";}
+                    game_iLevel_text_img.style.left = game_iLevel_text_left+"%";
+                    game_iLevel_text_left += game_iLevel_text_add;
+            }
+        }
+        function appendiName_game_pve(){
+        // 个人资料-昵称：game_iName
+            // 【参考值】首个文字top: 26.8%;left: 2.8%;width:1.3%;height:1.8%;
+            var text_top = 26.8;
+            var text_left = 2.8;
+            
+            // 文字首字left、每个字间隔add、非汉字（数字符号）width变小
+            // 文字长度：8个汉字：第一个字=text_left，间隔1.5%。
+            // var game_iName_text_left = 2.4;//已替换为text_left
+            var game_iName_text_add = 1.5;
+            var text_top2 = text_top+0.2;//相差0.2%
+            // 设定div前端标签
+            var game_iName_div = document.createElement('div');
+            game_iName_div.id = "game_iName";
+            document.body.appendChild(game_iName_div);
+            let game_iName_text_pve = game_iName_info.innerHTML;
+            // let game_iName_number_width;
+            for (var j=0; j < game_iName_text_pve.length; j++) {
+                // 设定img前端标签
+                var game_iName_text_img = document.createElement('img');
+                game_iName_text_img.id = "game_iName_text_pve";
+                game_iName_text_img.src = "../../ui/font/"+game_iName_text_pve[j]+".png";
+                // img标签嵌入div标签
+                document.getElementById('game_iName').appendChild(game_iName_text_img);
+                // 判断是否为汉字：true是汉字则间隔1.5%，false非汉字（数字符号）则间隔0.8%，且每个数字宽度0.7%……
+                var cn=(/[\u4e80-\u9fa5]/g).test(game_iName_text_pve[j]); //这是判断是否为汉字的正则表达式。
+                // console.log(cn);
+                if(cn==true){game_iName_text_add = 1.5}
+                else if(cn==false){game_iName_text_add = 0.8;game_iName_text_img.style.width = 0.7+"%";
+                    // ……top往下+0.2%（原top:text_top%）、height往上-0.1%（原height:1.8%）。
+                    game_iName_text_img.style.top = text_top2+"%";game_iName_text_img.style.height = 1.7+"%";}
+                    game_iName_text_img.style.left = text_left+"%";
+                    text_left += game_iName_text_add;
+            }
+        }
+        
+        
+        // 	玩家信息（点击右键查看资料）
+        if(openInfo1.innerHTML=="O"){
+            openInfo1.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+            openInfo1.oncontextmenu = function(){openInfo();}}
+        if(openInfo2.innerHTML=="O"){
+            openInfo2.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+            openInfo2.oncontextmenu = function(){openInfo();}}
+        if(openInfo3.innerHTML=="O"){
+            openInfo3.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+            openInfo3.oncontextmenu = function(){openInfo();}}            
+        if(openInfo4.innerHTML=="O"){
+            openInfo4.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+            openInfo4.oncontextmenu = function(){openInfo();}}
+        if(openInfo5.innerHTML=="O"){
+            openInfo5.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+            openInfo5.oncontextmenu = function(){openInfo();}}
+        if(openInfo6.innerHTML=="O"){
+            openInfo6.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+            openInfo6.oncontextmenu = function(){openInfo();}}
+        if(openInfo7.innerHTML=="O"){
+            openInfo7.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+            openInfo7.oncontextmenu = function(){openInfo();}}
+        if(openInfo8.innerHTML=="O"){
+            openInfo8.style.cursor = 'url(../../cursor/dianji_0.png),auto';
+            openInfo8.oncontextmenu = function(){openInfo();}}
+        // 打开“个人资料”界面
+        function openInfo(){
+    		sound2.play();
+    		info.style.display = "block";
+    		bg_opacity.style.display = "block";
+    // 		// 重新打开-默认重置
+    //     	tab_pvpInfo.src = "../../ui/3.0/guideBar/player/tab_pvpInfo_0_1.png";
+    //     	tab_pveInfo.src = "../../ui/3.0/guideBar/player/tab_pveInfo_0_0.png";
+    //     	tab_modeInfo.src = "../../ui/3.0/guideBar/player/tab_modeInfo_0_0.png";
+    //     	dlg_pveInfo.style.display = "none";
+    //     	dlg_modeInfo.style.display = "none";
+        }
+        // 【鼠标事件】按钮：关闭
+        info_cross.onmouseover = function(){
+        	info_cross.src = '../../ui/3.0/common/btn_cross_0_2.png';}
+        info_cross.onmouseout = function() {
+        	info_cross.src = '../../ui/3.0/common/btn_cross_0_3.png';}
+        info_cross.onmousedown = function(){
+        	info_cross.style.cursor = 'url(../../cursor/dianji_1.png),auto';
+        	info_cross.src = '../../ui/3.0/common/btn_cross_0_0.png';}
+        info_cross.onmouseup = function(){
+        	sound3.play();
+        	info.style.display="none";
+        	bg_opacity.style.display="none";}
+        // 【鼠标事件】按钮：竞技资历、探险资历、模式等级
+    	tab_pvpInfo.onclick = function(){
+    		sound2.play();
+    		tab_pvpInfo.src = "../../ui/3.0/guideBar/player/tab_pvpInfo_0_1.png";
+    		tab_pveInfo.src = "../../ui/3.0/guideBar/player/tab_pveInfo_0_0.png";
+    		tab_modeInfo.src = "../../ui/3.0/guideBar/player/tab_modeInfo_0_0.png";
+    		dlg_pveInfo.style.display = "none";
+    		dlg_modeInfo.style.display = "none";
+    	}
+    	tab_pveInfo.onclick = function(){
+    		sound2.play();
+    		tab_pvpInfo.src = "../../ui/3.0/guideBar/player/tab_pvpInfo_0_0.png";
+    		tab_pveInfo.src = "../../ui/3.0/guideBar/player/tab_pveInfo_0_1.png";
+    		tab_modeInfo.src = "../../ui/3.0/guideBar/player/tab_modeInfo_0_0.png";
+    		dlg_pveInfo.style.display = "block";
+    		dlg_modeInfo.style.display = "none";
+    	}
+    	tab_modeInfo.onclick = function(){
+    		sound2.play();
+    		tab_pvpInfo.src = "../../ui/3.0/guideBar/player/tab_pvpInfo_0_0.png";
+    		tab_pveInfo.src = "../../ui/3.0/guideBar/player/tab_pveInfo_0_0.png";
+    		tab_modeInfo.src = "../../ui/3.0/guideBar/player/tab_modeInfo_0_1.png";
+    		dlg_pveInfo.style.display = "none";
+    		dlg_modeInfo.style.display = "block";
+    	}
+
+
+
+
+
+
+
+	}
+	
+// 背景音乐bgm
+function toggleSound(){
+	var music = document.getElementById("bgm");
+	music.play();
+}
+
+// 打开iframe子窗口bgm
+function openIFrameBgm(){
+	parent.openIFrameBgm();
+}
+
+// 【探险模式】场景滚动（上下左右-键盘移动）
+	// 电脑端
+    document.addEventListener('keydown', function(event) {
+
+      const map_game_PVE_overflow = document.getElementById('map_game_PVE_overflow');
+      // const map_game_PVE = document.getElementById('map_game_PVE');
+      const step = 20; // 每次滚动的像素数
+      switch (event.key) {
+        case 'ArrowUp':
+          map_game_PVE_overflow.scrollTop -= step;
+          break;
+        case 'ArrowDown':
+          map_game_PVE_overflow.scrollTop += step;
+          break;
+        // 可以添加更多按键的处理逻辑
+        case 'ArrowLeft':
+          map_game_PVE_overflow.scrollLeft -= step;
+          break;
+        case 'ArrowRight':
+          map_game_PVE_overflow.scrollLeft += step;
+          break;
+      }
+    });
+    // ============== 手机端触摸滑动控制 ==============
+	let touchStartX = 0;
+	let touchStartY = 0;
+	const map_game_PVE_overflow = document.getElementById('map_game_PVE_overflow');
+	const step = 20;
+
+	map_game_PVE_overflow.addEventListener('touchstart', function(e) {
+	  touchStartX = e.touches[0].clientX;
+	  touchStartY = e.touches[0].clientY;
+	});
+
+	map_game_PVE_overflow.addEventListener('touchmove', function(e) {
+	  e.preventDefault();
+	  const touchEndX = e.touches[0].clientX;
+	  const touchEndY = e.touches[0].clientY;
+	  const diffX = touchStartX - touchEndX;
+	  const diffY = touchStartY - touchEndY;
+	  const threshold = 20;
+
+	  if (Math.abs(diffY) > Math.abs(diffX)) {
+	    if (diffY > threshold) map_game_PVE_overflow.scrollTop += step;
+	    else if (diffY < -threshold) map_game_PVE_overflow.scrollTop -= step;
+	  } else {
+	    if (diffX > threshold) map_game_PVE_overflow.scrollLeft += step;
+	    else if (diffX < -threshold) map_game_PVE_overflow.scrollLeft -= step;
+	  }
+	});
+
+// 【开场特效】readyGo！
+	// 图片加载完成再执行
+	var map_game = document.getElementById('map_game');
+	map_game.onload = function(){readyGo();};
+	var map_game_PVE = document.getElementById('map_game_PVE');
+	map_game_PVE.onload = function(){readyGo_PVE();};
+function readyGo(){
+	var sound_readyGo = document.getElementById('sound_readyGo');
+	sound_readyGo.play();
+	var ready = document.getElementById('ready');
+	var go = document.getElementById('go');
+	var magic_readyGo1 = document.getElementById('magic_readyGo1');
+	var magic_readyGo2 = document.getElementById('magic_readyGo2');
+	// 执行动画
+	ready.style = "display: block;animation:fade_ready 2000ms ease-in-out 1 forwards;-webkit-animation: fade_ready 2000ms ease-in-out 1 forwards;";
+	go.style = "display: block;animation:fade_go 2000ms ease-in-out 1 forwards;-webkit-animation: fade_go 2000ms ease-in-out 1 forwards;";
+	magic_readyGo1.style = "display: block;animation:fade_magic_readyGo1 2000ms ease-in-out 1 forwards;-webkit-animation: fade_magic_readyGo1 2000ms ease-in-out 1 forwards;";
+	magic_readyGo2.style = "display: block;animation:fade_magic_readyGo2 2000ms ease-in-out 1 forwards;-webkit-animation: fade_magic_readyGo2 2000ms ease-in-out 1 forwards;";
+}
+function readyGo_PVE(){
+	var sound_readyGo = document.getElementById('sound_readyGo');
+	sound_readyGo.play();
+	var ready = document.getElementById('ready');
+	var go = document.getElementById('go');
+	var magic_readyGo1 = document.getElementById('magic_readyGo1');
+	var magic_readyGo2 = document.getElementById('magic_readyGo2');
+	// ready.style.display = "block";
+	// go.style.display = "block";
+	// magic_readyGo1.style.display = "block";
+	// magic_readyGo2.style.display = "block";
+	// 进入下关重启一遍
+	ready.style.animation = 'none';
+	ready.offsetHeight;
+	ready.style.animation = 'moveRight 1s forwards';
+	go.style.animation = 'none';
+	go.offsetHeight;
+	go.style.animation = 'moveRight 1s forwards';
+	magic_readyGo1.style.animation = 'none';
+	magic_readyGo1.offsetHeight;
+	magic_readyGo1.style.animation = 'moveRight 1s forwards';
+	magic_readyGo2.style.animation = 'none';
+	magic_readyGo2.offsetHeight;
+	magic_readyGo2.style.animation = 'moveRight 1s forwards';
+	// 执行动画
+	ready.style = "display: block;animation:fade_ready 2000ms ease-in-out 1 forwards;-webkit-animation: fade_ready 2000ms ease-in-out 1 forwards;";
+	go.style = "display: block;animation:fade_go 2000ms ease-in-out 1 forwards;-webkit-animation: fade_go 2000ms ease-in-out 1 forwards;";
+	magic_readyGo1.style = "display: block;animation:fade_magic_readyGo1 2000ms ease-in-out 1 forwards;-webkit-animation: fade_magic_readyGo1 2000ms ease-in-out 1 forwards;";
+	magic_readyGo2.style = "display: block;animation:fade_magic_readyGo2 2000ms ease-in-out 1 forwards;-webkit-animation: fade_magic_readyGo2 2000ms ease-in-out 1 forwards;";
+}
+
+
+</script>
+<!-- 引入外部js：文字排列-个人资料 -->
+<script type="text/javascript" src="../selRoom/text_info.js"></script>
+</body>
+</html>
